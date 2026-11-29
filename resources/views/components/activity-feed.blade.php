@@ -19,11 +19,19 @@
                     $new = $activity->new_values ?? [];
                     $old = $activity->old_values ?? [];
                     $model = $activity->loggable;
+                    // Data yang sudah diarsipkan tetap ditampilkan dengan judul aslinya.
+                    $class = $activity->loggable_type
+                        ? (\Illuminate\Database\Eloquent\Relations\Relation::getMorphedModel($activity->loggable_type) ?? $activity->loggable_type)
+                        : null;
+                    if (! $model && $class && class_exists($class)
+                        && in_array(\Illuminate\Database\Eloquent\SoftDeletes::class, class_uses_recursive($class))) {
+                        $model = $class::withTrashed()->find($activity->loggable_id);
+                    }
                     $from = $moduleName($new['bridge_module'] ?? null);
                     $label = $new['bridge_note']
                         ?? $model?->title ?? $model?->name ?? $model?->subject ?? $model?->program_kerja
                         ?? $old['title'] ?? $old['name'] ?? $old['subject'] ?? $old['program_kerja']
-                        ?? 'Data yang sudah diarsipkan';
+                        ?? 'Data terhapus';
                 @endphp
                 <li class="flex items-start justify-between gap-4 px-5 py-2.5 text-sm" @if ($loop->index >= 3) x-show="all" x-cloak @endif>
                     <div class="min-w-0">

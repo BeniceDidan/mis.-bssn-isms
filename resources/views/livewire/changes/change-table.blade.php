@@ -79,7 +79,7 @@
                             class="transition-all duration-200 hover:bg-slate-50 hover:shadow-sm {{ $change->trashed() ? 'opacity-60' : '' }}"
                             style="border-left: 3px solid {{ $change->inherent_risk_level?->accentHex() ?? 'transparent' }}"
                         >
-                            <td class="whitespace-nowrap px-4 py-3 font-semibold text-gray-900">{{ $change->title }}</td>
+                            <td class="min-w-[16rem] max-w-md px-4 py-3 font-semibold text-gray-900"><span class="line-clamp-2">{{ $change->title }}</span></td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $change->change_type?->label() }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($change->inherent_risk_level)
@@ -108,7 +108,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $change->priority ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">
-                                {{ $change->status ?: '—' }}
+                                {{ $change->status ? \Illuminate\Support\Str::ucfirst($change->status) : '—' }}
                                 @php
                                     $verificationBadge = [
                                         'menunggu_verifikasi' => ['label' => 'Menunggu Verifikasi', 'class' => 'bg-brand-100 text-brand-700'],
@@ -121,7 +121,7 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">
+                            <td class="max-w-[12rem] truncate px-4 py-3 text-gray-600" title="{{ $change->asset?->name }}">
                                 {{ $change->asset?->name ?? '—' }}
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
@@ -215,12 +215,13 @@
                             'Keputusan' => $viewingChange->decision,
                             'Status' => $viewingChange->status,
                             'Penanggung Jawab' => $viewingChange->pic,
-                            'Target Implementasi' => optional($viewingChange->target_date)->format('d M Y'),
+                            'Target Implementasi' => optional($viewingChange->target_date)->translatedFormat('d M Y'),
                             'Kode Lama' => $viewingChange->legacy_code,
                         ] as $label => $value)
+                            @continue(blank($value))
                             <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
                                 <dt class="text-gray-500">{{ $label }}</dt>
-                                <dd class="break-words text-gray-900">{{ $value ?: '—' }}</dd>
+                                <dd class="break-words text-gray-900">{{ is_string($value) ? \Illuminate\Support\Str::ucfirst($value) : $value }}</dd>
                             </div>
                         @endforeach
                     </dl>

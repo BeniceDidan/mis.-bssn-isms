@@ -41,7 +41,7 @@
                                     <span class="mt-0.5 block w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold {{ $verificationBadge['class'] }}">{{ $verificationBadge['label'] }}</span>
                                 @endif
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ optional($record->tanggal_pelaksanaan)->format('d M Y') ?: '—' }}</td>
+                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ optional($record->tanggal_pelaksanaan)->translatedFormat('d M Y') ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->narasumber_name ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->jumlah_peserta ?? '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
@@ -91,15 +91,16 @@
 
                     <dl class="divide-y divide-slate-200 px-5">
                         @foreach ([
-                            'Tanggal Pelaksanaan' => optional($viewingRecord->tanggal_pelaksanaan)->format('d M Y'),
+                            'Tanggal Pelaksanaan' => optional($viewingRecord->tanggal_pelaksanaan)->translatedFormat('d M Y'),
                             'Materi / Topik' => $viewingRecord->materi_topik,
                             'Narasumber' => $viewingRecord->narasumber_name,
                             'Jumlah Peserta' => $viewingRecord->jumlah_peserta,
                             'Kode Lama' => $viewingRecord->legacy_code,
                         ] as $label => $value)
+                            @continue(blank($value))
                             <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
                                 <dt class="text-gray-500">{{ $label }}</dt>
-                                <dd class="break-words text-gray-900">{{ $value ?: '—' }}</dd>
+                                <dd class="break-words text-gray-900">{{ is_string($value) ? \Illuminate\Support\Str::ucfirst($value) : $value }}</dd>
                             </div>
                         @endforeach
                     </dl>

@@ -133,7 +133,7 @@ class AppFields
 
         // ---------- Pengetahuan ----------
         ['label' => 'Jenis Pengetahuan', 'modules' => ['pengetahuan'], 'aliases' => ['tacit', 'explicit', 'eksplisit', 'implisit'],
-            'text' => 'Explicit (Terdokumentasi): sudah tertulis, misalnya SOP. Tacit (Pengalaman/Keahlian): masih di kepala orang, misalnya cara memperbaiki server yang hanya diketahui satu pegawai.'],
+            'text' => 'Dokumen tertulis: sudah tertulis, misalnya SOP. Pengalaman (belum tertulis): masih di kepala orang, misalnya cara memperbaiki server yang hanya diketahui satu pegawai.'],
         ['label' => 'Lampiran PDF', 'modules' => ['pengetahuan'], 'aliases' => ['pdf', 'lampiran'],
             'text' => 'Berkas PDF dokumennya. Setelah diunggah, isinya bisa ditanya di Tanya Dokumen dan dipakai Asisten.'],
         ['label' => 'Siapa yang Boleh Membaca', 'modules' => ['pengetahuan'], 'aliases' => ['tingkat aksesibilitas', 'akses'],

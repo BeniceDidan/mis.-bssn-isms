@@ -52,27 +52,17 @@
                 </div>
 
                 <div class="space-y-5 px-6 py-5">
-                    <dl class="grid grid-cols-3 gap-2" data-tour="evidence-summary">
-                        <div class="rounded-2xl bg-slate-50 px-3 py-3">
-                            <dt class="text-xs text-gray-500">Klaim</dt>
-                            <dd class="mt-0.5 text-lg font-semibold text-gray-900">Level {{ $record->target_level }}</dd>
-                            <dd class="text-xs text-gray-500">{{ $record::levelName($record->target_level) }}</dd>
-                        </div>
-                        <div class="rounded-2xl px-3 py-3 {{ $meets ? 'bg-brand-50' : 'bg-slate-50' }}">
-                            <dt class="text-xs text-gray-500">Nilai</dt>
-                            <dd class="mt-0.5 text-lg font-semibold {{ $meets ? 'text-brand-700' : 'text-gray-900' }}">{{ $record->valueLabel() }}</dd>
-                            @if ($record->valueLabel() !== '—')
-                                <dd class="text-xs text-gray-500">{{ $record::levelName($record->achieved_level) }}</dd>
-                            @endif
-                        </div>
-                        <div class="rounded-2xl bg-slate-50 px-3 py-3">
-                            <dt class="text-xs text-gray-500">Unsur</dt>
-                            <dd class="mt-0.5 text-lg font-semibold text-gray-900">{{ $record->unsurLabel() }}</dd>
-                            @if ($record->unsurLabel() !== '—')
-                                <dd class="text-xs text-gray-500">ditemukan</dd>
-                            @endif
-                        </div>
-                    </dl>
+                    {{-- Satu baris gelembung: klaim → nilai → unsur (masukan 30 Nov 2026: "keterangan bubble saja"). --}}
+                    <div class="flex flex-wrap items-center gap-2 text-sm" data-tour="evidence-summary">
+                        <span class="rounded-full bg-slate-100 px-3 py-1.5 text-gray-700">Klaim Level {{ $record->target_level }}</span>
+                        <span class="text-gray-400" aria-hidden="true">→</span>
+                        <span class="rounded-full px-3 py-1.5 font-semibold {{ $meets ? 'bg-brand-700 text-white' : 'bg-brand-50 text-brand-800' }}">
+                            Nilai {{ $record->valueLabel() }}@if ($record->valueLabel() !== '—') · {{ $record::levelName($record->achieved_level) }}@endif
+                        </span>
+                        @if ($record->unsurLabel() !== '—')
+                            <span class="rounded-full bg-slate-100 px-3 py-1.5 text-gray-700">{{ $record->unsurLabel() }} unsur ada</span>
+                        @endif
+                    </div>
 
                     @if ($unreadable)
                         <p class="rounded-2xl bg-red-50 px-4 py-3 text-sm text-red-700">{{ $unreadableText }}</p>
@@ -192,7 +182,7 @@
                         @elseif ($record->reviewer_decision)
                             <p class="text-sm text-gray-700">
                                 {{ \App\Models\EvidenceDocument::DECISIONS[$record->reviewer_decision] }}
-                                <span class="text-gray-400">· {{ $record->reviewer?->name }}, {{ optional($record->reviewed_at)->format('d M Y') }}</span>
+                                <span class="text-gray-400">· {{ $record->reviewer?->name }}, {{ optional($record->reviewed_at)->translatedFormat('d M Y') }}</span>
                             </p>
                             @if ($record->reviewer_note) <p class="mt-1 text-sm text-gray-600">{{ $record->reviewer_note }}</p> @endif
                         @else

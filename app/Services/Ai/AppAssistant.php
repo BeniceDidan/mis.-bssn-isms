@@ -510,7 +510,7 @@ class AppAssistant
         ];
     }
 
-    /** @return array{0: CarbonImmutable, 1: CarbonImmutable, 2: string}|null rentang (UTC) dan kalimatnya */
+    /** @return array{0: CarbonImmutable, 1: CarbonImmutable, 2: string}|null rentang (WIB) dan kalimatnya */
     private function timeRange(string $text): ?array
     {
         $now = CarbonImmutable::now(self::TIMEZONE);
@@ -676,7 +676,8 @@ class AppAssistant
         if (isset($filters['time'])) {
             [$from, $to, $label] = $filters['time'];
             $column = $key === 'tiket' ? DB::raw('coalesce(reported_at, created_at)') : 'created_at';
-            $query->whereBetween($column, [$from, $to]);
+            // Batas waktu dihitung dalam WIB lalu disamakan dengan zona waktu aplikasi.
+            $query->whereBetween($column, [$from->setTimezone(config('app.timezone')), $to->setTimezone(config('app.timezone'))]);
             $applied[] = ($key === 'tiket' ? 'yang masuk ' : 'yang dicatat ') . $label;
         }
 

@@ -79,7 +79,7 @@
                             class="transition-all duration-200 hover:bg-slate-50 hover:shadow-sm {{ $record->trashed() ? 'opacity-60' : '' }}"
                             style="border-left: 3px solid {{ $record->inherent_risk_level?->accentHex() ?? 'transparent' }}"
                         >
-                            <td class="whitespace-nowrap px-4 py-3 font-semibold text-gray-900">{{ $record->title }}</td>
+                            <td class="min-w-[16rem] max-w-md px-4 py-3 font-semibold text-gray-900"><span class="line-clamp-2">{{ $record->title }}</span></td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->category ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($record->inherent_risk_level)
@@ -108,7 +108,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->priority ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">
-                                {{ $record->status ?: '—' }}
+                                {{ $record->status ? \Illuminate\Support\Str::ucfirst($record->status) : '—' }}
                                 @php
                                     $verificationBadge = [
                                         'menunggu_verifikasi' => ['label' => 'Menunggu Verifikasi', 'class' => 'bg-brand-100 text-brand-700'],
@@ -121,7 +121,7 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->asset?->name ?? '—' }}</td>
+                            <td class="max-w-[12rem] truncate px-4 py-3 text-gray-600" title="{{ $record->asset?->name }}">{{ $record->asset?->name ?? '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 <div class="flex items-center justify-end gap-1">
                                     <button wire:click="viewDetail({{ $record->id }})" title="Lihat Detail" class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-brand-100 hover:text-brand-600 active:scale-90">
@@ -213,12 +213,13 @@
                             'Keputusan' => $viewingRecord->decision,
                             'Status' => $viewingRecord->status,
                             'Penanggung Jawab' => $viewingRecord->pic,
-                            'Target Implementasi' => optional($viewingRecord->target_date)->format('d M Y'),
+                            'Target Implementasi' => optional($viewingRecord->target_date)->translatedFormat('d M Y'),
                             'Kode Lama' => $viewingRecord->legacy_code,
                         ] as $label => $value)
+                            @continue(blank($value))
                             <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
                                 <dt class="text-gray-500">{{ $label }}</dt>
-                                <dd class="break-words text-gray-900">{{ $value ?: '—' }}</dd>
+                                <dd class="break-words text-gray-900">{{ is_string($value) ? \Illuminate\Support\Str::ucfirst($value) : $value }}</dd>
                             </div>
                         @endforeach
                     </dl>

@@ -41,18 +41,30 @@
             <livewire:evidence.evidence-table />
         </div>
 
-        <div x-show="tab === 'rubrik'" x-cloak class="space-y-4">
+        {{-- Rubrik: pilih satu modul lewat gelembung, unsur tiap level juga gelembung (masukan 30 Nov 2026). --}}
+        <div x-show="tab === 'rubrik'" x-cloak class="space-y-4" x-data="{ mod: '{{ array_key_first(config('bukti_dukung.modules')) }}' }">
+            <div class="flex flex-wrap gap-2">
+                @foreach (config('bukti_dukung.modules') as $key => $module)
+                    <button
+                        type="button"
+                        @click="mod = '{{ $key }}'"
+                        :class="mod === '{{ $key }}' ? 'bg-brand-700 text-white' : 'bg-white text-gray-700 hover:bg-slate-50'"
+                        class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium"
+                    >{{ \App\Support\AdminModules::label($key) }}</button>
+                @endforeach
+            </div>
             @foreach (config('bukti_dukung.modules') as $key => $module)
-                <div class="glass-panel overflow-hidden rounded-2xl">
-                    <p class="border-b border-slate-200 px-5 py-3 font-medium text-gray-900">{{ \App\Support\AdminModules::label($key) }}</p>
-                    <div class="divide-y divide-slate-200">
-                        @foreach ($module['levels'] as $no => $level)
-                            <div class="grid gap-1 px-5 py-3 md:grid-cols-[10rem_1fr]">
-                                <p class="text-sm text-gray-500">Level {{ $no }}</p>
-                                <p class="text-sm text-gray-700">{{ collect($level['unsur'])->pluck('label')->implode(', ') }}</p>
+                <div x-show="mod === '{{ $key }}'" class="glass-panel divide-y divide-slate-200 overflow-hidden rounded-2xl">
+                    @foreach ($module['levels'] as $no => $level)
+                        <div class="grid gap-2 px-5 py-3 md:grid-cols-[11rem_1fr] md:items-center">
+                            <p class="text-sm font-medium text-gray-900">Level {{ $no }} <span class="font-normal text-gray-500">· {{ \App\Models\EvidenceDocument::levelName($no) }}</span></p>
+                            <div class="flex flex-wrap gap-1.5">
+                                @foreach ($level['unsur'] as $unsur)
+                                    <span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-gray-700">{{ $unsur['label'] }}</span>
+                                @endforeach
                             </div>
-                        @endforeach
-                    </div>
+                        </div>
+                    @endforeach
                 </div>
             @endforeach
         </div>

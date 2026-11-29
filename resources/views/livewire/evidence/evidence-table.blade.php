@@ -40,13 +40,27 @@
                                 <p class="truncate font-medium text-gray-900">{{ $record->title }}</p>
                                 <p class="truncate text-xs text-gray-500">{{ $record->moduleLabel() }}</p>
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-700">Level {{ $record->target_level }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 font-medium {{ $record->meetsTarget() ? 'text-brand-700' : 'text-gray-900' }}">
-                                {{ $record->valueLabel() }}@if ($record->valueLabel() !== '—')<span class="ml-1 text-xs font-normal text-gray-400">{{ $record::levelName($record->achieved_level) }}</span>@endif
+                            {{-- Gelembung, bukan teks panjang (masukan 30 Nov 2026). Biru = nilai sesuai klaim. --}}
+                            @php
+                                $decision = $record->reviewer_decision;
+                                $decisionClass = match ($decision) {
+                                    'diterima' => 'bg-emerald-50 text-emerald-700',
+                                    'perlu_perbaikan' => 'bg-amber-50 text-amber-700',
+                                    'ditolak' => 'bg-red-50 text-red-700',
+                                    default => 'bg-slate-100 text-gray-600',
+                                };
+                            @endphp
+                            <td class="whitespace-nowrap px-4 py-3"><span class="rounded-full bg-slate-100 px-2.5 py-1 text-xs text-gray-700">Level {{ $record->target_level }}</span></td>
+                            <td class="whitespace-nowrap px-4 py-3">
+                                @if ($record->valueLabel() !== '—')
+                                    <span class="rounded-full px-2.5 py-1 text-xs font-medium {{ $record->meetsTarget() ? 'bg-brand-700 text-white' : 'bg-brand-50 text-brand-800' }}">{{ $record->valueLabel() }} · {{ $record::levelName($record->achieved_level) }}</span>
+                                @else
+                                    <span class="text-gray-400">—</span>
+                                @endif
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-700">{{ $record->unsurLabel() }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-500">
-                                {{ $record->reviewer_decision ? \App\Models\EvidenceDocument::DECISIONS[$record->reviewer_decision] : 'Menunggu' }}
+                            <td class="whitespace-nowrap px-4 py-3">
+                                <span class="rounded-full px-2.5 py-1 text-xs font-medium {{ $decisionClass }}">{{ $decision ? \App\Models\EvidenceDocument::DECISIONS[$decision] : 'Menunggu' }}</span>
                             </td>
                         </tr>
                     @empty

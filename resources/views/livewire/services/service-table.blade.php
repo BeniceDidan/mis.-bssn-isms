@@ -79,7 +79,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->owner_unit ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->sla_target ?: '—' }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->status ?: '—' }}</td>
+                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->status ? \Illuminate\Support\Str::ucfirst($record->status) : '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 <span class="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700">
                                     <x-heroicon-o-archive-box class="h-3 w-3" /> {{ $record->assets_count }}
@@ -182,9 +182,10 @@
                             'Status' => $viewingRecord->status,
                             'Kode Lama' => $viewingRecord->legacy_code,
                         ] as $label => $value)
+                            @continue(blank($value))
                             <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
                                 <dt class="text-gray-500">{{ $label }}</dt>
-                                <dd class="break-words text-gray-900">{{ $value ?: '—' }}</dd>
+                                <dd class="break-words text-gray-900">{{ is_string($value) ? \Illuminate\Support\Str::ucfirst($value) : $value }}</dd>
                             </div>
                         @endforeach
                     </dl>
@@ -236,7 +237,7 @@
                                     >
                                         <div class="flex items-center justify-between">
                                             <span class="font-mono text-gray-500">{{ $ticket->label() }}</span>
-                                            <span class="text-gray-400">{{ optional($ticket->reported_at)->format('d M Y') }}</span>
+                                            <span class="text-gray-400">{{ optional($ticket->reported_at)->translatedFormat('d M Y') }}</span>
                                         </div>
                                         <p class="mt-1 text-gray-700">{{ $ticket->issue }}</p>
                                         <div class="mt-1 flex items-center gap-1.5">
@@ -251,7 +252,7 @@
                                                     {{ $ticket->impact_level->label() }}
                                                 </span>
                                             @endif
-                                            <span class="text-gray-500">{{ $ticket->status }}</span>
+                                            <span class="text-gray-500">{{ ucfirst((string) $ticket->status) }}</span>
                                         </div>
                                         @if ($ticket->related_risk_text)
                                             <p class="mt-1 text-gray-400">Risiko terkait: {{ $ticket->related_risk_text }}</p>
@@ -286,7 +287,7 @@
                                     <div class="rounded-lg border border-slate-200 bg-white p-2.5 text-xs">
                                         <div class="flex items-center justify-between">
                                             <span class="font-semibold text-gray-700">Ketersediaan {{ $evaluation->uptime_actual ?: '—' }} dari target {{ $evaluation->sla_target ?: '—' }}</span>
-                                            <span class="text-gray-400">{{ $evaluation->achievement_status }}</span>
+                                            <span class="text-gray-400">{{ ucfirst((string) $evaluation->achievement_status) }}</span>
                                         </div>
                                         <p class="mt-1 text-gray-500">Gangguan: {{ $evaluation->incident_count ?? '—' }} &middot; Rata-rata pemulihan: {{ $evaluation->mttr ?: '—' }}</p>
                                         @if ($evaluation->recommendation)

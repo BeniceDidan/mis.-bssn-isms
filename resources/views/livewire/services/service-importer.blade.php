@@ -38,12 +38,11 @@
                 </p>
 
                 <div>
-                    <input
-                        type="file"
-                        wire:model="file"
-                        accept=".xlsx,.xls"
-                        class="block w-full text-sm text-gray-600 transition-colors duration-150 file:mr-3 file:rounded-full file:border-0 file:bg-brand-100 file:px-3 file:py-2 file:text-sm file:font-medium file:text-brand-700 file:transition-all file:duration-300 file:ease-spring hover:file:scale-105 hover:file:bg-brand-200"
-                    >
+                    <label class="mt-2 flex cursor-pointer items-center gap-3" x-data="{ name: '' }">
+                        <span class="shrink-0 rounded-full bg-brand-100 px-3 py-2 text-sm font-medium text-brand-700 hover:bg-brand-200">Pilih Excel</span>
+                        <span class="truncate text-sm text-gray-600" x-text="name || 'Belum ada berkas'">Belum ada berkas</span>
+                        <input type="file" wire:model="file" accept=".xlsx,.xls" @change="name = $event.target.files[0]?.name || ''" class="sr-only">
+                    </label>
                     @error('file') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     <div wire:loading wire:target="file" class="mt-2 text-xs text-gray-400">Mengunggah...</div>
                 </div>

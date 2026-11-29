@@ -16,7 +16,7 @@
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">No</th>
+                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Kode</th>
                         <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Program Kerja</th>
                         <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Kegiatan</th>
                         <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Penanggung Jawab</th>
@@ -30,7 +30,7 @@
                 <tbody wire:loading.remove wire:target="search,showArchived,previousPage,nextPage,gotoPage" class="divide-y divide-slate-200">
                     @forelse ($records as $record)
                         <tr wire:key="kin-{{ $record->id }}" class="transition-all duration-200 hover:bg-slate-50 hover:shadow-sm {{ $record->trashed() ? 'opacity-60' : '' }}">
-                            <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-gray-700">{{ $record->legacy_code }}</td>
+                            <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-gray-700">{{ $record->record_code ?: $record->legacy_code }}</td>
                             <td class="max-w-md px-4 py-3 text-gray-900">
                                 {{ \Illuminate\Support\Str::limit($record->program_kerja, 90) }}
                                 @php
@@ -45,7 +45,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->kegiatan ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->pic ?: '—' }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->asset?->name ?: '—' }}</td>
+                            <td class="max-w-[12rem] truncate px-4 py-3 text-gray-600" title="{{ $record->asset?->name }}">{{ $record->asset?->name ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 <div class="flex items-center justify-end gap-1">
                                     <button wire:click="viewDetail({{ $record->id }})" title="Lihat Detail" class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-brand-100 hover:text-brand-600 active:scale-90">
@@ -98,9 +98,10 @@
                             'Kegiatan' => $viewingRecord->kegiatan,
                             'PIC' => $viewingRecord->pic,
                         ] as $label => $value)
+                            @continue(blank($value))
                             <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
                                 <dt class="text-gray-500">{{ $label }}</dt>
-                                <dd class="break-words text-gray-900">{{ $value ?: '—' }}</dd>
+                                <dd class="break-words text-gray-900">{{ is_string($value) ? \Illuminate\Support\Str::ucfirst($value) : $value }}</dd>
                             </div>
                         @endforeach
                     </dl>

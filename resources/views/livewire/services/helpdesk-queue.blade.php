@@ -60,7 +60,7 @@
                                 <p class="text-xs text-gray-500">
                                     <span class="font-mono">{{ $ticket->label() }}</span>
                                     @if ($ticket->requester_name) &middot; {{ $ticket->requester_name }} @endif
-                                    @if ($ticket->reported_at) &middot; {{ $ticket->reported_at->format('d M Y') }} @endif
+                                    @if ($ticket->reported_at) &middot; {{ $ticket->reported_at->translatedFormat('d M Y') }} @endif
                                 </p>
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-700">{{ $ticket->categoryLabel() ?? '—' }}</td>

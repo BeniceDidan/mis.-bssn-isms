@@ -92,7 +92,7 @@
                                 @endif
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->category ?: '—' }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">
+                            <td class="min-w-[10rem] max-w-[14rem] px-4 py-3 text-gray-600">
                                 {{ $record->owner_unit ?: '—' }}
                                 @php
                                     $verificationBadge = [
@@ -202,20 +202,21 @@
                             'Kategori' => $viewingRecord->category,
                             'Unit Pemilik' => $viewingRecord->owner_unit,
                             'Tingkat Aksesibilitas' => $viewingRecord->access_level,
-                            'Terakhir Ditinjau' => optional($viewingRecord->last_reviewed_at)?->format('d M Y'),
+                            'Terakhir Ditinjau' => optional($viewingRecord->last_reviewed_at)?->translatedFormat('d M Y'),
                             'Aset Terkait' => $viewingRecord->asset ? "{$viewingRecord->asset->asset_code} — {$viewingRecord->asset->name}" : null,
                             'Kode Lama' => $viewingRecord->legacy_code,
                         ] as $label => $value)
+                            @continue(blank($value))
                             <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
                                 <dt class="text-gray-500">{{ $label }}</dt>
-                                <dd class="break-words text-gray-900">{{ $value ?: '—' }}</dd>
+                                <dd class="break-words text-gray-900">{{ is_string($value) ? \Illuminate\Support\Str::ucfirst($value) : $value }}</dd>
                             </div>
                         @endforeach
                     </dl>
 
                     @if ($viewingRecord->ai_summary || ! empty($viewingRecord->ai_tags) || $viewingRecord->index_status)
                         <div class="border-t border-slate-200 px-5 py-4">
-                            <p class="mb-2 text-xs font-semibold text-gray-400">Ringkasan & Tag Otomatis</p>
+                            <p class="mb-2 text-xs font-semibold text-gray-400">Ringkasan</p>
                             @if ($viewingRecord->ai_summary)
                                 <p class="text-sm text-gray-700">{{ $viewingRecord->ai_summary }}</p>
                             @endif

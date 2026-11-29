@@ -250,9 +250,10 @@
                             'Tahun Referensi' => $viewingAsset->reference_year,
                             'Kode Lama (Excel)' => $viewingAsset->legacy_code,
                         ] as $label => $value)
+                            @continue(blank($value))
                             <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
                                 <dt class="text-gray-500">{{ $label }}</dt>
-                                <dd class="text-gray-900">{{ $value ?: '—' }}</dd>
+                                <dd class="text-gray-900">{{ is_string($value) ? \Illuminate\Support\Str::ucfirst($value) : $value }}</dd>
                             </div>
                         @endforeach
                     </dl>

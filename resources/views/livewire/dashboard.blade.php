@@ -8,7 +8,6 @@
     >
         <div>
             <p class="text-sm font-semibold text-gray-900">Baru pertama kali di sini?</p>
-            <p class="text-sm text-gray-600">Panduan menjelaskan urutan kerja dan ke mana data tiap modul dikirim.</p>
         </div>
         <div class="flex shrink-0 items-center gap-2 self-end sm:self-center">
             <a href="{{ route('guide.index') }}" class="rounded-full bg-brand-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-800">Buka Panduan</a>

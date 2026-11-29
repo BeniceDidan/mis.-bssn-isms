@@ -100,7 +100,7 @@
                                 @endif
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">
-                                {{ $record->status ?: '—' }}
+                                {{ $record->status ? \Illuminate\Support\Str::ucfirst($record->status) : '—' }}
                                 @php
                                     $verificationBadge = [
                                         'menunggu_verifikasi' => ['label' => 'Menunggu Verifikasi', 'class' => 'bg-brand-100 text-brand-700'],
@@ -201,13 +201,14 @@
                             'Level Risiko Inheren' => $viewingRecord->inherent_risk_level?->label(),
                             'Status' => $viewingRecord->status,
                             'Penanggung Jawab' => $viewingRecord->pic,
-                            'Target Waktu' => optional($viewingRecord->target_date)?->format('d M Y'),
+                            'Target Waktu' => optional($viewingRecord->target_date)?->translatedFormat('d M Y'),
                             'Kode Personil' => $viewingRecord->personnel_ref,
                             'Kode Lama' => $viewingRecord->legacy_code,
                         ] as $label => $value)
+                            @continue(blank($value))
                             <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
                                 <dt class="text-gray-500">{{ $label }}</dt>
-                                <dd class="break-words text-gray-900">{{ $value ?: '—' }}</dd>
+                                <dd class="break-words text-gray-900">{{ is_string($value) ? \Illuminate\Support\Str::ucfirst($value) : $value }}</dd>
                             </div>
                         @endforeach
                     </dl>
