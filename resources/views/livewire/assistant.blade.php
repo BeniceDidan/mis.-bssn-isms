@@ -45,6 +45,7 @@
     @keydown.escape.window="open && toggle(false)"
     @open-assistant.window="toggle(true)"
     @assistant-go.window="setTimeout(() => follow($event.detail.url, false), 900)"
+    @assistant-ask.window="toggle(true); ask($event.detail.text)"
     class="print:hidden"
 >
     <button

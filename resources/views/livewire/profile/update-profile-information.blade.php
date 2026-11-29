@@ -1,6 +1,5 @@
 <div class="glass-panel rounded-2xl p-6 shadow-lg transition-all duration-300 ease-spring hover:shadow-xl hover:-translate-y-1">
     <h2 class="text-sm font-semibold text-gray-900">Informasi Profil</h2>
-    <p class="mt-1 text-sm text-gray-500">Perbarui nama dan alamat email akun Anda.</p>
 
     <form wire:submit="save" class="mt-4 space-y-4">
         <div>

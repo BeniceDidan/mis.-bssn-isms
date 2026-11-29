@@ -5,7 +5,6 @@
 @section('content')
     <div>
         <h1 class="text-xl font-semibold text-gray-900">Profil Saya</h1>
-        <p class="text-sm text-gray-500">Kelola informasi akun dan kata sandi Anda</p>
     </div>
 
     <div

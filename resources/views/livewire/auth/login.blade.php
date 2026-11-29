@@ -35,7 +35,6 @@
         </div>
 
         <h1 class="text-lg font-semibold text-gray-900">BSSN ISMS</h1>
-        <p class="text-sm text-gray-500">Masuk untuk mengelola aset, risiko, dan keamanan informasi</p>
     </div>
 
     @if (session('status'))
