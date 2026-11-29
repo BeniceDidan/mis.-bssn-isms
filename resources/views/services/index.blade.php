@@ -91,6 +91,9 @@
 
         @if (request()->boolean('create'))
             <div x-data x-init="$dispatch('open-service-form')"></div>
+        @elseif (request('create') === 'tiket')
+            {{-- Asisten: "catat gangguan …" membuka Tiket Baru yang sudah terisi (resources/js/point.js). --}}
+            <div x-data x-init="$dispatch('open-service-ticket-form')"></div>
         @endif
     </div>
 @endsection

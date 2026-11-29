@@ -137,6 +137,28 @@ class AssistantConversationTest extends TestCase
         $this->assertStringContainsString('Level 2 Membangun', $a->answer('Level 1 sampai 5 artinya apa?')['answer']);
     }
 
+    public function test_incidents_without_a_guide_are_offered_as_a_ticket_or_a_risk(): void
+    {
+        $r = (new AppAssistant())->answer('ruang server bocor kena hujan, harus ngapain?');
+
+        $this->assertStringContainsString('Laporkan sebagai tiket', $r['answer']);
+        $urls = implode(' ', array_column($r['actions'], 'url'));
+        $this->assertStringContainsString('create=tiket', $urls);
+        $this->assertStringContainsString('isi%5Bissue%5D=Ruang%20server%20bocor%20kena%20hujan', $urls);
+        $this->assertStringContainsString(route('risks.index'), $urls);
+    }
+
+    public function test_requests_to_record_something_open_a_prefilled_form(): void
+    {
+        $r = (new AppAssistant())->answer('tambahkan aset laptop baru untuk bidang humas');
+
+        $url = $r['actions'][0]['url'];
+        $this->assertStringContainsString(route('assets.index'), $url);
+        $this->assertStringContainsString('isi%5Bname%5D=Laptop%20baru%20untuk%20bidang%20humas', $url);
+        $this->assertStringContainsString('isi%5Bowner%5D=Bidang%20Humas', $url);
+        $this->assertSame(1, preg_match('/^(?!.*Saya hanya).*Saya siapkan formulir Aset Baru/s', $r['answer']));
+    }
+
     public function test_quoted_button_names_missing_from_the_material_count_as_invented(): void
     {
         $this->assertTrue(AppAssistant::invents('Klik tombol "Laporkan" lalu "Kirim".', 'Klik Tiket Baru lalu Simpan.'));

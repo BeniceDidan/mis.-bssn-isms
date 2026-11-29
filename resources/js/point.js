@@ -23,6 +23,60 @@ function visibleTarget(key) {
     return [...document.querySelectorAll(`[data-tour="${key}"]`)].find((el) => el.offsetParent !== null) ?? null;
 }
 
+/*
+ * Asisten bisa menyiapkan isian formulir: ?create=…&isi[title]=…&isi[asset_id]=7.
+ * Setelah formulirnya terbuka, kolom wire:model yang namanya cocok diisi seperti
+ * diketik pengguna (event input/change), lalu formulir disorot dengan pesan
+ * "periksa lalu simpan". Tidak ada yang tersimpan sebelum pengguna klik Simpan.
+ */
+export function prefillFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const fields = [...params.keys()]
+        .map((k) => k.match(/^isi\[([a-zA-Z_]{2,40})\]$/))
+        .filter(Boolean)
+        .map((m) => [m[1], params.get(m[0])]);
+    if (fields.length === 0) {
+        return;
+    }
+    [...params.keys()].filter((k) => k.startsWith('isi[')).forEach((k) => params.delete(k));
+    params.delete('create');
+    const rest = params.toString();
+    window.history.replaceState(window.history.state, '', window.location.pathname + (rest ? `?${rest}` : '') + window.location.hash);
+
+    const field = (name) => [...document.querySelectorAll(`[wire\\:model="${name}"], [wire\\:model\\.live="${name}"], [wire\\:model\\.blur="${name}"]`)]
+        .find((el) => el.offsetParent !== null);
+    let tries = 0;
+    const attempt = () => {
+        if (!field(fields[0][0])) {
+            if (++tries < 40) setTimeout(attempt, 150);
+            return;
+        }
+        for (const [name, value] of fields) {
+            const el = field(name);
+            if (!el || value === null) continue;
+            if (el.tagName === 'SELECT' && ![...el.options].some((o) => o.value === value)) continue;
+            el.value = value;
+            el.dispatchEvent(new Event('input', { bubbles: true }));
+            el.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        const form = visibleTarget('form-body') || field(fields[0][0]).closest('form');
+        if (!form) return;
+        const spot = driver({ allowClose: true, overlayOpacity: 0.35, stagePadding: 4, showButtons: ['close'] });
+        spot.highlight({
+            element: form,
+            popover: {
+                title: 'Sudah diisi Asisten',
+                description: 'Periksa dan lengkapi isiannya, lalu klik Simpan.',
+                side: 'left',
+                align: 'start',
+            },
+        });
+        form.addEventListener('input', () => spot.destroy(), { once: true });
+        form.addEventListener('click', () => spot.destroy(), { once: true });
+    };
+    setTimeout(attempt, 300);
+}
+
 export function pointFromUrl() {
     const params = new URLSearchParams(window.location.search);
     const key = params.get('tunjuk');

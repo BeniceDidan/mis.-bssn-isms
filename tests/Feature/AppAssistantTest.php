@@ -275,7 +275,7 @@ class AppAssistantTest extends TestCase
         $this->assertStringContainsString('Bu Admin Risiko', (new AppAssistant())->answer('Siapa admin modul risiko?')['answer']);
     }
 
-    public function test_questions_outside_the_app_are_refused_without_asking_the_llm(): void
+    public function test_questions_outside_the_app_are_refused_and_the_llm_never_writes_the_answer(): void
     {
         config(['ai.provider' => 'ollama']);
         Http::fake([
@@ -285,7 +285,33 @@ class AppAssistantTest extends TestCase
 
         $result = (new AppAssistant())->answer('Cuaca hari ini gimana?');
 
+        // LLM hanya boleh ditanya maksudnya (26 Nov 2026); jawabannya tetap penolakan dari kode.
         $this->assertSame(AppAssistant::OUT_OF_SCOPE, $result['answer']);
-        Http::assertNotSent(fn ($request) => str_contains($request->url(), '/api/generate'));
+        $this->assertNotEmpty($result['suggestions']);
+        Http::assertNotSent(fn ($request) => str_contains($request->url(), '/api/generate') && ! str_contains((string) $request['prompt'], 'Pilih SATU maksud'));
+    }
+
+    public function test_free_requests_are_understood_by_the_llm_and_answered_by_code(): void
+    {
+        config(['ai.provider' => 'ollama']);
+        Http::fake([
+            '*/api/tags' => Http::response(['models' => [['name' => 'llama3.2:latest']]]),
+            // Jawaban palsu sesuai jenis permintaan: tebak maksud, judul formulir, atau "tidak ditemukan".
+            '*/api/generate' => fn ($request) => Http::response(['response' => match (true) {
+                str_contains((string) $request['prompt'], 'Pilih SATU maksud') => '{"maksud": "navigasi", "modul": "tiket", "judul": "", "saringan": "", "topik": "tiket"}',
+                str_contains((string) $request['prompt'], 'ingin mencatat data baru') => '{"judul": "Server kepanasan karena AC ruang server mati", "aset": "", "layanan": ""}',
+                default => 'Maaf, saya belum menemukan informasinya di aplikasi ini.',
+            }]),
+            '*/api/embed' => Http::response(['embeddings' => []]),
+        ]);
+        $a = new AppAssistant();
+
+        $nav = $a->answer('saya pengin ngurusin keluhan warga yang masuk hari ini');
+        $this->assertSame(route('services.index', ['tab' => 'helpdesk']), $nav['go']);
+
+        $act = $a->answer('tolong catat risiko server kepanasan di ruang server, AC-nya mati');
+        $this->assertStringContainsString('Server kepanasan karena AC ruang server mati', $act['answer']);
+        $this->assertStringContainsString('create=1', $act['actions'][0]['url']);
+        $this->assertStringContainsString('isi%5Btitle%5D=', $act['actions'][0]['url']);
     }
 }

@@ -130,7 +130,7 @@ class AppAssistant
         'krn' => 'karena', 'dr' => 'dari', 'kpn' => 'kapan', 'msh' => 'masih', 'lg' => 'lagi', 'tgl' => 'tanggal', 'bln' => 'bulan',
         'mgg' => 'minggu', 'thn' => 'tahun', 'ttg' => 'tentang', 'jg' => 'juga', 'bs' => 'bisa', 'apaan' => 'apa', 'pw' => 'kata sandi',
         'password' => 'kata sandi', 'upload' => 'unggah', 'import' => 'impor', 'edit' => 'ubah', 'delete' => 'hapus',
-        'aku' => 'saya', 'kemana' => 'ke mana', 'uploaded' => 'diunggah', 'imported' => 'diimpor', 'connected' => 'terhubung',
+        'aku' => 'saya', 'kemana' => 'ke mana', 'pengen' => 'ingin', 'pengin' => 'ingin', 'pingin' => 'ingin', 'ngurusin' => 'mengurus', 'uploaded' => 'diunggah', 'imported' => 'diimpor', 'connected' => 'terhubung',
         'linked' => 'terhubung', 'integration' => 'integrasi', 'integrated' => 'terintegrasi', 'reference' => 'referensi',
         'references' => 'referensi', 'regulation' => 'regulasi', 'regulations' => 'regulasi', 'source' => 'sumber', 'sources' => 'sumber',
         // Inggris → Indonesia
@@ -178,6 +178,20 @@ class AppAssistant
         $question = Str::limit(trim($question), 500, '');
         $this->resolved = null;
         $result = $this->respond($question, $page, $history);
+        // Aturan tidak menangkap maksudnya: LLM lokal menebak maksud, kode yang menjawab.
+        if (in_array($result['answer'], [self::OUT_OF_SCOPE, self::NOT_FOUND], true)
+            && ($guess = $this->guessIntent($question)) !== null
+            && ($retry = $this->routeIntent($guess, $question, $page)) !== null) {
+            $result = $retry;
+        }
+        // "Ruang server bocor, harus ngapain?" tanpa panduan di dokumen: tawarkan catat sebagai tiket atau risiko.
+        $weak = in_array($result['answer'], [self::OUT_OF_SCOPE, self::NOT_FOUND], true) || str_starts_with($result['engine'], 'Pencarian aplikasi');
+        if ($weak && ($incident = $this->incidentAnswer($question)) !== null) {
+            $result = $incident;
+        }
+        if ($result['answer'] === self::OUT_OF_SCOPE) {
+            $result['suggestions'] = self::STARTERS;
+        }
         // Pertanyaan yang sudah dipahami ("yang tinggi?" → "berapa risiko kritis yang tinggi"),
         // disimpan komponen Assistant sebagai riwayat supaya pesan berikutnya tetap nyambung.
         $result['topic'] = $this->resolved;
@@ -217,6 +231,10 @@ class AppAssistant
 
                 return $this->navigationAnswer($target, $navigate);
             }
+        }
+        // "Tolong catat risiko …", "laporkan gangguan e-Surat": siapkan formulir yang sudah terisi.
+        if (($act = $this->actionAnswer($flat, $question)) !== null) {
+            return $act;
         }
         if (self::wantsReport($flat)) {
             return $this->reportAnswer($flat);
@@ -392,6 +410,24 @@ class AppAssistant
             'engine' => $this->llm->chatAvailable() ? 'Pencarian aplikasi' : 'Pencarian aplikasi (AI tidak aktif)',
             'links' => $links,
         ];
+    }
+
+    /** Jalankan jalur yang sudah ada sesuai tebakan maksud dari LLM; null bila tetap buntu. */
+    private function routeIntent(array $guess, string $question, ?string $page): ?array
+    {
+        $modul = $guess['modul'];
+        $words = ['data_informasi' => 'data informasi', 'sdm' => 'risiko sdm', 'keamanan' => 'keamanan informasi', 'bukti' => 'bukti dukung'][$modul] ?? $modul;
+        $ok = fn (?array $r) => $r !== null && ! in_array($r['answer'], [self::OUT_OF_SCOPE, self::NOT_FOUND], true) ? $r : null;
+
+        return match ($guess['maksud']) {
+            'navigasi' => isset(self::PAGES[$modul]) ? $this->navigationAnswer($modul, true) : null,
+            'tambah_data' => $this->actionAnswer(self::normalize($question), $question, isset(self::TITLE_FIELDS[$modul]) ? $modul : null, $guess['judul'] ?: null),
+            'cari_data' => $modul !== '' ? $ok($this->respond(trim("daftar {$words} {$guess['saringan']}"), $page, [])) : null,
+            'cara_pakai' => $guess['topik'] !== '' ? $ok($this->respond('cara ' . $guess['topik'], $page, [])) : null,
+            'penjelasan' => $guess['topik'] !== '' ? $ok($this->respond('apa itu ' . $guess['topik'], $page, [])) : null,
+            'tanya_dokumen' => $guess['topik'] !== '' ? $ok($this->respond($guess['topik'], $page, [])) : null,
+            default => null,
+        };
     }
 
     // ------------------------------------------------------------------

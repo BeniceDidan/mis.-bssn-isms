@@ -501,9 +501,30 @@ Aturan yang sengaja dipegang:
 dan `bge-m3`, yang terakhir terpasang 10 Nov). Ollama Windows
 (`AppData\Local\Programs\Ollama`, model di `~\.ollama\models`: bge-m3,
 qwen2.5, qwen3.5, gemma2, sahabatai-9b, nomic-embed-text) tidak bisa
-memakai port yang sama. Bila ingin memakai model Windows (mis. Sahabat-AI
-yang lebih fasih berbahasa Indonesia), jalankan servernya di port lain dan
-setel `AI_OLLAMA_URL` + `AI_CHAT_MODEL` di `.env`.
+memakai port yang sama.
+
+**Sejak 29 Nov 2026 percakapan memakai `sahabatai-9b`** (9,2B Q4_K_M, dilatih
+bahasa Indonesia) di Ollama Windows **port 11435** (kartu grafis RTX 4070),
+`.env`: `AI_OLLAMA_URL=http://127.0.0.1:11435`, `AI_CHAT_MODEL=sahabatai-9b`,
+`AI_EMBED_URL=http://127.0.0.1:11434` (bge-m3 tetap di WSL supaya vektor
+dokumen yang tersimpan tetap cocok). Peluncur `D:\kominfo\demo-ai\Nyalakan
+Demo AI.cmd` menyalakan Ollama Windows (`OLLAMA_HOST=127.0.0.1:11435`,
+`OLLAMA_KEEP_ALIVE=24h`) dan memanaskan modelnya. Uji 4 model pada tugas
+aplikasi: sahabatai-9b ±1 dtk/jawaban dan paling lengkap; gemma2:9b sama
+cepat tapi melewatkan butir; Gemma-SEA-LION-v3-9B F16 (18,5 GB) tidak muat
+di 12 GB VRAM → 12–25 dtk; qwen3.5:4b (berpikir) 25–54 dtk. `phpunit.xml`
+mengunci `AI_CHAT_MODEL`/URL supaya tes tidak ikut `.env`.
+
+**Asisten bertindak** (`Concerns\GuidesConversation::actionAnswer`,
+`incidentAnswer`, `guessIntent`; `resources/js/point.js::prefillFromUrl`):
+"catat/tambahkan/buatkan/laporkan …" menyiapkan formulir yang sudah terisi
+lewat `?create=…&isi[kolom]=nilai` (judul dirapikan LLM, aset/layanan
+dicocokkan dari nama, pemilik dari "untuk Bidang …"); tiket memakai
+`?create=tiket` di halaman Layanan. Kejadian tanpa panduan ("ruang server
+bocor, harus ngapain?") ditawari tombol "Laporkan sebagai tiket" / "Catat
+sebagai risiko". Pertanyaan yang tidak tertangkap aturan ditebak maksudnya
+oleh LLM (JSON dengan contoh), lalu dijawab jalur kode yang sudah ada. Tidak
+ada yang tersimpan sebelum pengguna klik Simpan.
 
 ## Gaya tampilan (diubah 10 November 2026 atas permintaan pengguna)
 

@@ -12,6 +12,7 @@ use App\Models\SecurityProgram;
 use App\Models\ServiceTicket;
 use App\Support\AdminModules;
 use App\Support\AppFaq;
+use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -58,7 +59,7 @@ trait GuidesConversation
         'pengetahuan' => ['words' => ['manajemen pengetahuan', 'pengetahuan'], 'label' => 'Manajemen Pengetahuan', 'route' => 'knowledge.index', 'params' => [],
             'where' => 'di menu samping',
             'about' => 'Menyimpan SOP, panduan, dan PDF lain supaya ilmu tidak hilang saat pegawai pindah atau pensiun.'],
-        'keamanan' => ['words' => ['keamanan informasi', 'program keamanan', 'keamanan'], 'label' => 'Manajemen Keamanan Informasi', 'route' => 'security-programs.index', 'params' => [],
+        'keamanan' => ['words' => ['keamanan informasi', 'program keamanan', 'program kerja', 'keamanan', 'program'], 'label' => 'Manajemen Keamanan Informasi', 'route' => 'security-programs.index', 'params' => [],
             'where' => 'di menu samping',
             'about' => 'Berisi program kerja supaya data dan layanan kantor tetap aman.'],
         'data_informasi' => ['words' => ['data dan informasi', 'data informasi'], 'label' => 'Manajemen Data & Informasi', 'route' => 'data-information.index', 'params' => [],
@@ -108,10 +109,26 @@ trait GuidesConversation
         . "• Menjelaskan cara memakai aplikasi, misalnya cara menambah aset.\n"
         . "• Mencarikan data, misalnya risiko kritis atau tiket yang masih terbuka.\n"
         . "• Mencarikan dokumen dan menjawab dari isinya, misalnya SOP server.\n"
+        . "• Mengisikan formulir untuk Anda, misalnya \"catat risiko server kepanasan\".\n"
         . "• Mengantar Anda ke halaman yang dituju dan menunjukkan tombolnya.\n\n"
         . 'Silakan tulis pertanyaannya, atau pilih salah satu contoh di bawah.';
 
-    private const STARTERS = ['Cara menambah aset', 'Berapa risiko kritis?', 'Dokumen di Manajemen Layanan', 'Bawa saya ke Tiket Helpdesk'];
+    private const STARTERS = ['Cara menambah aset', 'Berapa risiko kritis?', 'Catat risiko server kepanasan', 'Bawa saya ke Tiket Helpdesk'];
+
+    /** Kolom judul tiap formulir (wire:model), untuk isian yang disiapkan Asisten. */
+    private const TITLE_FIELDS = [
+        'aset' => 'name', 'risiko' => 'title', 'perubahan' => 'title', 'data_informasi' => 'title', 'sdm' => 'title',
+        'pengetahuan' => 'title', 'keamanan' => 'program_kerja', 'layanan' => 'name', 'tiket' => 'issue',
+    ];
+
+    /** Kata kerja "lakukan untuk saya" (setelah normalize). */
+    private const ACT_VERBS = 'catat|catatkan|tambah|tambahkan|buat|buatkan|bikin|bikinkan|input|inputkan|masukkan|daftarkan|laporkan|lapor|ajukan|usulkan|rekam';
+
+    /** Pengganti nama tombol "X Baru" dalam kalimat. */
+    private const FORM_NAMES = [
+        'aset' => 'Aset Baru', 'risiko' => 'Risiko Baru', 'perubahan' => 'Perubahan Baru', 'data_informasi' => 'Catatan Data Baru',
+        'sdm' => 'Risiko SDM Baru', 'pengetahuan' => 'Dokumen Pengetahuan Baru', 'keamanan' => 'Program Kerja Baru', 'layanan' => 'Layanan Baru', 'tiket' => 'Tiket Baru',
+    ];
 
     /** Kata yang boleh ada di jawaban "iya / semuanya / kasih ke saya" (setelah normalize). */
     private const YES_WORDS = [
@@ -397,7 +414,7 @@ trait GuidesConversation
         if ($faq === null || ($faq['id'] === 'arsip' && self::wantsConnection($flat))) {
             return null;
         }
-        $text = $faq['answer'];
+        $text = str_replace(':chat_model', (string) config('ai.chat_model'), $faq['answer']);
         if ($faq['id'] === 'verifikasi') {
             $text .= "\n\n" . $this->pendingSummary();
         }
@@ -430,6 +447,214 @@ trait GuidesConversation
         }
 
         return ['answer' => $text, 'engine' => 'Panduan aplikasi', 'links' => [], 'actions' => $actions];
+    }
+
+    /**
+     * "Tolong catat risiko server kepanasan", "laporkan gangguan e-Surat": Asisten
+     * menyiapkan formulir yang sudah terisi (judul, aset, layanan). Tidak ada yang
+     * disimpan; pengguna memeriksa lalu klik Simpan (resources/js/point.js).
+     */
+    private function actionAnswer(string $flat, string $raw, ?string $forcedKey = null, ?string $forcedTitle = null): ?array
+    {
+        if ($forcedKey === null) {
+            if (! preg_match('/\b(' . self::ACT_VERBS . ')\b/u', $flat) || preg_match('/\b(cara|caranya|bagaimana|langkah|di mana|apakah|bisakah|bisa tidak)\b/u', $flat)) {
+                return null;
+            }
+        }
+        $isTrouble = (bool) preg_match('/\b(lapor|laporkan|melapor|melaporkan|gangguan|error|rusak|mati|tidak bisa|lambat|keluhan|down)\b/u', $flat);
+        $key = $forcedKey ?? $this->pageKey($flat);
+        if (($key === null || $key === 'layanan') && $isTrouble && ! preg_match('/\brisiko\b/u', $flat)) {
+            $key = 'tiket';
+        }
+        if ($key === null || ! isset(self::TITLE_FIELDS[$key])) {
+            return null;
+        }
+
+        $plan = $this->planAction($raw, $key);
+        $title = $forcedTitle ?? $plan['judul'];
+        // Satu kata ("Website") terlalu tipis untuk judul; jawab dengan langkahnya saja.
+        if ($title === null || str_word_count(Str::ascii($title)) < 2) {
+            return null;
+        }
+
+        $fill = [self::TITLE_FIELDS[$key] => $title];
+        $lines = ['• ' . ($key === 'tiket' ? 'Isi laporan' : ($key === 'aset' ? 'Nama aset' : 'Judul')) . ": {$title}"];
+        // "… untuk Bidang Humas" pada aset = pemiliknya.
+        if ($key === 'aset' && preg_match('/\buntuk\s+((?:bidang|bagian|sub ?bagian|seksi|dinas|kantor|unit|tim|sekretariat)\b[\p{L}\s]{0,40}?)\s*(?:[,.;]|$)/iu', $raw, $m)) {
+            $fill['owner'] = Str::title(trim($m[1]));
+            $lines[] = "• Pemilik: {$fill['owner']}";
+        }
+        $asset = in_array($key, ['risiko', 'perubahan', 'data_informasi', 'keamanan', 'pengetahuan'], true) ? $this->matchAsset($plan['aset'] . ' ' . $raw) : null;
+        if ($asset) {
+            $fill['asset_id'] = (string) $asset->id;
+            $lines[] = "• Aset terkait: {$asset->name}";
+        }
+        $service = $key === 'tiket' ? $this->matchService($plan['layanan'] . ' ' . $raw) : null;
+        if ($service) {
+            $fill['serviceId'] = (string) $service->id;
+            $lines[] = "• Layanan: {$service->name}";
+        }
+
+        $create = $key === 'tiket' ? 'tiket' : 1;
+        $url = self::pageUrl($key, ['create' => $create, 'isi' => $fill]);
+        $next = match ($key) {
+            'risiko' => 'Pilih juga Kemungkinan dan Dampak supaya levelnya terhitung.',
+            'tiket' => 'Klik Analisis AI di formulir untuk saran kategori dan prioritas.',
+            'aset' => 'Isi juga nilai Kerahasiaan, Integritas, dan Ketersediaan.',
+            default => null,
+        };
+        $text = 'Saya siapkan formulir ' . self::FORM_NAMES[$key] . ":\n" . implode("\n", $lines)
+            . "\n\nKlik Buka formulir, periksa isiannya, lalu klik Simpan. Belum ada yang tersimpan sebelum Anda klik Simpan."
+            . ($next ? "\n\n{$next}" : '');
+        $this->resolved = $flat;
+
+        return [
+            'answer' => $text,
+            'engine' => $plan['ai'] ? $this->llm->chatEngineName() . ' + data aplikasi' : 'Asisten',
+            'links' => [],
+            'actions' => [['label' => 'Buka formulir', 'url' => $url, 'point' => true]],
+        ];
+    }
+
+    /**
+     * Judul, aset, dan layanan dari kalimat pengguna. LLM lokal dipakai bila ada
+     * (lebih paham kalimat bebas); kalau tidak, kata perintah dan nama modul dibuang.
+     *
+     * @return array{judul: ?string, aset: string, layanan: string, ai: bool}
+     */
+    private function planAction(string $raw, string $key): array
+    {
+        $plain = trim(preg_replace('/^.*?\b(' . self::ACT_VERBS . ')\b\s*/iu', '', $raw) ?? $raw);
+        $plain = trim(preg_replace('/^(sebuah |satu |data |catatan |)(risiko sdm|risiko|tiket|aset|perubahan|program kerja|program|layanan|dokumen|catatan data|gangguan)?\s*(baru)?\s*(untuk|tentang|soal|mengenai|bahwa|kalau|:|-)?\s*/iu', '', $plain) ?? $plain, " .,!?\t\n");
+        $fallback = ['judul' => $plain !== '' ? Str::ucfirst($plain) : null, 'aset' => '', 'layanan' => '', 'ai' => false];
+        if (! $this->llm->chatAvailable()) {
+            return $fallback;
+        }
+
+        $what = ['tiket' => 'isi laporan gangguan (satu kalimat lengkap)', 'aset' => 'nama barangnya saja'][$key] ?? 'judul singkat yang menyebut masalahnya';
+        $out = $this->llm->generate(
+            "Pesan pengguna: \"{$raw}\"\n\nPengguna ingin mencatat data baru di modul " . self::FORM_NAMES[$key] . ".\n"
+            . "Tulis {$what} dalam Bahasa Indonesia yang rapi, tanpa kata perintah seperti \"tolong catat\" dan tanpa nama modul. Jangan menambah fakta yang tidak ada di pesan.\n"
+            . "Contoh: \"tambahkan aset laptop baru untuk bidang humas\" -> {\"judul\": \"Laptop Bidang Humas\"}; \"catat risiko server kepanasan, AC mati\" -> {\"judul\": \"Server kepanasan karena AC mati\"}.\n"
+            . 'Balas JSON saja: {"judul": "...", "aset": "nama perangkat/aplikasi yang disebut, atau kosong", "layanan": "nama layanan yang disebut, atau kosong"}',
+            true,
+            'Anda membantu mengisi formulir aplikasi BSSN ISMS. Jawab hanya JSON.'
+        );
+        $title = is_array($out) ? trim((string) ($out['judul'] ?? '')) : '';
+        // Judul umum ("Aset Baru", "Risiko") tidak berguna; pakai kalimat pengguna.
+        $title = trim(preg_replace('/^(risiko sdm|risiko|aset|tiket|program kerja|program|catatan|perubahan|layanan|dokumen)\s+(?=\S)/iu', '', $title) ?? $title);
+        if ($title === '' || mb_strlen($title) > 200 || preg_match('/^(aset|risiko|tiket|program|data|catatan|perubahan|layanan|dokumen)( (baru|sdm|kerja))*$/iu', $title)) {
+            return $fallback;
+        }
+
+        return ['judul' => Str::ucfirst($title), 'aset' => (string) ($out['aset'] ?? ''), 'layanan' => (string) ($out['layanan'] ?? ''), 'ai' => true];
+    }
+
+    /** Aset yang namanya paling cocok dengan kalimat; null bila tidak ada atau seri. */
+    private function matchAsset(string $text): ?Asset
+    {
+        return $this->bestNameMatch(Asset::query()->get(['id', 'name']), $text, ['aplikasi', 'perangkat', 'pemerintah', 'kota', 'resmi', 'terpusat', 'utama', 'ruang', 'baru', 'bidang']);
+    }
+
+    private function matchService(string $text): ?\App\Models\Service
+    {
+        return $this->bestNameMatch(\App\Models\Service::query()->get(['id', 'name']), $text, ['layanan', 'dan', 'resmi']);
+    }
+
+    private function bestNameMatch($rows, string $text, array $generic): ?object
+    {
+        $hay = self::normalize($text);
+        $scored = $rows->map(function ($row) use ($hay, $generic) {
+            $words = array_filter(preg_split('/[^\p{L}\p{N}]+/u', mb_strtolower($row->name)), fn ($w) => mb_strlen($w) >= 3 && ! in_array($w, $generic, true));
+            $hits = count(array_filter($words, fn ($w) => preg_match('/(?<![\p{L}\p{N}])' . preg_quote($w, '/') . '/u', $hay)));
+
+            return ['row' => $row, 'hits' => $hits];
+        })->filter(fn ($s) => $s['hits'] > 0)->sortByDesc('hits')->values();
+
+        if ($scored->isEmpty() || ($scored->count() > 1 && $scored[0]['hits'] === $scored[1]['hits'])) {
+            return null;
+        }
+
+        return $scored[0]['row'];
+    }
+
+    /**
+     * Pertanyaan bebas yang tidak tertangkap aturan: LLM lokal menebak maksudnya
+     * (JSON), lalu kode menjalankan jalur yang sudah ada. LLM tidak menjawab
+     * sendiri, jadi data dan angka tetap dari basis data.
+     *
+     * @return array{maksud: string, modul: string, judul: string, saringan: string, topik: string}|null
+     */
+    private function guessIntent(string $raw): ?array
+    {
+        if (! $this->llm->chatAvailable()) {
+            return null;
+        }
+        $out = $this->llm->generate(
+            "Pesan pengguna aplikasi BSSN ISMS: \"{$raw}\"\n\n"
+            . "Pilih SATU maksud: navigasi (ingin membuka halaman), tambah_data (ingin mencatat data baru), cari_data (ingin melihat atau menghitung data), cara_pakai (bertanya cara memakai fitur), penjelasan (bertanya arti atau alasan), tanya_dokumen (bertanya isi SOP atau panduan kerja), lain.\n"
+            . "Modul: aset, risiko, perubahan, layanan, tiket, data_informasi, sdm, pengetahuan, keamanan, bukti_dukung, atau kosong.\n"
+            // Contoh membantu model 9B (uji 29 Nov 2026: tanpa contoh, "catat risiko …" ditebak tanya_dokumen).
+            . "Contoh:\n"
+            . "- \"tolong catat risiko server kepanasan\" -> {\"maksud\": \"tambah_data\", \"modul\": \"risiko\", \"judul\": \"Server kepanasan\"}\n"
+            . "- \"aku mau lihat tiket yang belum beres\" -> {\"maksud\": \"cari_data\", \"modul\": \"tiket\", \"saringan\": \"terbuka\"}\n"
+            . "- \"gimana biar data excel aset masuk\" -> {\"maksud\": \"cara_pakai\", \"modul\": \"aset\", \"topik\": \"impor excel aset\"}\n"
+            . "- \"tempat ngurus keluhan warga di mana\" -> {\"maksud\": \"navigasi\", \"modul\": \"tiket\"}\n"
+            . "- \"ruang server bocor kena hujan harus ngapain\" -> {\"maksud\": \"tanya_dokumen\", \"topik\": \"penanganan insiden ruang server\"}\n"
+            . 'Balas JSON saja: {"maksud": "...", "modul": "...", "judul": "judul data baru bila tambah_data", "saringan": "kata saringan seperti kritis, terbuka, minggu ini", "topik": "pokok pertanyaan dalam 3-8 kata"}',
+            true,
+            'Anda memahami maksud pengguna aplikasi. Jawab hanya JSON.'
+        );
+        if (! is_array($out) || ! isset($out['maksud'])) {
+            return null;
+        }
+
+        return [
+            'maksud' => (string) $out['maksud'],
+            'modul' => str_replace(['bukti_dukung', 'data informasi'], ['bukti', 'data_informasi'], mb_strtolower((string) ($out['modul'] ?? ''))),
+            'judul' => trim((string) ($out['judul'] ?? '')),
+            'saringan' => trim((string) ($out['saringan'] ?? '')),
+            'topik' => trim((string) ($out['topik'] ?? '')),
+        ];
+    }
+
+    /**
+     * Kejadian nyata tanpa panduan di dokumen ("ruang server bocor, harus ngapain?"):
+     * jangan menebak isi SOP, tawarkan mencatatnya sebagai tiket atau risiko yang
+     * sudah terisi (uji 29 Nov 2026: jawaban lama berupa potongan SOP server yang tidak nyambung).
+     */
+    private function incidentAnswer(string $raw): ?array
+    {
+        $flat = self::normalize($raw);
+        if (! preg_match('/\b(bocor|banjir|kebakaran|terbakar|rusak|mati|hilang|dicuri|diretas|kena virus|virus|error|gangguan|tidak bisa|tidak dapat|lambat|down|kepanasan|korslet|jebol)\b/u', $flat)) {
+            return null;
+        }
+        $event = trim(preg_replace('/[,.;]?\s*(lalu|terus|jadi|trus)?\s*(saya |kita |kami )?(harus|perlu|sebaiknya)?\s*(ngapain|gimana|bagaimana|apa yang harus dilakukan|apa yang harus saya lakukan|dicatat di ?mana|dilaporkan ke ?mana|lapor ke ?mana).*$/iu', '', $raw) ?? $raw, " ,.?!\t\n");
+        if (str_word_count(Str::ascii($event)) < 2) {
+            return null;
+        }
+        $event = Str::ucfirst($event);
+        $risk = $this->actionAnswer($flat, $event, 'risiko', null);
+        $ticket = $this->actionAnswer($flat, $event, 'tiket', $event);
+        if ($risk === null && $ticket === null) {
+            return null;
+        }
+
+        $text = "Belum ada panduan khusus untuk kejadian ini di dokumen pengetahuan.\n\n"
+            . "Yang bisa dilakukan di aplikasi:\n"
+            . "1. Laporkan sebagai tiket, supaya petugas layanan segera menanganinya.\n"
+            . "2. Catat sebagai risiko, supaya penyebabnya dicegah dan modul lain ikut menindaklanjuti.\n\n"
+            . 'Isiannya sudah saya siapkan. Pilih salah satu tombol, periksa, lalu klik Simpan.';
+        $actions = [];
+        if ($ticket) {
+            $actions[] = ['label' => 'Laporkan sebagai tiket', 'url' => $ticket['actions'][0]['url'], 'point' => true];
+        }
+        if ($risk) {
+            $actions[] = ['label' => 'Catat sebagai risiko', 'url' => $risk['actions'][0]['url'], 'point' => true];
+        }
+        $this->resolved = $flat;
+
+        return ['answer' => $text, 'engine' => 'Asisten', 'links' => [], 'actions' => $actions];
     }
 
     /** Jawaban percakapan biasa, dengan contoh pertanyaan yang bisa diklik. */

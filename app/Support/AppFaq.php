@@ -86,7 +86,7 @@ class AppFaq
         'ai_model' => [
             'match' => ['/\b(ai|ainya|kecerdasan buatan|kecerdasan artifisial|model)\b.*\b(pakai|memakai|menggunakan|pake|jenis|merek|buatan|apa namanya)\b|\bpakai (ai|model) apa\b|\b(llm|ollama|llama)\b/u'],
             'answer' => "AI di aplikasi ini berjalan di server sendiri, bukan layanan di internet:\n"
-                . "• llama3.2 untuk menyusun kalimat jawaban dan ringkasan.\n"
+                . "• :chat_model untuk memahami pertanyaan bebas, menyusun kalimat jawaban, dan ringkasan.\n"
                 . "• bge-m3 untuk mencari bagian dokumen yang paling cocok dengan pertanyaan.\n\n"
                 . 'Keduanya dijalankan dengan Ollama. Nilai, level, dan prioritas tidak ditebak AI; semuanya dihitung dengan aturan tetap.',
         ],

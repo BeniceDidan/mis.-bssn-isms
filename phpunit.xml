@@ -37,6 +37,10 @@
         <!-- Tests never call a live model: AI features fall back to the
              deterministic rule engine. Tests that need a model fake HTTP. -->
         <env name="AI_PROVIDER" value="none"/>
+        <!-- Model dan alamat tetap, supaya tes tidak ikut setelan model di .env. -->
+        <env name="AI_CHAT_MODEL" value="llama3.2" force="true"/>
+        <env name="AI_OLLAMA_URL" value="http://127.0.0.1:11434" force="true"/>
+        <env name="AI_EMBED_URL" value="http://127.0.0.1:11434" force="true"/>
         <env name="MAIL_MAILER" value="array"/>
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
