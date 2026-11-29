@@ -69,7 +69,11 @@ class AppFaq
             'actions' => [['Buka Dashboard', 'dashboard', [], false]],
         ],
         'urutan' => [
-            'match' => ['/\b(duluan|dahulu|lebih dulu|terlebih dahulu|pertama kali|mulai dari mana|dari mana mulai|urutan(nya)?)\b.*\b(isi|mengisi|diisi|mulai|modul|data|input)\b|\b(isi|mengisi|diisi|modul)\b.*\b(duluan|dahulu|lebih dulu|pertama)\b/u'],
+            'match' => [
+                '/\b(duluan|dahulu|lebih dulu|terlebih dahulu|pertama kali|mulai dari mana|dari mana mulai|urutan(nya)?)\b.*\b(isi|mengisi|diisi|mulai|modul|data|input)\b|\b(isi|mengisi|diisi|modul)\b.*\b(duluan|dahulu|lebih dulu|pertama)\b/u',
+                // "Saya bingung, harus mulai dari mana?", "langkah pertama apa?", "baru pertama kali pakai".
+                '/\b(mulai dari mana|dari mana mulai|mulainya dari mana|harus mulai dari|langkah pertama|langkah awal|baru pertama kali|pertama kali pakai|pertama kali memakai)\b/u',
+            ],
             'answer' => "Mulai dari Manajemen Aset. Modul lain menunjuk ke aset, jadi asetnya harus terdaftar lebih dulu.\n\n"
                 . "Setelah itu:\n"
                 . "1. Catat orang yang mengurus di Manajemen SDM dan simpan SOP di Manajemen Pengetahuan.\n"

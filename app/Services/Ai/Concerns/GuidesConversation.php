@@ -745,7 +745,12 @@ trait GuidesConversation
         }
         $key = $this->pageKey($flat) ?? $this->currentPageKey();
         if ($key === null) {
-            return null;
+            // Di Dashboard "saya bingung" dijawab dengan urutan kerja, bukan tebakan.
+            if (! preg_match('/\bbingung\b/u', $flat) || ($faq = AppFaq::find('mulai dari mana')) === null) {
+                return null;
+            }
+
+            return ['answer' => $faq['answer'], 'engine' => 'Panduan aplikasi', 'links' => [], 'actions' => $faq['actions'], 'suggestions' => array_slice(self::STARTERS, 0, 3)];
         }
         $text = AppFaq::explain($key) ?? (self::PAGES[$key]['label'] . ': ' . self::PAGES[$key]['about']);
         $this->resolved = self::PAGES[$key]['label'];

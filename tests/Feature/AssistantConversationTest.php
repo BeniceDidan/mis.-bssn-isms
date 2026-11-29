@@ -176,6 +176,16 @@ class AssistantConversationTest extends TestCase
         $this->assertStringContainsString('Evaluasi Kinerja', $a->answer('Cara mengisi evaluasi layanan')['answer']);
     }
 
+    public function test_confused_newcomers_get_the_work_order(): void
+    {
+        $a = new AppAssistant();
+        foreach (['Saya bingung, harus mulai dari mana?', 'saya bingung', 'langkah pertama apa?', 'baru pertama kali pakai aplikasi ini'] as $q) {
+            $this->assertStringStartsWith('Mulai dari Manajemen Aset.', $a->answer($q)['answer'], $q);
+        }
+        // Di halaman modul, "saya bingung" tetap menjelaskan halaman itu.
+        $this->assertStringStartsWith('Manajemen Aset:', $a->answer('saya bingung', 'Manajemen Aset')['answer']);
+    }
+
     public function test_suggested_follow_ups_can_all_be_answered(): void
     {
         $a = new AppAssistant();
