@@ -159,6 +159,35 @@ class AssistantConversationTest extends TestCase
         $this->assertSame(1, preg_match('/^(?!.*Saya hanya).*Saya siapkan formulir Aset Baru/s', $r['answer']));
     }
 
+    public function test_fields_terms_and_pages_are_explained_from_where_the_user_is(): void
+    {
+        $a = new AppAssistant();
+
+        $this->assertStringContainsString('Jenis tiket', $a->answer('Kategori itu apa?', 'Manajemen Layanan')['answer']);
+        $this->assertStringStartsWith('Kategori Aset Data:', $a->answer('Kategori aset data diisi apa?', 'Manajemen Data & Informasi')['answer']);
+        $this->assertStringStartsWith('Kerentanan:', $a->answer('Kerentanan diisi apa?', 'Manajemen Risiko')['answer']);
+        $this->assertStringStartsWith('Aset TIK Terkait:', $a->answer('Aset TIK Terkait itu apa?', 'Manajemen Layanan')['answer']);
+        $this->assertStringContainsString('Standar Operasional Prosedur', $a->answer('Apa itu SOP?')['answer']);
+        $this->assertStringContainsString('Isian di formulir Risiko Baru', $a->answer('Isian formulir risiko baru', 'Manajemen Risiko')['answer']);
+        $here = $a->answer('Ini halaman apa?', 'Manajemen Aset');
+        $this->assertStringStartsWith('Manajemen Aset:', $here['answer']);
+        $this->assertNotEmpty($here['suggestions']);
+        $this->assertStringContainsString('pilih Keluar', $a->answer('Cara keluar dari aplikasi')['answer']);
+        $this->assertStringContainsString('Evaluasi Kinerja', $a->answer('Cara mengisi evaluasi layanan')['answer']);
+    }
+
+    public function test_suggested_follow_ups_can_all_be_answered(): void
+    {
+        $a = new AppAssistant();
+        foreach (['Manajemen Aset', 'Manajemen Risiko', 'Manajemen Layanan', 'Manajemen Data & Informasi'] as $page) {
+            foreach ($a->answer('Ini halaman apa?', $page)['suggestions'] as $next) {
+                $r = $a->answer($next, $page);
+                $this->assertNotSame(AppAssistant::OUT_OF_SCOPE, $r['answer'], "{$page}: {$next}");
+                $this->assertNotSame(AppAssistant::NOT_FOUND, $r['answer'], "{$page}: {$next}");
+            }
+        }
+    }
+
     public function test_quoted_button_names_missing_from_the_material_count_as_invented(): void
     {
         $this->assertTrue(AppAssistant::invents('Klik tombol "Laporkan" lalu "Kirim".', 'Klik Tiket Baru lalu Simpan.'));

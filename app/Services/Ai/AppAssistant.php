@@ -75,7 +75,7 @@ class AppAssistant
     private const MODULES = [
         'bukti' => ['label' => 'Bukti dukung', 'words' => ['bukti dukung', 'evaluasi bukti'], 'model' => EvidenceDocument::class, 'code' => 'record_code', 'title' => 'title', 'search' => ['title', 'original_name', 'unit_name', 'record_code'], 'level' => null, 'status' => null, 'link' => null, 'morph' => null],
         'sdm' => ['label' => 'Risiko SDM', 'words' => ['risiko sdm', 'sdm', 'pihak ketiga'], 'model' => HrRisk::class, 'code' => 'record_code', 'title' => 'title', 'search' => ['title', 'subject', 'record_code', 'pic'], 'level' => 'inherent_risk_level', 'status' => 'status', 'link' => null, 'morph' => 'hr_risk'],
-        'data_informasi' => ['label' => 'Data & Informasi', 'words' => ['data informasi', 'data dan informasi'], 'model' => DataInformation::class, 'code' => 'record_code', 'title' => 'title', 'search' => ['title', 'record_code', 'risk_type', 'pic'], 'level' => 'inherent_risk_level', 'status' => 'status', 'link' => 'asset_id', 'morph' => 'data_information'],
+        'data_informasi' => ['label' => 'Data & Informasi', 'words' => ['data informasi', 'data dan informasi', 'catatan data'], 'model' => DataInformation::class, 'code' => 'record_code', 'title' => 'title', 'search' => ['title', 'record_code', 'risk_type', 'pic'], 'level' => 'inherent_risk_level', 'status' => 'status', 'link' => 'asset_id', 'morph' => 'data_information'],
         'keamanan' => ['label' => 'Program keamanan informasi', 'words' => ['keamanan informasi', 'program keamanan', 'program kerja'], 'model' => SecurityProgram::class, 'code' => 'record_code', 'title' => 'program_kerja', 'search' => ['program_kerja', 'kegiatan', 'record_code', 'pic'], 'level' => null, 'status' => null, 'link' => 'asset_id', 'morph' => 'security_program'],
         'tiket' => ['label' => 'Tiket helpdesk', 'words' => ['tiket', 'helpdesk', 'aduan'], 'model' => ServiceTicket::class, 'code' => 'legacy_code', 'title' => 'issue', 'search' => ['issue', 'requester_name', 'legacy_code'], 'level' => 'priority', 'status' => 'status', 'link' => 'service_id', 'morph' => null],
         'keahlian' => ['label' => 'Peta keahlian', 'words' => ['ahli', 'keahlian', 'pakar', 'narasumber'], 'model' => KnowledgeExpert::class, 'code' => 'record_code', 'title' => 'nama_pegawai', 'search' => ['nama_pegawai', 'jabatan_unit', 'keahlian_spesifik', 'sertifikasi_lisensi'], 'level' => null, 'status' => null, 'link' => null, 'morph' => 'knowledge_expert'],
@@ -130,7 +130,10 @@ class AppAssistant
         'krn' => 'karena', 'dr' => 'dari', 'kpn' => 'kapan', 'msh' => 'masih', 'lg' => 'lagi', 'tgl' => 'tanggal', 'bln' => 'bulan',
         'mgg' => 'minggu', 'thn' => 'tahun', 'ttg' => 'tentang', 'jg' => 'juga', 'bs' => 'bisa', 'apaan' => 'apa', 'pw' => 'kata sandi',
         'password' => 'kata sandi', 'upload' => 'unggah', 'import' => 'impor', 'edit' => 'ubah', 'delete' => 'hapus',
-        'aku' => 'saya', 'kemana' => 'ke mana', 'pengen' => 'ingin', 'pengin' => 'ingin', 'pingin' => 'ingin', 'ngurusin' => 'mengurus', 'uploaded' => 'diunggah', 'imported' => 'diimpor', 'connected' => 'terhubung',
+        'aku' => 'saya', 'kemana' => 'ke mana', 'pengen' => 'ingin', 'pengin' => 'ingin', 'pingin' => 'ingin', 'ngurusin' => 'mengurus',
+        // Bahasa santai untuk perintah (uji 29 Nov 2026: "catetin", "nambah", "add").
+        'nambah' => 'tambah', 'nambahin' => 'tambahkan', 'tambahin' => 'tambahkan', 'catetin' => 'catatkan', 'catatin' => 'catatkan',
+        'catet' => 'catat', 'bikinin' => 'buatkan', 'add' => 'tambah', 'logout' => 'keluar', 'ngisi' => 'mengisi', 'gimana' => 'bagaimana', 'uploaded' => 'diunggah', 'imported' => 'diimpor', 'connected' => 'terhubung',
         'linked' => 'terhubung', 'integration' => 'integrasi', 'integrated' => 'terintegrasi', 'reference' => 'referensi',
         'references' => 'referensi', 'regulation' => 'regulasi', 'regulations' => 'regulasi', 'source' => 'sumber', 'sources' => 'sumber',
         // Inggris → Indonesia
@@ -157,7 +160,7 @@ class AppAssistant
         'diubah', 'hari', 'minggu', 'bulan', 'tahun', 'lalu', 'kemarin', 'sekarang', 'saat', 'menunggu', 'keputusan', 'diputuskan',
         'verifikasi', 'diverifikasi', 'ditangani', 'admin', 'dulu', 'apa saja', 'the', 'are', 'there', 'for', 'any', 'all', 'with', 'that',
         'this', 'have', 'has', 'from', 'about', 'please', 'which', 'many',
-        'semuanya', 'seluruhnya', 'lengkap', 'lengkapnya', 'selengkapnya', 'lainnya', 'iya', 'yaa', 'boleh', 'sekarang', 'kirim', 'kirimkan',
+        'semuanya', 'seluruhnya', 'lengkap', 'lengkapnya', 'selengkapnya', 'lainnya', 'iya', 'yaa', 'boleh', 'sekarang', 'kirim', 'kirimkan', 'catatan',
         ...self::MONTHS,
     ];
 
@@ -177,6 +180,7 @@ class AppAssistant
         $startedAt = microtime(true);
         $question = Str::limit(trim($question), 500, '');
         $this->resolved = null;
+        $this->currentPage = $page;
         $result = $this->respond($question, $page, $history);
         // Aturan tidak menangkap maksudnya: LLM lokal menebak maksud, kode yang menjawab.
         if (in_array($result['answer'], [self::OUT_OF_SCOPE, self::NOT_FOUND], true)
@@ -246,6 +250,16 @@ class AppAssistant
         if (($faq = $this->faqAnswer($flat)) !== null) {
             return $faq;
         }
+        // Isian formulir dan halaman yang sedang dibuka (kamus App\Support\AppFields).
+        if (($fields = $this->formFieldsAnswer($flat)) !== null) {
+            return $fields;
+        }
+        if (($field = $this->fieldAnswer($flat)) !== null) {
+            return $field;
+        }
+        if (($here = $this->hereAnswer($flat)) !== null) {
+            return $here;
+        }
         if (($explain = $this->moduleExplainAnswer($flat)) !== null) {
             return $explain;
         }
@@ -265,7 +279,7 @@ class AppAssistant
         $terms = $this->searchTerms($flat, $moduleKey, $intent);
 
         // "Kasih aku dokumen di manajemen layanan": PDF yang berhubungan dengan modul itu.
-        if ($intent['file'] && $moduleKey !== null && $moduleKey !== 'bukti' && $terms === [] && ! $intent['count'] && ! $intent['howto']) {
+        if ($intent['file'] && $moduleKey !== null && $moduleKey !== 'bukti' && $terms === [] && ! $intent['count'] && ! $intent['howto'] && $intent['filters'] === []) {
             return $this->moduleDocumentsAnswer($moduleKey);
         }
 
@@ -418,11 +432,16 @@ class AppAssistant
         $modul = $guess['modul'];
         $words = ['data_informasi' => 'data informasi', 'sdm' => 'risiko sdm', 'keamanan' => 'keamanan informasi', 'bukti' => 'bukti dukung'][$modul] ?? $modul;
         $ok = fn (?array $r) => $r !== null && ! in_array($r['answer'], [self::OUT_OF_SCOPE, self::NOT_FOUND], true) ? $r : null;
+        // Tebakan LLM hanya dipakai bila pertanyaannya memang menyebut modul atau perintah
+        // (uji 29 Nov 2026: "resep nasi goreng" ditebak "cari data di Data & Informasi").
+        $flat = self::normalize($question);
+        $mentions = $this->pageKey($flat) !== null || $this->detectModule($flat) !== null;
+        $commands = (bool) preg_match('/\b(' . self::ACT_VERBS . '|gangguan|keluhan|error|rusak|mati)\b/u', $flat);
 
         return match ($guess['maksud']) {
             'navigasi' => isset(self::PAGES[$modul]) ? $this->navigationAnswer($modul, true) : null,
-            'tambah_data' => $this->actionAnswer(self::normalize($question), $question, isset(self::TITLE_FIELDS[$modul]) ? $modul : null, $guess['judul'] ?: null),
-            'cari_data' => $modul !== '' ? $ok($this->respond(trim("daftar {$words} {$guess['saringan']}"), $page, [])) : null,
+            'tambah_data' => $commands ? $this->actionAnswer($flat, $question, isset(self::TITLE_FIELDS[$modul]) ? $modul : null, $guess['judul'] ?: null) : null,
+            'cari_data' => $modul !== '' && $mentions ? $ok($this->respond(trim("daftar {$words} {$guess['saringan']}"), $page, [])) : null,
             'cara_pakai' => $guess['topik'] !== '' ? $ok($this->respond('cara ' . $guess['topik'], $page, [])) : null,
             'penjelasan' => $guess['topik'] !== '' ? $ok($this->respond('apa itu ' . $guess['topik'], $page, [])) : null,
             'tanya_dokumen' => $guess['topik'] !== '' ? $ok($this->respond($guess['topik'], $page, [])) : null,
@@ -437,7 +456,8 @@ class AppAssistant
     /** Huruf kecil, spasi tunggal, bahasa santai/Inggris diubah ke baku. */
     public static function normalize(string $text): string
     {
-        $text = ' ' . EvidenceAssessor::flatten($text) . ' ';
+        // "Data & Informasi" ditulis dengan & di menu; samakan dengan "data dan informasi".
+        $text = ' ' . str_replace('&', ' dan ', EvidenceAssessor::flatten($text)) . ' ';
         $text = preg_replace('/[?!.,;:()"]+/u', ' ', $text) ?? $text;
         foreach (self::PHRASES as $from => $to) {
             $text = preg_replace('/(?<![\p{L}\p{N}])' . preg_quote($from, '/') . '(?![\p{L}\p{N}])/u', $to, $text) ?? $text;

@@ -12,6 +12,7 @@ use App\Models\SecurityProgram;
 use App\Models\ServiceTicket;
 use App\Support\AdminModules;
 use App\Support\AppFaq;
+use App\Support\AppFields;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\DB;
 
@@ -62,7 +63,7 @@ trait GuidesConversation
         'keamanan' => ['words' => ['keamanan informasi', 'program keamanan', 'program kerja', 'keamanan', 'program'], 'label' => 'Manajemen Keamanan Informasi', 'route' => 'security-programs.index', 'params' => [],
             'where' => 'di menu samping',
             'about' => 'Berisi program kerja supaya data dan layanan kantor tetap aman.'],
-        'data_informasi' => ['words' => ['data dan informasi', 'data informasi'], 'label' => 'Manajemen Data & Informasi', 'route' => 'data-information.index', 'params' => [],
+        'data_informasi' => ['words' => ['data dan informasi', 'data informasi', 'catatan data'], 'label' => 'Manajemen Data & Informasi', 'route' => 'data-information.index', 'params' => [],
             'where' => 'di menu samping',
             'about' => 'Mencatat masalah pada data, supaya data tetap benar dan aman.'],
         'perubahan' => ['words' => ['perubahan'], 'label' => 'Manajemen Perubahan', 'route' => 'changes.index', 'params' => [],
@@ -122,7 +123,7 @@ trait GuidesConversation
     ];
 
     /** Kata kerja "lakukan untuk saya" (setelah normalize). */
-    private const ACT_VERBS = 'catat|catatkan|tambah|tambahkan|buat|buatkan|bikin|bikinkan|input|inputkan|masukkan|daftarkan|laporkan|lapor|ajukan|usulkan|rekam';
+    private const ACT_VERBS = 'catat|catatkan|tambah|tambahkan|buat|buatkan|bikin|bikinkan|buatin|input|inputkan|masukkan|daftarkan|laporkan|lapor|ajukan|usulkan|rekam';
 
     /** Pengganti nama tombol "X Baru" dalam kalimat. */
     private const FORM_NAMES = [
@@ -143,6 +144,9 @@ trait GuidesConversation
     /** Pertanyaan yang sudah dipahami, dikembalikan sebagai 'topic' untuk riwayat berikutnya. */
     private ?string $resolved = null;
 
+    /** Nama halaman yang sedang dibuka penanya (dari komponen Assistant), mis. "Manajemen Risiko". */
+    private ?string $currentPage = null;
+
     /** Sapaan, terima kasih, "kamu bisa apa?", "oke": dijawab ramah, bukan ditolak. */
     private function smallTalk(string $flat): ?array
     {
@@ -157,7 +161,8 @@ trait GuidesConversation
             return $this->chat('Sama-sama. Kalau ada yang ingin ditanyakan lagi, tulis saja di sini.');
         }
         if (preg_match('/\b(bisa apa|bisa bantu apa|apa yang bisa (kamu|anda|asisten)|apa saja yang bisa (kamu|anda|asisten)|kamu siapa|siapa kamu|anda siapa|siapa anda|kamu itu apa|kemampuan (kamu|anda|asisten))\b/u', $flat)
-            || preg_match('/^(bantuan|help|tolong|bantu saya|tolong bantu|tolong bantu saya)$/u', $flat)) {
+            || preg_match('/\b(kamu|anda|asisten)\b.*\b(bisa|dapat)\b.*\b(apa|ngapain)\b/u', $flat)
+            || preg_match('/^(bantuan|help|help me|tolong|bantu saya|bantuin saya|tolong bantu|tolong bantu saya|tolong bantuin)$/u', $flat)) {
             return $this->chat("Saya Asisten BSSN ISMS.\n\n" . self::CAPABILITIES, self::STARTERS);
         }
         if ($words <= 3 && preg_match('/^(ok|oke|okay|okey|okee|sip|siap|baik|baiklah|mantap|noted|paham|mengerti|oh begitu|oh gitu|oh oke|oh|wah|keren|bagus)\b/u', $flat)) {
@@ -246,7 +251,7 @@ trait GuidesConversation
             $actions[] = ['label' => 'Tunjukkan tombol ' . self::ADD_BUTTONS[$key], 'url' => self::pageUrl($key, ['tunjuk' => 'add-button']), 'point' => true];
         }
 
-        return ['answer' => $text, 'engine' => 'Asisten', 'links' => [], 'actions' => $actions, 'go' => $go ? $url : null];
+        return ['answer' => $text, 'engine' => 'Asisten', 'links' => [], 'actions' => $actions, 'go' => $go ? $url : null, 'suggestions' => $this->suggestFor($key, 'here')];
     }
 
     /** "saya mau lapor gangguan website", "mau melaporkan insiden". */
@@ -292,7 +297,8 @@ trait GuidesConversation
     /** "cara menambah aset", "di mana saya menambah aset?", "saya mau mencatat risiko baru". */
     private function howToAddAnswer(string $flat): ?array
     {
-        if (! $this->wantsToAdd($flat) || ! preg_match('/\b(cara|caranya|bagaimana|di mana|mau|ingin|pengen|bisa|tombol|langkah)\b/u', $flat)) {
+        if (! $this->wantsToAdd($flat) || ! preg_match('/\b(cara|caranya|bagaimana|di mana|mau|ingin|pengen|bisa|tombol|langkah)\b/u', $flat)
+            || preg_match('/\bevaluasi\b/u', $flat)) {
             return null;
         }
         // "tiket baru" lebih spesifik daripada "layanan"; selebihnya urutan PAGES.
@@ -314,7 +320,7 @@ trait GuidesConversation
             $actions[] = ['label' => 'Langsung isi formulir', 'url' => self::pageUrl($key, ['create' => 1])];
         }
 
-        return ['answer' => $text, 'engine' => 'Panduan aplikasi', 'links' => [], 'actions' => $actions];
+        return ['answer' => $text, 'engine' => 'Panduan aplikasi', 'links' => [], 'actions' => $actions, 'suggestions' => $this->suggestFor($key, 'add')];
     }
 
     /**
@@ -446,7 +452,7 @@ trait GuidesConversation
             $actions[] = ['label' => 'Tunjukkan tombol Unggah', 'url' => self::pageUrl($key, ['tunjuk' => 'evidence-upload-button']), 'point' => true];
         }
 
-        return ['answer' => $text, 'engine' => 'Panduan aplikasi', 'links' => [], 'actions' => $actions];
+        return ['answer' => $text, 'engine' => 'Panduan aplikasi', 'links' => [], 'actions' => $actions, 'suggestions' => $this->suggestFor($key, 'here')];
     }
 
     /**
@@ -655,6 +661,120 @@ trait GuidesConversation
         $this->resolved = $flat;
 
         return ['answer' => $text, 'engine' => 'Asisten', 'links' => [], 'actions' => $actions];
+    }
+
+    /** Halaman yang sedang dibuka (label dari komponen Assistant) → kunci PAGES. */
+    private function currentPageKey(): ?string
+    {
+        if ($this->currentPage === null) {
+            return null;
+        }
+        if ($this->currentPage === 'Evaluasi Bukti Dukung') {
+            return 'bukti';
+        }
+        foreach (self::PAGES as $key => $page) {
+            if ($page['label'] === $this->currentPage) {
+                return $key;
+            }
+        }
+
+        return null;
+    }
+
+    /** "Kerentanan diisi apa?", "Strategi Penanganan itu apa?", "kolom Kode Personil buat apa?". */
+    private function fieldAnswer(string $flat): ?array
+    {
+        $cue = (bool) preg_match('/\b(itu apa|apa itu|apa maksud|maksudnya|maksud|arti|artinya|diisi apa|isi apa|diisi dengan apa|harus diisi|contoh|contohnya|pilihan|pilihannya|pilih apa|bedanya|kolom|isian|untuk apa|buat apa|cara mengisi|cara isi|wajib|bingung|atau)\b/u', $flat);
+        $words = count(preg_split('/\s+/u', $flat, -1, PREG_SPLIT_NO_EMPTY));
+        if ((! $cue && $words > 6) || preg_match('/\b(berapa|daftar|tampilkan|carikan|cara menambah|tambahkan|catat)\b/u', $flat)) {
+            return null;
+        }
+        // Halaman yang sedang dibuka lebih kuat daripada modul yang kebetulan disebut
+        // ("Kategori aset data diisi apa?" di Data & Informasi bukan Kategori aset).
+        $here = $this->currentPageKey();
+        $module = $here ?? $this->pageKey($flat);
+        $entry = AppFields::find($flat, array_values(array_filter([$here, $here === 'layanan' ? 'tiket' : null, $this->pageKey($flat)])));
+        // Tanpa kata tanya ("peran admin dan user") hanya dijawab bila kolomnya ada di halaman ini.
+        if ($entry === null || (! $cue && ($here === null || ! in_array($here, $entry['modules'], true) || mb_strlen($flat) > 40))) {
+            return null;
+        }
+        $this->resolved = $flat;
+        $key = collect($entry['modules'])->first(fn ($m) => $m === $module) ?? $entry['modules'][0];
+        $actions = isset(self::ADD_BUTTONS[$key]) ? [['label' => 'Buka formulir ' . self::FORM_NAMES[$key], 'url' => self::pageUrl($key, ['create' => $key === 'tiket' ? 'tiket' : 1]), 'point' => true]] : [];
+
+        return [
+            'answer' => "{$entry['label']}: {$entry['text']}",
+            'engine' => 'Panduan aplikasi',
+            'links' => [],
+            'actions' => $key === 'layanan' && str_contains($entry['label'], 'Tiket') ? [] : $actions,
+            'suggestions' => $this->suggestFor($key, 'field'),
+        ];
+    }
+
+    /** "Formulir risiko isinya apa saja?", "kolom apa saja di aset?". */
+    private function formFieldsAnswer(string $flat): ?array
+    {
+        if (! preg_match('/^(isian|kolom|isi)\s+(formulir|form)\b|\b(formulir|form|isian|kolom|field)\w*\b.*\b(apa saja|isinya|daftar|semua|ada apa)\b/u', $flat)) {
+            return null;
+        }
+        $key = $this->pageKey($flat) ?? $this->currentPageKey();
+        if ($key === null || ($fields = AppFields::forModule($key)) === []) {
+            return null;
+        }
+        $lines = collect($fields)
+            ->reject(fn ($f) => in_array($f['label'], ['Kode Personil', 'Kolom Tambahan', 'Isian lain (opsional)'], true))
+            ->map(fn ($f) => '• ' . $f['label'] . ': ' . Str::before(str_replace("\n", ' ', $f['text']), '. ') . '.')
+            ->unique()->values();
+        $this->resolved = $flat;
+
+        return [
+            'answer' => 'Isian di formulir ' . (self::FORM_NAMES[$key] ?? self::PAGES[$key]['label']) . ":\n" . $lines->implode("\n")
+                . "\n\nKode Personil dan Kolom Tambahan ada di bagian Isian lain (opsional) dan boleh dikosongkan.",
+            'engine' => 'Panduan aplikasi',
+            'links' => [],
+            'actions' => isset(self::ADD_BUTTONS[$key]) ? [['label' => 'Buka formulirnya', 'url' => self::pageUrl($key, ['create' => $key === 'tiket' ? 'tiket' : 1]), 'point' => true]] : [],
+            'suggestions' => $this->suggestFor($key, 'form'),
+        ];
+    }
+
+    /** "Ini halaman apa?", "di sini bisa ngapain?", "saya bingung": jelaskan halaman yang sedang dibuka. */
+    private function hereAnswer(string $flat): ?array
+    {
+        if (! preg_match('/\b(halaman ini|menu ini|modul ini|fitur ini|di sini|disini|saya bingung|bingung|ini apa|ini halaman apa|bisa ngapain|bisa apa saja di sini)\b/u', $flat)) {
+            return null;
+        }
+        $key = $this->pageKey($flat) ?? $this->currentPageKey();
+        if ($key === null) {
+            return null;
+        }
+        $text = AppFaq::explain($key) ?? (self::PAGES[$key]['label'] . ': ' . self::PAGES[$key]['about']);
+        $this->resolved = self::PAGES[$key]['label'];
+        $actions = isset(self::ADD_BUTTONS[$key]) ? [['label' => 'Tunjukkan tombol ' . self::ADD_BUTTONS[$key], 'url' => self::pageUrl($key, ['tunjuk' => 'add-button']), 'point' => true]] : [];
+
+        return ['answer' => $text, 'engine' => 'Panduan aplikasi', 'links' => [], 'actions' => $actions, 'suggestions' => $this->suggestFor($key, 'here')];
+    }
+
+    /**
+     * Saran pertanyaan lanjutan supaya percakapan terus jalan. Setiap saran
+     * sudah diuji bisa dijawab (tests/Feature/AssistantConversationTest).
+     *
+     * @return array<int, string>
+     */
+    private function suggestFor(?string $key, string $after): array
+    {
+        if ($key === null || ! isset(self::PAGES[$key])) {
+            return array_slice(self::STARTERS, 0, 3);
+        }
+        $label = self::PAGES[$key]['label'];
+        $noun = self::NOUNS[$key] ?? null;
+        $all = array_values(array_filter([
+            $after !== 'form' && isset(self::ADD_BUTTONS[$key]) ? 'Isian formulir ' . Str::lower(self::FORM_NAMES[$key]) : null,
+            $after !== 'add' && $noun ? 'Cara menambah ' . $noun : null,
+            $after !== 'here' && isset(AppFaq::MODULES[$key]) ? 'Apa fungsi ' . $label . '?' : null,
+            \App\Support\IntegrationMap::for($key) !== null ? 'Alur data ' . $label : null,
+        ]));
+
+        return array_slice($all, 0, 3);
     }
 
     /** Jawaban percakapan biasa, dengan contoh pertanyaan yang bisa diklik. */

@@ -33,11 +33,34 @@ class Assistant extends Component
     private const SESSION_KEY = 'assistant.messages';
 
     public const EXAMPLES = [
-        'Cara menambah aset baru',
-        'Cari SOP permohonan server',
-        'Berkas yang saya unggah nyambung ke mana?',
-        'Dasar aturan manajemen risiko',
+        'Alur aplikasi ini bagaimana?',
+        'Modul mana yang diisi duluan?',
+        'Berapa risiko kritis?',
+        'Catat risiko server kepanasan',
     ];
+
+    /**
+     * Sapaan pembuka sesuai halaman (masukan pengguna 29 Nov 2026: "beri sapaan
+     * yang relevan, buat interaktif"). Setiap contoh sudah diuji bisa dijawab.
+     */
+    private const PAGE_EXAMPLES = [
+        'Manajemen Aset' => ['Ini halaman apa?', 'Kerahasiaan, Integritas, Ketersediaan itu apa?', 'Berapa aset kritis?', 'Tambahkan aset laptop baru untuk Bidang Humas'],
+        'Manajemen Risiko' => ['Cara menghitung level risiko', 'Kerentanan diisi apa?', 'Risiko yang masih terbuka', 'Catat risiko server kepanasan'],
+        'Manajemen Perubahan' => ['Ini halaman apa?', 'Jenis perubahan positif atau negatif?', 'Perubahan yang menunggu verifikasi', 'Isian formulir perubahan baru'],
+        'Manajemen Data & Informasi' => ['Ini halaman apa?', 'Kategori aset data diisi apa?', 'Data & informasi yang menunggu verifikasi', 'Alur data Manajemen Data & Informasi'],
+        'Manajemen SDM' => ['Ini halaman apa?', 'Kode Personil itu apa?', 'Apa bedanya risiko dan risiko SDM?', 'Isian formulir risiko sdm baru'],
+        'Manajemen Pengetahuan' => ['Cari SOP permohonan server', 'Tacit dan explicit itu apa?', 'Cara menambah dokumen pengetahuan', 'Bedanya Tanya Dokumen dengan Asisten?'],
+        'Manajemen Keamanan Informasi' => ['Ini halaman apa?', 'Target & realisasi tahunan diisi apa?', 'Kenapa ada program yang dibuat otomatis?', 'Buatkan program pelatihan phishing untuk pegawai'],
+        'Manajemen Layanan' => ['P1 itu apa?', 'Tiket yang masih terbuka', 'Laporkan gangguan e-surat tidak bisa dibuka', 'Target ketersediaan itu apa?'],
+        'Evaluasi Bukti Dukung' => ['Nilai bukti dukung dari mana?', 'Level 1 sampai 5 artinya apa?', 'Cara unggah bukti dukung', 'Apakah nilainya resmi?'],
+        'Profil' => ['Cara ganti kata sandi', 'Alur aplikasi ini bagaimana?', 'Modul mana yang diisi duluan?'],
+    ];
+
+    /** @return array<int, string> */
+    public function examples(): array
+    {
+        return self::PAGE_EXAMPLES[$this->page] ?? self::EXAMPLES;
+    }
 
     #[Locked]
     public array $messages = [];
@@ -112,6 +135,6 @@ class Assistant extends Component
 
     public function render()
     {
-        return view('livewire.assistant', ['examples' => self::EXAMPLES]);
+        return view('livewire.assistant', ['examples' => $this->examples()]);
     }
 }

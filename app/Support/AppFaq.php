@@ -167,10 +167,57 @@ class AppFaq
             'actions' => [['Buka Evaluasi Bukti Dukung', 'evidence.index', [], false]],
         ],
         'bukti_resmi' => [
-            'match' => ['/\bresmi\b.*\b(bukti|nilai)\b|\b(bukti|nilai)\b.*\bresmi\b/u'],
+            'match' => ['/\bresmi\b.*\b(bukti|nilai)\w*\b|\b(bukti|nilai)\w*\b.*\bresmi\b/u'],
             'answer' => "Bukan. Pemeriksaan di aplikasi ini adalah latihan sebelum dinilai asesor. Nilai resmi tetap diberikan tim asesor.\n\n"
                 . 'Aplikasi hanya membantu melihat level yang kemungkinan tercapai dan unsur yang masih kurang. Keputusan diterima, diperbaiki, atau ditolak tetap di tangan admin modul.',
             'actions' => [['Buka Evaluasi Bukti Dukung', 'evidence.index', [], false]],
+        ],
+        // Uji 29 Nov 2026 (322 pertanyaan): hal-hal di bawah ini belum terjawab atau tertukar.
+        'keluar' => [
+            'match' => ['/\b(cara|bagaimana|tombol|di mana|mau|ingin)\b.*\b(keluar|logout)\b(?!.*\b(data|tiket|risiko)\b)|^(keluar|logout)$/u'],
+            'answer' => 'Klik nama Anda di pojok kanan atas, lalu pilih Keluar.',
+        ],
+        'pembuat' => [
+            'match' => ['/\b(siapa|yang)\b.*\b(membuat|bikin|mengembangkan|developer|pembuat|pengembang)\b/u'],
+            'skip' => '/\b(risiko|tiket|data|aset|dokumen|perubahan|catatan)\b/u',
+            'answer' => "Aplikasi ini dibuat dalam kegiatan magang di Diskominfo, sebagai rancangan BSSN ISMS.\n\nUntuk pertanyaan teknis atau permintaan perubahan, sampaikan ke admin aplikasi.",
+        ],
+        'riwayat_terkait' => [
+            'match' => ['/\briwayat terkait\b/u'],
+            'answer' => "Riwayat Terkait ada di detail setiap aset: buka Manajemen Aset, lalu klik ikon Lihat Detail pada asetnya.\n\nIsinya semua catatan dari modul lain yang memilih aset itu: risiko, perubahan, data & informasi, pengetahuan, layanan, dan program keamanan. Jadi semua hal tentang satu aset terkumpul di satu tempat.",
+            'actions' => [['Buka Manajemen Aset', 'assets.index', [], false]],
+        ],
+        'nilai_ulang' => [
+            'match' => ['/\b(nilai ulang|menilai ulang|dinilai ulang|periksa ulang|memeriksa ulang)\b/u'],
+            'answer' => 'Buka Evaluasi Bukti Dukung, klik dokumennya, lalu klik Nilai ulang di panel detail. Sistem memeriksa lagi isi PDF-nya dengan daftar syarat yang berlaku sekarang. Tidak perlu mengunggah ulang.',
+            'actions' => [['Buka Evaluasi Bukti Dukung', 'evidence.index', [], false]],
+        ],
+        'keputusan_bukti' => [
+            'match' => ['/\b(siapa|yang)\b.*\b(memutuskan|menentukan|menerima|menolak|menyetujui)\b.*\bbukti\b|\bkeputusan\b.*\bbukti\b|\bbukti\b.*\b(diterima|ditolak|perlu perbaikan)\b.*\b(siapa|bagaimana|cara)\b/u'],
+            'answer' => "Admin modul yang dinilai. Di panel detail bukti dukung, admin memilih Diterima, Perlu perbaikan, atau Ditolak.\n\nNilai dari sistem hanya bahan pertimbangan; keputusan tetap di tangan admin, dan nilai resmi dari asesor.",
+            'actions' => [['Buka Evaluasi Bukti Dukung', 'evidence.index', [], false]],
+        ],
+        'evaluasi_layanan' => [
+            'match' => ['/\bevaluasi (layanan|kinerja)\b/u'],
+            'answer' => "Cara mengisi evaluasi layanan:\n1. Buka Manajemen Layanan.\n2. Klik ikon Lihat Detail pada layanannya.\n3. Di bagian Evaluasi Kinerja, klik Tambah.\n4. Isi Ketersediaan Tercapai, Status Capaian, Total Gangguan, Rata-rata Waktu Pemulihan, dan rekomendasi, lalu klik Simpan.",
+            'actions' => [['Buka Manajemen Layanan', 'services.index', [], false]],
+        ],
+        'peta_keahlian' => [
+            'match' => ['/\bpeta keahlian\b/u'],
+            'skip' => '/\b(berapa|daftar|tampilkan|siapa ahli)\b/u',
+            'answer' => 'Peta Keahlian adalah tab di Manajemen Pengetahuan berisi daftar pegawai dan keahliannya, supaya tahu harus bertanya ke siapa. Isinya: nama, jabatan & unit kerja, keahlian, sertifikasi, dan peran (Mentor/SME, Kontributor Utama, atau Kontributor).',
+            'actions' => [['Buka Peta Keahlian', 'knowledge.index', ['tab' => 'keahlian'], false]],
+        ],
+        'aktivitas_berbagi' => [
+            'match' => ['/\baktivitas berbagi\b|\bkegiatan berbagi\b/u'],
+            'skip' => '/\b(berapa|daftar|tampilkan)\b/u',
+            'answer' => 'Aktivitas Berbagi adalah tab di Manajemen Pengetahuan untuk mencatat kegiatan berbagi ilmu, misalnya sosialisasi atau pelatihan internal. Isinya: nama kegiatan, tanggal, jumlah peserta, materi, narasumber, dan tautan bukti. Kegiatan ini ikut dihitung di Manajemen Keamanan Informasi.',
+            'actions' => [['Buka Aktivitas Berbagi', 'knowledge.index', ['tab' => 'aktivitas'], false]],
+        ],
+        'otomatis' => [
+            'match' => ['/\b(kenapa|mengapa|dari mana|siapa)\b.*\b(otomatis|sendiri)\b/u'],
+            'skip' => '/\b(tiket|level|nilai|kritikalitas|kode)\b/u',
+            'answer' => "Catatan otomatis dibuat sistem saat sebuah risiko naik menjadi Tinggi atau Kritis:\n• satu program kerja di Keamanan Informasi (diawali \"Tindak lanjut keamanan\"),\n• satu usulan di Perubahan (diawali \"Implementasi solusi keamanan\"),\n• satu catatan di Data & Informasi (diawali \"Tinjauan data & informasi\"),\n• tiket di Layanan bila asetnya dipakai sebuah layanan.\n\nSemuanya berstatus Menunggu Verifikasi sampai diperiksa admin modul masing-masing.",
         ],
         'kritikalitas' => [
             'match' => ['/\b(apa itu|arti|maksud|maksudnya|itu apa|artinya)\b.*\bkritikalitas\b|\bkritikalitas\b.*\b(itu apa|artinya|maksudnya|apa)\b/u'],
@@ -294,9 +341,35 @@ class AppFaq
         ],
     ];
 
+    /** Istilah dan singkatan yang sering ditanyakan (sama dengan slide "Arti istilah"). Kunci = pola kata. */
+    public const TERMS = [
+        'sop' => 'SOP singkatan dari Standar Operasional Prosedur: panduan langkah kerja baku, misalnya SOP Permohonan Server. SOP disimpan di Manajemen Pengetahuan dan isinya bisa ditanya di Tanya Dokumen.',
+        'opd' => 'OPD singkatan dari Organisasi Perangkat Daerah, yaitu dinas atau badan di pemerintah daerah, misalnya Diskominfo atau Dinas Pendidikan.',
+        'bssn' => 'BSSN singkatan dari Badan Siber dan Sandi Negara, lembaga pemerintah yang mengurus keamanan siber. Sebagian aturan keamanan informasi di aplikasi ini mengikuti peraturan BSSN.',
+        'tik' => 'TIK singkatan dari Teknologi Informasi dan Komunikasi: perangkat, aplikasi, jaringan, dan data.',
+        'tte' => 'TTE singkatan dari Tanda Tangan Elektronik: tanda tangan digital pada dokumen. Pemeriksaan bukti dukung mengecek apakah TTE tertanam di PDF.',
+        'csirt' => 'CSIRT adalah tim tanggap insiden siber. Prosedur Penanganan Insiden Siber meminta setiap dugaan insiden dilaporkan ke tim ini atau ke helpdesk.',
+        'indeks kami' => 'Indeks KAMI adalah alat ukur dari BSSN untuk menilai kesiapan keamanan informasi sebuah instansi. Di aplikasi ini hanya dipakai sebagai pembanding, bukan sebagai nilai bukti dukung.',
+        'asesor' => 'Asesor adalah orang atau tim yang memberi nilai resmi evaluasi pemerintah digital. Nilai di Evaluasi Bukti Dukung hanya latihan sebelum dinilai asesor.',
+        'admin modul' => 'Admin modul adalah admin yang memegang satu modul, misalnya Admin Risiko. Ia memeriksa (verifikasi) data di modulnya dan memutuskan bukti dukungnya.',
+        'helpdesk' => 'Helpdesk adalah layanan bantuan untuk pengguna. Di aplikasi ini berupa tab Tiket Helpdesk di Manajemen Layanan: keluhan dan gangguan dicatat sebagai tiket.',
+        'diskominfo' => 'Diskominfo singkatan dari Dinas Komunikasi dan Informatika, pengelola teknologi di pemerintah daerah dan pengguna aplikasi ini.',
+        'verifikasi' => 'Verifikasi artinya data diperiksa admin modulnya. Data dari pengguna biasa, admin modul lain, atau dari sistem berstatus Menunggu Verifikasi sampai admin memilih Setujui atau Tolak / Minta Koreksi.',
+    ];
+
     /** @return array{id: string, answer: string, actions: array}|null */
     public static function find(string $flat): ?array
     {
+        $cues = '/\b(apa itu|itu apa|apa sih|arti|artinya|singkatan|kepanjangan|maksud|maksudnya|pengertian|dari|sih|ya|dong|kak)\b/u';
+        if (preg_match($cues, $flat)) {
+            // Istilahnya harus pokok pertanyaan: "Apa itu TIK?" ya, "Aset TIK Terkait itu apa?" bukan.
+            $subject = trim(preg_replace('/\s+/u', ' ', preg_replace($cues, ' ', $flat)));
+            foreach (self::TERMS as $term => $answer) {
+                if ($subject === $term) {
+                    return ['id' => 'istilah_' . $term, 'answer' => $answer, 'actions' => []];
+                }
+            }
+        }
         foreach (self::ENTRIES as $id => $entry) {
             if (isset($entry['skip']) && preg_match($entry['skip'], $flat)) {
                 continue;

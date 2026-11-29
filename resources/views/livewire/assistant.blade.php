@@ -83,7 +83,10 @@
 
         <div x-ref="list" class="flex flex-1 flex-col gap-5 overflow-y-auto px-4 py-4" data-tour="assistant-messages">
             @if (! $messages)
-                <div x-show="! pending" class="mt-auto flex flex-wrap gap-2">
+                <p x-show="! pending" class="mt-auto text-sm text-gray-700">
+                    Halo! {{ $page && $page !== 'Dashboard' ? 'Anda di ' . $page . '.' : 'Saya Asisten BSSN ISMS.' }} Mau dibantu apa? Tanya apa saja tentang aplikasi ini.
+                </p>
+                <div x-show="! pending" class="flex flex-wrap gap-2">
                     @foreach ($examples as $example)
                         <button type="button" @click="ask(@js($example))" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left text-sm text-gray-700 hover:border-brand-300 hover:bg-slate-50">{{ $example }}</button>
                     @endforeach
