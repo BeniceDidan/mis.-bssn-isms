@@ -2,6 +2,7 @@
 
 namespace App\Services\Ai\Concerns;
 
+use App\Services\Ai\KnowledgeSearch;
 use App\Models\Asset;
 use App\Models\Change;
 use App\Models\DataInformation;
@@ -632,7 +633,7 @@ trait GuidesConversation
     private function incidentAnswer(string $raw): ?array
     {
         $flat = self::normalize($raw);
-        if (! preg_match('/\b(bocor|banjir|kebakaran|terbakar|rusak|mati|hilang|dicuri|diretas|kena virus|virus|error|gangguan|tidak bisa|tidak dapat|lambat|down|kepanasan|korslet|jebol)\b/u', $flat)) {
+        if (! preg_match('/\b(bocor|banjir|kebakaran|terbakar|rusak|mati|hilang|dicuri|diretas|dihack|kena hack|dibobol|kebobolan|disusupi|tersusupi|judi|deface|diserang|serangan|phishing|malware|ransomware|terinfeksi|kena virus|virus|error|gangguan|tidak bisa|tidak dapat|lambat|down|kepanasan|korslet|jebol)\b/u', $flat)) {
             return null;
         }
         $event = trim(preg_replace('/[,.;]?\s*(lalu|terus|jadi|trus)?\s*(saya |kita |kami )?(harus|perlu|sebaiknya)?\s*(ngapain|gimana|bagaimana|apa yang harus dilakukan|apa yang harus saya lakukan|dicatat di ?mana|dilaporkan ke ?mana|lapor ke ?mana).*$/iu', '', $raw) ?? $raw, " ,.?!\t\n");
@@ -646,8 +647,12 @@ trait GuidesConversation
             return null;
         }
 
-        $text = "Belum ada panduan khusus untuk kejadian ini di dokumen pengetahuan.\n\n"
-            . "Yang bisa dilakukan di aplikasi:\n"
+        // Uji 30 Nov 2026: "Website kita disusupi iklan judi, apa yang harus dilakukan?" ditolak,
+        // padahal Prosedur Penanganan Insiden Siber cocok (skor 0,496, di bawah ambang umum 0,5).
+        // Untuk kejadian, SOP yang cukup dekat dipakai dulu, lalu tawarkan tiket dan risiko.
+        [$guide, $links] = $this->incidentGuide($flat);
+        $text = ($guide ?? 'Belum ada panduan khusus untuk kejadian ini di dokumen pengetahuan.') . "\n\n"
+            . "Supaya tercatat dan ditangani:\n"
             . "1. Laporkan sebagai tiket, supaya petugas layanan segera menanganinya.\n"
             . "2. Catat sebagai risiko, supaya penyebabnya dicegah dan modul lain ikut menindaklanjuti.\n\n"
             . 'Isiannya sudah saya siapkan. Pilih salah satu tombol, periksa, lalu klik Simpan.';
@@ -660,7 +665,45 @@ trait GuidesConversation
         }
         $this->resolved = $flat;
 
-        return ['answer' => $text, 'engine' => 'Asisten', 'links' => [], 'actions' => $actions];
+        return ['answer' => $text, 'engine' => $guide ? 'Dokumen pengetahuan + Asisten' : 'Asisten', 'links' => $links, 'actions' => $actions];
+    }
+
+    /**
+     * Panduan dari dokumen pengetahuan untuk sebuah kejadian: ringkasan LLM dari
+     * potongan SOP yang cocok (ambang 0,45), atau nama dokumennya saja bila LLM
+     * tidak tersedia atau jawabannya mengarang.
+     *
+     * @return array{0: ?string, 1: array<int, array<string, mixed>>}
+     */
+    private function incidentGuide(string $flat): array
+    {
+        try {
+            $hits = (new KnowledgeSearch($this->llm))->retrieve($flat, 3);
+        } catch (\Throwable) {
+            return [null, []];
+        }
+        $best = $hits->first()['score'] ?? 0;
+        $chunks = $hits->filter(fn ($hit) => $hit['score'] >= 0.45 && $hit['score'] >= $best - 0.04)->values();
+        if ($chunks->isEmpty()) {
+            return [null, []];
+        }
+        $files = $this->filesFromChunks($chunks);
+        $summary = $this->compose($flat, $this->currentPage, [], collect(), $chunks, $files);
+        // LLM membaca SOP-nya dan tidak menemukan jawaban: dokumen itu bukan panduan kejadian ini.
+        if ($summary !== null && preg_match('/\b(belum|tidak) (di)?temukan|belum menemukan|tidak menemukan/iu', $summary)) {
+            return [null, []];
+        }
+        if ($summary === null) {
+            // LLM mati atau jawabannya mengarang: sebut dokumennya hanya bila cukup dekat.
+            if ($best < 0.49) {
+                return [null, []];
+            }
+            $summary = 'Ada panduan yang cocok: ' . $files->first()['title'] . '. Buka dokumennya untuk langkah lengkapnya.';
+        } else {
+            $summary = 'Menurut ' . $files->first()['title'] . ":\n" . $summary;
+        }
+
+        return [$summary, $this->links(collect(), $files, collect())];
     }
 
     /** Halaman yang sedang dibuka (label dari komponen Assistant) → kunci PAGES. */
