@@ -575,6 +575,19 @@ tidak diubah. Aturannya:
     (putih bergaris).
   - Dashboard: panel register 8 manajemen, masing-masing dengan ikon garis
     abu, ditambah daftar "Perlu tindakan" (`x-perlu-tindakan`).
+  - Alur di halaman modul (`components/module-flow`) berupa dua baris
+    berlabel, "Datang dari" dan "Dikirim ke", dan hanya memuat 8 modul.
+    Panah dan rantai dihapus karena dianggap membingungkan.
+  - Pop-out Alur Data dimulai dari "Datang dari modul lain". Tiap baris
+    menampilkan kalimat pertama saja, dengan teks lengkap di `title` dan
+    label "Otomatis" atau "Bila diisi". Judul kelompok jangan diganti
+    karena dipakai DataFlowTest.
+  - Kata-kata diringkas: isi `AiGuide`, sapaan Asisten (tanpa "!"),
+    kotak verifikasi yang tampil satu baris bila kosong, dan tabel Panduan
+    yang hanya menampilkan kalimat pertama. Pertanyaan tanya jawab AiGuide
+    tetap utuh karena dipakai Asisten.
+  - Tebal huruf judul cukup `font-medium` dan teks minimal `text-xs`.
+    Jangan pakai `text-[10px]`/`text-[11px]` atau judul `font-bold`.
 
 ## Alur data dan bahasa tampilan (19 November 2026)
 
