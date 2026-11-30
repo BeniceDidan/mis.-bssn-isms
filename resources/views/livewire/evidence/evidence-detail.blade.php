@@ -36,9 +36,9 @@
             @endphp
             <div
                 x-show="show"
-                x-transition:enter="transition ease-spring duration-400"
-                x-transition:enter-start="opacity-0 scale-90 translate-y-6"
-                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                x-transition:enter="transition ease-spring duration-200"
+                x-transition:enter-start="opacity-0 translate-y-2"
+                x-transition:enter-end="opacity-100 translate-y-0"
                 class="glass-panel mt-12 max-h-[82vh] w-full max-w-2xl overflow-y-auto rounded-2xl shadow-2xl"
             >
                 <div class="flex items-start justify-between gap-4 px-6 pt-5">
@@ -46,7 +46,7 @@
                         <h2 class="truncate text-lg font-semibold text-gray-900">{{ $record->title }}</h2>
                         <p class="text-sm text-gray-500">{{ $record->moduleLabel() }}@if ($record->unit_name) &middot; {{ $record->unit_name }}@endif</p>
                     </div>
-                    <button type="button" wire:click="close" class="shrink-0 rounded-full p-1.5 text-gray-400 hover:bg-slate-50 hover:text-gray-600">
+                    <button type="button" wire:click="close" class="shrink-0 rounded-lg p-1.5 text-gray-400 hover:bg-slate-50 hover:text-gray-600">
                         <x-heroicon-o-x-mark class="h-5 w-5" />
                     </button>
                 </div>
@@ -177,7 +177,7 @@
                                 </div>
                                 @error('decision') <p class="text-xs text-red-600">{{ $message }}</p> @enderror
                                 <textarea wire:model="note" rows="2" placeholder="Catatan untuk OPD" class="w-full rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400"></textarea>
-                                <button type="submit" class="rounded-full bg-brand-700 px-4 py-2 text-sm font-medium text-white">Simpan</button>
+                                <button type="submit" class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white">Simpan</button>
                             </form>
                         @elseif ($record->reviewer_decision)
                             <p class="text-sm text-gray-700">
@@ -196,10 +196,10 @@
                         <x-heroicon-o-document-text class="h-4 w-4" /> Buka PDF
                     </a>
                     @if ($canArchive)
-                        <button type="button" wire:click="archive" wire:confirm="Arsipkan bukti dukung ini?" class="rounded-full px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50">Arsipkan</button>
+                        <button type="button" wire:click="archive" wire:confirm="Arsipkan bukti dukung ini?" class="rounded-lg px-3 py-2 text-sm font-medium text-red-600 hover:bg-red-50">Arsipkan</button>
                     @endif
                     @if (auth()->user()?->canWrite())
-                        <button type="button" wire:click="reassess" wire:loading.attr="disabled" wire:target="reassess" class="glass-panel rounded-full px-4 py-2 text-sm font-medium text-gray-700 hover:bg-slate-50 disabled:opacity-60">
+                        <button type="button" wire:click="reassess" wire:loading.attr="disabled" wire:target="reassess" class="glass-panel rounded-lg px-4 py-2 text-sm font-medium text-gray-700 hover:bg-slate-50 disabled:opacity-60">
                             <span wire:loading.remove wire:target="reassess">Nilai ulang</span>
                             <span wire:loading wire:target="reassess">Menilai...</span>
                         </button>

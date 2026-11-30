@@ -548,6 +548,25 @@ tidak diubah. Aturannya:
 - Gumpalan warna latar per modul dan ilustrasi `module-ornament` dihapus.
 - Konversi massal dilakukan dengan skrip regex (bukan disimpan di repo);
   view baru cukup memakai kelas `brand-*`, `slate-*`, `gray-*`, `red-*`.
+- **Unslop (1 Desember 2026, skill unslop dari @heydamir):**
+  - Gerak: satu lengkung tanpa pantulan. `--ease-spring` sekarang
+    `cubic-bezier(0.22, 1, 0.36, 1)`; namanya dipertahankan.
+  - Hover cukup berupa perubahan warna, 150 ms. Jangan pakai `transition-all`,
+    `hover:scale`, atau `hover:-translate`. Tekan memakai `active:scale-[0.98]`.
+  - Modal dan menu muncul dengan memudar sambil naik 8 px dalam 200 ms
+    (laci samping 300 ms), tanpa skala atau putar.
+  - Riak klik (`x-ripple`), latar partikel, kartu miring, ikon melayang, dan
+    radar di halaman login sudah dihapus. Jangan dikembalikan.
+  - Bentuk: tombol, pilihan, dan isian bersudut 8 px (`rounded-lg`).
+    Gelembung status atau label (`span`) tetap bulat sesuai permintaan
+    pengguna. Titik dan avatar tetap bulat.
+  - Ikon memakai warna teks redup, tanpa kotak berwarna. Ikon dashboard
+    jenis garis (`o-`).
+  - Sidebar: kelompok "Manajemen" dan "Penilaian" dengan nama pendek. Menu
+    aktif cukup ditandai latar `bg-white/10`.
+  - Ciri khas: kode register (AST-…, RSK-…, CHG-…, MDI-…, SDM-…) memakai
+    `font-mono` (IBM Plex Mono, dimuat lewat `bunny()` di
+    `vite.config.js`) dan tampil di bawah judul pada tabel modul.
 
 ## Alur data dan bahasa tampilan (19 November 2026)
 

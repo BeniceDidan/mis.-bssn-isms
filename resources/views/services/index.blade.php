@@ -11,10 +11,9 @@
             <div class="flex flex-wrap items-center gap-2">
                 <button
                     type="button"
-                    x-ripple
                     onclick="window.startModuleTour && window.startModuleTour('layanan')"
                     title="Tutorial modul ini"
-                    class="glass-panel inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-brand-700 hover:bg-brand-50"
+                    class="glass-panel inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-brand-700 hover:bg-brand-50"
                 >
                     <x-heroicon-o-play class="h-3.5 w-3.5" />
                     Tutorial
@@ -24,18 +23,16 @@
                 @if (auth()->user()?->canWrite())
                     <button
                         x-show="tab === 'katalog'"
-                        x-ripple
                         @click="$dispatch('open-service-importer')"
-                        class="glass-panel inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium text-gray-700 hover:bg-slate-50"
+                        class="glass-panel inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-slate-50"
                     >
                         <x-heroicon-o-arrow-up-tray class="h-4 w-4" />
                         Impor Excel
                     </button>
                     <button
-                        x-ripple
                         data-tour="add-button"
                         @click="tab === 'helpdesk' ? $dispatch('open-service-ticket-form') : $dispatch('open-service-form')"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-3 py-2 text-sm font-medium text-white shadow-lg"
+                        class="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white"
                     >
                         <x-heroicon-o-plus class="h-4 w-4" />
                         <span x-text="tab === 'helpdesk' ? 'Tiket Baru' : 'Layanan Baru'">Layanan Baru</span>
@@ -50,11 +47,10 @@
                 ['key' => 'helpdesk', 'label' => 'Tiket Helpdesk', 'icon' => 'o-inbox-stack'],
             ] as $t)
                 <button
-                    x-ripple
                     data-tour="tab-{{ $t['key'] }}"
                     @click="tab = '{{ $t['key'] }}'"
                     :class="tab === '{{ $t['key'] }}' ? 'bg-brand-700 text-white shadow-md' : 'text-gray-600 hover:bg-slate-50'"
-                    class="flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium transition-all duration-300 ease-spring"
+                    class="flex items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-medium transition duration-150 ease-spring"
                 >
                     <x-dynamic-component :component="'heroicon-' . $t['icon']" class="h-4 w-4" />
                     {{ $t['label'] }}

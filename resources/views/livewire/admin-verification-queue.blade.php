@@ -5,9 +5,8 @@
 >
     <button
         type="button"
-        x-ripple
         @click="open = !open"
-        class="glass-panel flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left shadow-lg transition-all duration-300 ease-spring hover:bg-slate-50"
+        class="glass-panel flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left transition duration-150 ease-spring hover:bg-slate-50"
     >
         <span class="flex items-center gap-2 text-sm font-semibold text-gray-900">
             <x-heroicon-o-clipboard-document-check class="h-5 w-5 text-brand-600" />
@@ -43,7 +42,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-200">
                     @forelse ($pending as $item)
-                        <tr wire:key="pending-{{ $item['moduleKey'] }}-{{ $item['id'] }}" class="transition-all duration-200 hover:bg-slate-50">
+                        <tr wire:key="pending-{{ $item['moduleKey'] }}-{{ $item['id'] }}" class="transition duration-200 hover:bg-slate-50">
                             <td class="whitespace-nowrap px-4 py-3">
                                 <span class="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700">{{ $item['moduleLabel'] }}</span>
                             </td>
@@ -57,12 +56,12 @@
                                             type="text"
                                             wire:model="notes"
                                             placeholder="{{ $decision === 'ditolak' ? 'Catatan koreksi (wajib)...' : 'Catatan (opsional)...' }}"
-                                            class="w-56 rounded-full border-gray-300 text-xs focus:border-brand-500 focus:ring-brand-500"
+                                            class="w-56 rounded-lg border-gray-300 text-xs focus:border-brand-500 focus:ring-brand-500"
                                         >
-                                        <button wire:click="confirmDecision" x-ripple class="rounded-full bg-gray-900 px-3 py-1.5 text-xs font-medium text-white transition-all duration-300 ease-spring">
+                                        <button wire:click="confirmDecision" class="rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-medium text-white transition duration-150 ease-spring">
                                             Konfirmasi
                                         </button>
-                                        <button wire:click="cancelDecision" class="rounded-full p-1.5 text-gray-400 transition-all duration-300 ease-spring hover:bg-gray-100 hover:text-gray-600">
+                                        <button wire:click="cancelDecision" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-gray-100 hover:text-gray-600">
                                             <x-heroicon-o-x-mark class="h-4 w-4" />
                                         </button>
                                     </div>
@@ -71,17 +70,15 @@
                                     <div class="flex items-center justify-end gap-1">
                                         <button
                                             wire:click="openDecision('{{ $item['moduleKey'] }}', {{ $item['id'] }}, 'tervalidasi')"
-                                            x-ripple
                                             title="Setujui"
-                                            class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-brand-100 hover:text-brand-600 active:scale-90"
+                                            class="rounded-lg p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-brand-100 hover:text-brand-600 active:scale-[0.98]"
                                         >
                                             <x-heroicon-o-check-circle class="h-5 w-5" />
                                         </button>
                                         <button
                                             wire:click="openDecision('{{ $item['moduleKey'] }}', {{ $item['id'] }}, 'ditolak')"
-                                            x-ripple
                                             title="Tolak / Minta Koreksi"
-                                            class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-red-100 hover:text-red-600 active:scale-90"
+                                            class="rounded-lg p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-red-100 hover:text-red-600 active:scale-[0.98]"
                                         >
                                             <x-heroicon-o-x-circle class="h-5 w-5" />
                                         </button>
@@ -103,12 +100,12 @@
 
     <div
         x-show="toast"
-        x-transition:enter="transition ease-spring duration-400"
-        x-transition:enter-start="opacity-0 translate-y-6 scale-90"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:enter="transition ease-spring duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
         x-transition:leave="transition ease-in duration-150"
-        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-        x-transition:leave-end="opacity-0 translate-y-4 scale-90"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 translate-y-2"
         x-cloak
         class="glass-panel-dark fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl px-4 py-2.5 text-sm leading-snug text-white shadow-2xl"
     >

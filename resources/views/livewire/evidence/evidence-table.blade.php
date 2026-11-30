@@ -1,15 +1,15 @@
 <div class="space-y-4">
-    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:items-center md:justify-center md:gap-6">
+    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:items-center md:gap-3">
         <div class="relative w-full md:max-w-sm">
             <x-heroicon-o-magnifying-glass class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <input
                 type="search"
                 wire:model.live.debounce.300ms="search"
-                placeholder="Cari judul, OPD, kode..."
-                class="w-full rounded-full border-slate-200 bg-white pl-9 text-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400"
+                placeholder="Cari judul, OPD, kode"
+                class="w-full rounded-lg border-slate-200 bg-white pl-9 text-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400"
             >
         </div>
-        <select wire:model.live="moduleFilter" class="rounded-full border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
+        <select wire:model.live="moduleFilter" class="rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
             <option value="">Semua Modul</option>
             @foreach ($modules as $key => $label)
                 <option value="{{ $key }}">{{ $label }}</option>

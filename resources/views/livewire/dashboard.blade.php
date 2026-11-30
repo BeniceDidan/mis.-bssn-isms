@@ -10,12 +10,12 @@
             <p class="text-sm font-semibold text-gray-900">Baru pertama kali di sini?</p>
         </div>
         <div class="flex shrink-0 items-center gap-2 self-end sm:self-center">
-            <a href="{{ route('guide.index') }}" class="rounded-full bg-brand-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-800">Buka Panduan</a>
+            <a href="{{ route('guide.index') }}" class="rounded-lg bg-brand-700 px-4 py-1.5 text-sm font-medium text-white hover:bg-brand-800">Buka Panduan</a>
             <button
                 type="button"
                 title="Tutup"
                 @click="localStorage.setItem('kominfo_isms_guide_seen', '1'); show = false"
-                class="rounded-full p-1.5 text-gray-400 hover:bg-slate-50 hover:text-gray-600"
+                class="rounded-lg p-1.5 text-gray-400 hover:bg-slate-50 hover:text-gray-600"
             >
                 <x-heroicon-o-x-mark class="h-4 w-4" />
             </button>
@@ -28,14 +28,14 @@
                 <a
                     href="{{ route($module['route']) }}"
                     @if ($index === 0) data-tour="tile-sdm" @endif
-                    class="glass-panel flex flex-col rounded-2xl p-5 transition-colors hover:bg-slate-50"
+                    class="glass-panel flex flex-col gap-4 rounded-2xl p-5 transition-colors duration-150 ease-spring hover:bg-slate-50"
                 >
-                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-muda-100 text-muda-600">
-                        <x-dynamic-component :component="'heroicon-' . $module['icon']" class="h-5 w-5" />
+                    <div class="flex items-center gap-2">
+                        <x-dynamic-component :component="'heroicon-' . $module['icon']" class="size-4.5 shrink-0 text-gray-400" />
+                        <h2 class="truncate text-sm font-medium text-gray-900">{{ $module['label'] }}</h2>
                     </div>
-                    <h2 class="mt-4 text-sm font-semibold text-gray-900">{{ $module['label'] }}</h2>
-                    <div class="mt-2 flex items-baseline gap-2">
-                        <span class="text-2xl font-semibold text-gray-900">{{ number_format($module['count']) }}</span>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-3xl font-medium tabular-nums text-gray-900">{{ number_format($module['count']) }}</span>
                         <span class="text-sm text-gray-500">{{ $module['description'] }}</span>
                     </div>
                 </a>

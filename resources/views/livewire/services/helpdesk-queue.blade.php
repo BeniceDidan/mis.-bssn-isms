@@ -12,14 +12,14 @@
     <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:items-center md:justify-center md:gap-4">
         <div class="relative w-full md:max-w-sm">
             <x-heroicon-o-magnifying-glass class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-            <input type="search" wire:model.live.debounce.300ms="search" placeholder="Cari isi tiket, pemohon, kode..." class="w-full rounded-full border-slate-200 bg-white pl-9 text-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400">
+            <input type="search" wire:model.live.debounce.300ms="search" placeholder="Cari isi tiket, pemohon, kode" class="w-full rounded-lg border-slate-200 bg-white pl-9 text-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400">
         </div>
-        <select wire:model.live="statusFilter" class="rounded-full border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
+        <select wire:model.live="statusFilter" class="rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
             <option value="terbuka">Terbuka</option>
             <option value="selesai">Selesai / ditutup</option>
             <option value="">Semua status</option>
         </select>
-        <select wire:model.live="categoryFilter" class="rounded-full border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
+        <select wire:model.live="categoryFilter" class="rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
             <option value="">Semua kategori</option>
             @foreach ($categories as $key => $label)
                 <option value="{{ $key }}">{{ $label }}</option>
@@ -45,7 +45,7 @@
                         <tr
                             wire:key="ticket-{{ $ticket->id }}"
                             @if (auth()->user()?->canWrite()) @click="$dispatch('open-service-ticket-form', { ticketId: {{ $ticket->id }} })" @endif
-                            class="cursor-pointer transition-all duration-200 hover:bg-slate-50"
+                            class="cursor-pointer transition duration-200 hover:bg-slate-50"
                             style="border-left: 3px solid {{ $p['color'] ?? 'transparent' }}"
                         >
                             <td class="whitespace-nowrap px-4 py-3">

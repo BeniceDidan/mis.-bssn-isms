@@ -1,6 +1,6 @@
 <div class="w-full max-w-sm">
-    <div class="mb-6 text-center">
-        <h1 class="text-lg font-semibold text-gray-900">Lupa Kata Sandi?</h1>
+    <div class="mb-6">
+        <h2 class="text-xl font-medium text-gray-900">Lupa kata sandi</h2>
         <p class="mt-1 text-sm text-gray-500">Masukkan email akun Anda, kami kirimkan tautan untuk mengatur ulang kata sandi.</p>
     </div>
 
@@ -10,34 +10,33 @@
         </div>
     @endif
 
-    <form wire:submit="sendResetLink" class="glass-panel space-y-4 rounded-2xl p-6 shadow-2xl">
+    <form wire:submit="sendResetLink" class="space-y-4">
         <div>
-            <label class="mb-1 block text-sm font-medium text-gray-700">Email</label>
+            <label class="mb-1.5 block text-sm font-medium text-gray-700">Email</label>
             <input
                 type="email"
                 wire:model="email"
                 autofocus
                 autocomplete="email"
-                class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm shadow-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400"
+                class="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm"
             >
             @error('email') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
         </div>
 
         <button
-            x-ripple
             type="submit"
-            class="w-full rounded-full bg-brand-700 px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-all duration-300 ease-spring"
+            class="h-10 w-full rounded-lg bg-brand-700 px-4 text-sm font-medium text-white transition-colors duration-150 ease-spring hover:bg-brand-800"
         >
             <span wire:loading.remove wire:target="sendResetLink">Kirim Tautan Reset</span>
-            <span wire:loading wire:target="sendResetLink">Mengirim...</span>
+            <span wire:loading wire:target="sendResetLink">Mengirim…</span>
         </button>
 
         <button
             type="button"
             @click="mode = 'signin'"
-            class="w-full text-center text-sm font-medium text-brand-600 transition-colors duration-150 hover:text-brand-700"
+            class="w-full text-center text-sm text-brand-700 transition-colors duration-150 hover:text-brand-900"
         >
-            &larr; Kembali ke halaman masuk
+            Kembali ke halaman masuk
         </button>
     </form>
 </div>

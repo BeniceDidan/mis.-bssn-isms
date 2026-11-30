@@ -13,19 +13,19 @@
     >
         <div
             x-show="show"
-            x-transition:enter="transition ease-spring duration-400"
-            x-transition:enter-start="opacity-0 scale-75 translate-y-6"
-            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:enter="transition ease-spring duration-200"
+            x-transition:enter-start="opacity-0 translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
             x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
-            x-transition:leave-end="opacity-0 scale-90 translate-y-4"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 translate-y-2"
             class="glass-panel max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl shadow-2xl"
             data-tour="ticket-form"
         >
             <form wire:submit.prevent="save">
                 <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
                     <h2 class="text-lg font-semibold text-gray-900">{{ $ticketId ? 'Ubah Tiket' : 'Tiket Baru' }}</h2>
-                    <button type="button" wire:click="close" class="rounded-full p-1.5 text-gray-400 transition-all duration-300 ease-spring hover:bg-slate-50 hover:text-gray-600">
+                    <button type="button" wire:click="close" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
                         <x-heroicon-o-x-mark class="h-5 w-5" />
                     </button>
                 </div>
@@ -62,7 +62,7 @@
                             <label class="text-sm font-medium text-gray-700">Isi Permintaan / Gangguan <span class="text-red-500">*</span></label>
                             <div class="flex items-center gap-3">
                             <x-ai-guide feature="triase" variant="link" />
-                            <button type="button" data-tour="ticket-analyze" wire:click="analyze" wire:loading.attr="disabled" wire:target="analyze" class="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 hover:bg-brand-100 disabled:opacity-60">
+                            <button type="button" data-tour="ticket-analyze" wire:click="analyze" wire:loading.attr="disabled" wire:target="analyze" class="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 hover:bg-brand-100 disabled:opacity-60">
                                 <x-heroicon-o-sparkles class="h-3.5 w-3.5" />
                                 <span wire:loading.remove wire:target="analyze">Analisis AI</span>
                                 <span wire:loading wire:target="analyze">Menganalisis...</span>
@@ -200,10 +200,10 @@
                 </div>
 
                 <div class="flex items-center justify-end gap-2 border-t border-slate-200 px-6 py-4" data-tour="ticket-actions">
-                    <button type="button" wire:click="close" x-ripple class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-all duration-300 ease-spring hover:bg-slate-50">
+                    <button type="button" wire:click="close" class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition duration-150 ease-spring hover:bg-slate-50">
                         Batal
                     </button>
-                    <button type="submit" x-ripple wire:loading.attr="disabled" wire:target="save,analyze" class="rounded-full bg-brand-700 px-4 py-2 text-sm font-medium text-white shadow-lg transition-all duration-300 ease-spring disabled:opacity-60">
+                    <button type="submit" wire:loading.attr="disabled" wire:target="save,analyze" class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white transition duration-150 ease-spring disabled:opacity-60">
                         <span wire:loading.remove wire:target="save">Simpan</span>
                         <span wire:loading wire:target="save">Menyimpan...</span>
                     </button>

@@ -1,31 +1,31 @@
 <div class="space-y-4" x-data="{ toast: null }" x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, Math.min(9000, Math.max(3000, $event.detail.message.length * 55)))">
 
     {{-- Toolbar: local search + strict dropdown filters (rule 4.4) --}}
-    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-6">
+    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:flex-wrap md:items-center md:gap-3">
         <div class="relative w-full md:max-w-sm" x-data="{ focused: false }">
             <x-heroicon-o-magnifying-glass
-                class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 transition-all duration-300 ease-spring"
-                x-bind:class="focused ? 'text-brand-500 scale-125' : ''"
+                class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 transition duration-150 ease-spring"
+                x-bind:class="focused ? 'text-brand-500' : ''"
             />
             <input
                 type="search"
                 wire:model.live.debounce.300ms="search"
-                placeholder="Cari kode, nama, pemilik, atau data lainnya..."
-                class="w-full rounded-full border-slate-200 bg-white pl-9 text-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400"
+                placeholder="Cari kode, nama, pemilik"
+                class="w-full rounded-lg border-slate-200 bg-white pl-9 text-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400"
                 @focus="focused = true"
                 @blur="focused = false"
             >
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-            <select wire:model.live="categoryFilter" class="rounded-full border-slate-200 bg-white text-sm transition-all duration-300 ease-spring hover:bg-slate-50 focus:border-brand-400 focus:ring-brand-400">
+            <select wire:model.live="categoryFilter" class="rounded-lg border-slate-200 bg-white text-sm transition duration-150 ease-spring hover:bg-slate-50 focus:border-brand-400 focus:ring-brand-400">
                 <option value="">Semua Kategori</option>
                 @foreach ($categories as $category)
                     <option value="{{ $category->value }}">{{ $category->label() }}</option>
                 @endforeach
             </select>
 
-            <select wire:model.live="criticalityFilter" class="rounded-full border-slate-200 bg-white text-sm transition-all duration-300 ease-spring hover:bg-slate-50 focus:border-brand-400 focus:ring-brand-400">
+            <select wire:model.live="criticalityFilter" class="rounded-lg border-slate-200 bg-white text-sm transition duration-150 ease-spring hover:bg-slate-50 focus:border-brand-400 focus:ring-brand-400">
                 <option value="">Semua Kritikalitas</option>
                 @foreach ($levels as $level)
                     <option value="{{ $level->value }}">{{ $level->label() }}</option>
@@ -54,7 +54,7 @@
                         ] as $field => $label)
                             <th
                                 wire:click="sortBy('{{ $field }}')"
-                                class="cursor-pointer select-none whitespace-nowrap px-4 py-3 text-left text-xs font-semibold text-gray-500 transition-all duration-200 hover:bg-slate-50 hover:text-gray-700"
+                                class="cursor-pointer select-none whitespace-nowrap px-4 py-3 text-left text-xs font-semibold text-gray-500 transition duration-200 hover:bg-slate-50 hover:text-gray-700"
                             >
                                 <span class="inline-flex items-center gap-1">
                                     {{ $label }}
@@ -78,10 +78,10 @@
                     @forelse ($assets as $asset)
                         <tr
                             wire:key="asset-{{ $asset->id }}"
-                            class="transition-all duration-200 hover:bg-slate-50 hover:shadow-sm {{ $asset->trashed() ? 'opacity-60' : '' }}"
+                            class="transition duration-200 hover:bg-slate-50 hover:shadow-sm {{ $asset->trashed() ? 'opacity-60' : '' }}"
                             style="border-left: 3px solid {{ $asset->criticality_level?->accentHex() ?? 'transparent' }}"
                         >
-                            <td class="whitespace-nowrap px-4 py-3 font-semibold text-gray-900">{{ $asset->name }}</td>
+                            <td class="whitespace-nowrap px-4 py-3"><span class="block font-medium text-gray-900">{{ $asset->name }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $asset->asset_code }}</span></td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $asset->category?->label() }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $asset->owner ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
@@ -151,7 +151,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 <div class="flex items-center justify-end gap-1">
-                                    <button wire:click="viewDetail({{ $asset->id }})" title="Lihat Detail" class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-brand-100 hover:text-brand-600 active:scale-90">
+                                    <button wire:click="viewDetail({{ $asset->id }})" title="Lihat Detail" class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-brand-100 hover:text-brand-600 active:scale-[0.98]">
                                         <x-heroicon-o-eye class="h-4 w-4" />
                                     </button>
 
@@ -160,19 +160,19 @@
                                             <button
                                                 wire:click="$dispatch('open-asset-form', { assetId: {{ $asset->id }} })"
                                                 title="Ubah"
-                                                class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-brand-100 hover:text-brand-600 active:scale-90"
+                                                class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-brand-100 hover:text-brand-600 active:scale-[0.98]"
                                             >
                                                 <x-heroicon-o-pencil-square class="h-4 w-4" />
                                             </button>
                                             <button
                                                 x-on:click="if (await $store.confirm.ask('Arsipkan aset ini?', 'Data tidak akan dihapus dan dapat dipulihkan kembali.', 'danger')) $wire.archive({{ $asset->id }})"
                                                 title="Arsipkan"
-                                                class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-red-100 hover:text-red-600 active:scale-90"
+                                                class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-red-100 hover:text-red-600 active:scale-[0.98]"
                                             >
                                                 <x-heroicon-o-archive-box-x-mark class="h-4 w-4" />
                                             </button>
                                         @else
-                                            <button wire:click="restore({{ $asset->id }})" title="Pulihkan" class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-brand-100 hover:text-brand-600 active:scale-90">
+                                            <button wire:click="restore({{ $asset->id }})" title="Pulihkan" class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-brand-100 hover:text-brand-600 active:scale-[0.98]">
                                                 <x-heroicon-o-arrow-uturn-left class="h-4 w-4" />
                                             </button>
                                         @endif
@@ -215,7 +215,7 @@
         >
             <div
                 x-show="open"
-                x-transition:enter="transition ease-spring duration-500"
+                x-transition:enter="transition ease-spring duration-300"
                 x-transition:enter-start="translate-x-full"
                 x-transition:enter-end="translate-x-0"
                 x-transition:leave="transition ease-in duration-200"
@@ -229,7 +229,7 @@
                             <p class="text-xs font-mono text-gray-400">{{ $viewingAsset->asset_code }}</p>
                             <h2 class="text-lg font-semibold text-gray-900">{{ $viewingAsset->name }}</h2>
                         </div>
-                        <button wire:click="closeDetail" class="rounded-full p-1.5 text-gray-400 transition-all duration-300 ease-spring hover:bg-slate-50 hover:text-gray-600">
+                        <button wire:click="closeDetail" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
                             <x-heroicon-o-x-mark class="h-5 w-5" />
                         </button>
                     </div>
@@ -310,7 +310,7 @@
                                     <x-heroicon-o-users class="h-3.5 w-3.5" /> SDM ({{ $relatedSdm->count() }})
                                 </p>
                                 @forelse ($relatedSdm as $relatedPerson)
-                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-slate-50/70 px-3 py-2 text-xs transition-all duration-200 hover:bg-slate-100/70">
+                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-slate-50/70 px-3 py-2 text-xs transition duration-200 hover:bg-slate-100/70">
                                         <span class="truncate text-gray-700">{{ $relatedPerson->subject }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-slate-500">{{ $relatedPerson->record_code }}</span>
                                     </div>
@@ -324,7 +324,7 @@
                                     <x-heroicon-o-exclamation-triangle class="h-3.5 w-3.5" /> Risiko ({{ $viewingAsset->risks->count() }})
                                 </p>
                                 @forelse ($viewingAsset->risks as $relatedRisk)
-                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition-all duration-200 hover:bg-brand-100">
+                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
                                         <span class="truncate text-gray-700">{{ $relatedRisk->title }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedRisk->risk_code }}</span>
                                     </div>
@@ -338,7 +338,7 @@
                                     <x-heroicon-o-shield-check class="h-3.5 w-3.5" /> Keamanan Informasi ({{ $viewingAsset->securityPrograms->count() }})
                                 </p>
                                 @forelse ($viewingAsset->securityPrograms as $relatedProgram)
-                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition-all duration-200 hover:bg-brand-100">
+                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
                                         <span class="truncate text-gray-700">{{ $relatedProgram->program_kerja }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedProgram->record_code }}</span>
                                     </div>
@@ -352,7 +352,7 @@
                                     <x-heroicon-o-arrow-path class="h-3.5 w-3.5" /> Perubahan ({{ $viewingAsset->changes->count() }})
                                 </p>
                                 @forelse ($viewingAsset->changes as $relatedChange)
-                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition-all duration-200 hover:bg-brand-100">
+                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
                                         <span class="truncate text-gray-700">{{ $relatedChange->title }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedChange->change_code }}</span>
                                     </div>
@@ -366,7 +366,7 @@
                                     <x-heroicon-o-circle-stack class="h-3.5 w-3.5" /> Data & Informasi ({{ $viewingAsset->dataInformationRecords->count() }})
                                 </p>
                                 @forelse ($viewingAsset->dataInformationRecords as $relatedRecord)
-                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition-all duration-200 hover:bg-brand-100">
+                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
                                         <span class="truncate text-gray-700">{{ $relatedRecord->title }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedRecord->record_code }}</span>
                                     </div>
@@ -380,7 +380,7 @@
                                     <x-heroicon-o-light-bulb class="h-3.5 w-3.5" /> Pengetahuan ({{ $viewingAsset->knowledgeAssets->count() }})
                                 </p>
                                 @forelse ($viewingAsset->knowledgeAssets as $relatedDoc)
-                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition-all duration-200 hover:bg-brand-100">
+                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
                                         <span class="truncate text-gray-700">{{ $relatedDoc->title }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedDoc->record_code }}</span>
                                     </div>
@@ -393,7 +393,7 @@
                                     @if ($viewingAsset->changes->isNotEmpty())
                                         <a
                                             href="{{ route('knowledge.index', ['create' => 1, 'asset_id' => $viewingAsset->id]) }}"
-                                            class="mt-1.5 flex items-center gap-1.5 rounded-lg border border-dashed border-brand-300 bg-brand-50 px-3 py-2 text-xs font-medium text-brand-700 transition-all duration-300 ease-spring hover:bg-brand-100"
+                                            class="mt-1.5 flex items-center gap-1.5 rounded-lg border border-dashed border-brand-300 bg-brand-50 px-3 py-2 text-xs font-medium text-brand-700 transition duration-150 ease-spring hover:bg-brand-100"
                                         >
                                             <x-heroicon-o-sparkles class="h-3.5 w-3.5" />
                                             Ada {{ $viewingAsset->changes->count() }} perubahan tercatat — buat dokumentasi pengetahuannya?
@@ -407,7 +407,7 @@
                                     <x-heroicon-o-wrench-screwdriver class="h-3.5 w-3.5" /> Layanan ({{ $viewingAsset->services->count() }})
                                 </p>
                                 @forelse ($viewingAsset->services as $relatedService)
-                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition-all duration-200 hover:bg-brand-100">
+                                    <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
                                         <span class="truncate text-gray-700">{{ $relatedService->name }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedService->service_code }}</span>
                                     </div>
@@ -425,12 +425,12 @@
     {{-- Toast --}}
     <div
         x-show="toast"
-        x-transition:enter="transition ease-spring duration-400"
-        x-transition:enter-start="opacity-0 translate-y-6 scale-90"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:enter="transition ease-spring duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
         x-transition:leave="transition ease-in duration-150"
-        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-        x-transition:leave-end="opacity-0 translate-y-4 scale-90"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 translate-y-2"
         x-cloak
         class="glass-panel-dark fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl px-4 py-2.5 text-sm leading-snug text-white shadow-2xl"
     >

@@ -10,10 +10,9 @@
         <div class="flex flex-wrap items-center gap-2" x-data>
             <button
                 type="button"
-                x-ripple
                 onclick="window.startModuleTour && window.startModuleTour('risiko')"
                 title="Tutorial modul ini"
-                class="glass-panel inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-brand-700 hover:bg-brand-50"
+                class="glass-panel inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-brand-700 hover:bg-brand-50"
             >
                 <x-heroicon-o-play class="h-3.5 w-3.5" />
                 Tutorial
@@ -21,10 +20,9 @@
             <x-integration-map module="risiko" />
             @if (auth()->user()?->canWrite())
                 <button
-                    x-ripple
                     data-tour="add-button"
                     @click="$dispatch('open-risk-form')"
-                    class="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-3 py-2 text-sm font-medium text-white shadow-lg"
+                    class="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white"
                 >
                     <x-heroicon-o-plus class="h-4 w-4" />
                     Risiko Baru

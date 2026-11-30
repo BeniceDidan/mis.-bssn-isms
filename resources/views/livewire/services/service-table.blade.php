@@ -1,16 +1,16 @@
 <div class="space-y-4" x-data="{ toast: null }" x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, Math.min(9000, Math.max(3000, $event.detail.message.length * 55)))">
 
-    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-6">
+    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:flex-wrap md:items-center md:gap-3">
         <div class="relative w-full md:max-w-sm" x-data="{ focused: false }">
             <x-heroicon-o-magnifying-glass
-                class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 transition-all duration-300 ease-spring"
-                x-bind:class="focused ? 'text-brand-500 scale-125' : ''"
+                class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 transition duration-150 ease-spring"
+                x-bind:class="focused ? 'text-brand-500' : ''"
             />
             <input
                 type="search"
                 wire:model.live.debounce.300ms="search"
-                placeholder="Cari kode, nama layanan, pengelola..."
-                class="w-full rounded-full border-slate-200 bg-white pl-9 text-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400"
+                placeholder="Cari kode, nama layanan, pengelola"
+                class="w-full rounded-lg border-slate-200 bg-white pl-9 text-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400"
                 @focus="focused = true"
                 @blur="focused = false"
             >
@@ -37,7 +37,7 @@
                         ] as $field => $label)
                             <th
                                 wire:click="sortBy('{{ $field }}')"
-                                class="cursor-pointer select-none whitespace-nowrap px-4 py-3 text-left text-xs font-semibold text-gray-500 transition-all duration-200 hover:bg-slate-50 hover:text-gray-700"
+                                class="cursor-pointer select-none whitespace-nowrap px-4 py-3 text-left text-xs font-semibold text-gray-500 transition duration-200 hover:bg-slate-50 hover:text-gray-700"
                             >
                                 <span class="inline-flex items-center gap-1">
                                     {{ $label }}
@@ -61,9 +61,9 @@
                     @forelse ($records as $record)
                         <tr
                             wire:key="service-{{ $record->id }}"
-                            class="transition-all duration-200 hover:bg-slate-50 hover:shadow-sm {{ $record->trashed() ? 'opacity-60' : '' }}"
+                            class="transition duration-200 hover:bg-slate-50 hover:shadow-sm {{ $record->trashed() ? 'opacity-60' : '' }}"
                         >
-                            <td class="whitespace-nowrap px-4 py-3 font-semibold text-gray-900">
+                            <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">
                                 {{ $record->name }}
                                 @php
                                     $verificationBadge = [
@@ -92,7 +92,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 <div class="flex items-center justify-end gap-1">
-                                    <button wire:click="viewDetail({{ $record->id }})" title="Lihat Detail" class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-brand-100 hover:text-brand-600 active:scale-90">
+                                    <button wire:click="viewDetail({{ $record->id }})" title="Lihat Detail" class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-brand-100 hover:text-brand-600 active:scale-[0.98]">
                                         <x-heroicon-o-eye class="h-4 w-4" />
                                     </button>
 
@@ -101,19 +101,19 @@
                                             <button
                                                 wire:click="$dispatch('open-service-form', { recordId: {{ $record->id }} })"
                                                 title="Ubah"
-                                                class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-brand-100 hover:text-brand-600 active:scale-90"
+                                                class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-brand-100 hover:text-brand-600 active:scale-[0.98]"
                                             >
                                                 <x-heroicon-o-pencil-square class="h-4 w-4" />
                                             </button>
                                             <button
                                                 x-on:click="if (await $store.confirm.ask('Arsipkan layanan ini?', 'Data tidak akan dihapus dan dapat dipulihkan kembali.', 'danger')) $wire.archive({{ $record->id }})"
                                                 title="Arsipkan"
-                                                class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-red-100 hover:text-red-600 active:scale-90"
+                                                class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-red-100 hover:text-red-600 active:scale-[0.98]"
                                             >
                                                 <x-heroicon-o-archive-box-x-mark class="h-4 w-4" />
                                             </button>
                                         @else
-                                            <button wire:click="restore({{ $record->id }})" title="Pulihkan" class="rounded-full p-1.5 text-gray-500 transition-all duration-300 ease-spring hover:scale-125 hover:bg-brand-100 hover:text-brand-600 active:scale-90">
+                                            <button wire:click="restore({{ $record->id }})" title="Pulihkan" class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-brand-100 hover:text-brand-600 active:scale-[0.98]">
                                                 <x-heroicon-o-arrow-uturn-left class="h-4 w-4" />
                                             </button>
                                         @endif
@@ -152,7 +152,7 @@
         >
             <div
                 x-show="open"
-                x-transition:enter="transition ease-spring duration-500"
+                x-transition:enter="transition ease-spring duration-300"
                 x-transition:enter-start="translate-x-full"
                 x-transition:enter-end="translate-x-0"
                 x-transition:leave="transition ease-in duration-200"
@@ -166,7 +166,7 @@
                             <p class="text-xs font-mono text-gray-400">{{ $viewingRecord->service_code }}</p>
                             <h2 class="text-lg font-semibold text-gray-900">{{ $viewingRecord->name }}</h2>
                         </div>
-                        <button wire:click="closeDetail" class="rounded-full p-1.5 text-gray-400 transition-all duration-300 ease-spring hover:bg-slate-50 hover:text-gray-600">
+                        <button wire:click="closeDetail" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
                             <x-heroicon-o-x-mark class="h-5 w-5" />
                         </button>
                     </div>
@@ -217,9 +217,8 @@
                             @if (auth()->user()?->canWrite())
                                 <button
                                     x-data
-                                    x-ripple
                                     @click="$dispatch('open-service-ticket-form', { serviceId: {{ $viewingRecord->id }} })"
-                                    class="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-1 text-[11px] font-medium text-brand-700 transition-all duration-200 hover:bg-brand-100"
+                                    class="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-1 text-[11px] font-medium text-brand-700 transition duration-200 hover:bg-brand-100"
                                 >
                                     <x-heroicon-o-plus class="h-3 w-3" /> Tambah
                                 </button>
@@ -273,9 +272,8 @@
                             @if (auth()->user()?->canWrite())
                                 <button
                                     x-data
-                                    x-ripple
                                     @click="$dispatch('open-service-evaluation-form', { serviceId: {{ $viewingRecord->id }} })"
-                                    class="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-1 text-[11px] font-medium text-brand-700 transition-all duration-200 hover:bg-brand-100"
+                                    class="flex items-center gap-1 rounded-full bg-brand-50 px-2 py-1 text-[11px] font-medium text-brand-700 transition duration-200 hover:bg-brand-100"
                                 >
                                     <x-heroicon-o-plus class="h-3 w-3" /> Tambah
                                 </button>
@@ -343,12 +341,12 @@
 
     <div
         x-show="toast"
-        x-transition:enter="transition ease-spring duration-400"
-        x-transition:enter-start="opacity-0 translate-y-6 scale-90"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:enter="transition ease-spring duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
         x-transition:leave="transition ease-in duration-150"
-        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-        x-transition:leave-end="opacity-0 translate-y-4 scale-90"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 translate-y-2"
         x-cloak
         class="glass-panel-dark fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl px-4 py-2.5 text-sm leading-snug text-white shadow-2xl"
     >

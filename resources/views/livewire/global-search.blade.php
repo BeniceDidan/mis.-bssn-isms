@@ -32,12 +32,12 @@
 >
     <div
         x-show="$store.search.open"
-        x-transition:enter="transition ease-spring duration-300"
-        x-transition:enter-start="opacity-0 -translate-y-6 scale-95"
-        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+        x-transition:enter="transition ease-spring duration-200"
+        x-transition:enter-start="opacity-0 -translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
         x-transition:leave="transition ease-in duration-150"
-        x-transition:leave-start="opacity-100 translate-y-0 scale-100"
-        x-transition:leave-end="opacity-0 -translate-y-3 scale-95"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 -translate-y-2"
         class="glass-panel relative z-10 h-fit w-full max-w-xl overflow-hidden rounded-2xl shadow-2xl"
     >
         <div class="relative border-b border-slate-200 dark:border-white/10">
@@ -47,7 +47,7 @@
                 type="search"
                 aria-label="Cari di seluruh modul"
                 wire:model.live.debounce.300ms="query"
-                placeholder="Cari di seluruh modul..."
+                placeholder="Cari di seluruh modul"
                 autocomplete="off"
                 x-effect="if ($store.search.open) $nextTick(() => $el.focus())"
                 @keydown.escape.prevent="$store.search.open = false"
@@ -57,7 +57,7 @@
                 type="button"
                 title="Tutup"
                 @click="$store.search.open = false"
-                class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-gray-400 transition-all duration-300 ease-spring hover:bg-slate-50 hover:text-gray-600 dark:hover:bg-white/10"
+                class="absolute right-3 top-1/2 -translate-y-1/2 rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600 dark:hover:bg-white/10"
             >
                 <x-heroicon-o-x-mark class="h-4 w-4" />
             </button>
@@ -85,7 +85,7 @@
                         @foreach ($group['items'] as $item)
                             <a
                                 href="{{ $item['url'] }}"
-                                class="flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm text-gray-700 transition-all duration-200 hover:bg-brand-50 hover:text-brand-700 dark:text-gray-200 dark:hover:bg-white/10"
+                                class="flex items-center justify-between gap-3 rounded-xl px-3 py-2 text-sm text-gray-700 transition duration-200 hover:bg-brand-50 hover:text-brand-700 dark:text-gray-200 dark:hover:bg-white/10"
                             >
                                 <span class="truncate">{{ $item['title'] }}</span>
                                 @if ($item['meta'])

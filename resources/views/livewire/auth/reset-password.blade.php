@@ -40,9 +40,8 @@
         </div>
 
         <button
-            x-ripple
             type="submit"
-            class="w-full rounded-full bg-brand-700 px-4 py-2.5 text-sm font-medium text-white shadow-lg transition-all duration-300 ease-spring"
+            class="w-full rounded-lg bg-brand-700 px-4 py-2.5 text-sm font-medium text-white transition duration-150 ease-spring"
         >
             <span wire:loading.remove wire:target="resetPassword">Simpan Kata Sandi Baru</span>
             <span wire:loading wire:target="resetPassword">Menyimpan...</span>

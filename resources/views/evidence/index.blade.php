@@ -14,10 +14,9 @@
                 <x-ai-guide feature="bukti" />
                 @if (auth()->user()?->canWrite())
                     <button
-                        x-ripple
                         data-tour="evidence-upload-button"
                         @click="$dispatch('open-evidence-upload')"
-                        class="inline-flex items-center gap-1.5 rounded-full bg-brand-700 px-4 py-2 text-sm font-medium text-white"
+                        class="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white"
                     >
                         <x-heroicon-o-arrow-up-tray class="h-4 w-4" />
                         Unggah
@@ -29,10 +28,9 @@
         <div class="glass-panel flex flex-wrap gap-1 rounded-2xl p-1.5 shadow-lg">
             @foreach ([['key' => 'hasil', 'label' => 'Hasil'], ['key' => 'rubrik', 'label' => 'Rubrik (draf)']] as $t)
                 <button
-                    x-ripple
                     @click="tab = '{{ $t['key'] }}'"
                     :class="tab === '{{ $t['key'] }}' ? 'bg-brand-700 text-white shadow-md' : 'text-gray-600 hover:bg-slate-50'"
-                    class="rounded-xl px-3 py-2 text-sm font-medium transition-all duration-300 ease-spring"
+                    class="rounded-xl px-3 py-2 text-sm font-medium transition duration-150 ease-spring"
                 >{{ $t['label'] }}</button>
             @endforeach
         </div>
@@ -49,7 +47,7 @@
                         type="button"
                         @click="mod = '{{ $key }}'"
                         :class="mod === '{{ $key }}' ? 'bg-brand-700 text-white' : 'bg-white text-gray-700 hover:bg-slate-50'"
-                        class="rounded-full border border-slate-200 px-3 py-1.5 text-xs font-medium"
+                        class="rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-medium"
                     >{{ \App\Support\AdminModules::label($key) }}</button>
                 @endforeach
             </div>

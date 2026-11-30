@@ -14,12 +14,12 @@
 >
     <div
         x-show="$store.confirm.open"
-        x-transition:enter="transition ease-spring duration-400"
-        x-transition:enter-start="opacity-0 scale-75 translate-y-6"
-        x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+        x-transition:enter="transition ease-spring duration-200"
+        x-transition:enter-start="opacity-0 translate-y-2"
+        x-transition:enter-end="opacity-100 translate-y-0"
         x-transition:leave="transition ease-in duration-150"
-        x-transition:leave-start="opacity-100 scale-100 translate-y-0"
-        x-transition:leave-end="opacity-0 scale-90 translate-y-4"
+        x-transition:leave-start="opacity-100 translate-y-0"
+        x-transition:leave-end="opacity-0 translate-y-2"
         class="glass-panel w-full max-w-sm rounded-2xl p-6 text-center shadow-2xl"
     >
         <div
@@ -38,17 +38,15 @@
         <div class="mt-5 flex gap-2">
             <button
                 type="button"
-                x-ripple
                 @click="$store.confirm.cancel()"
-                class="flex-1 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-all duration-300 ease-spring hover:bg-slate-50"
+                class="flex-1 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition duration-150 ease-spring hover:bg-slate-50"
             >
                 Batal
             </button>
             <button
                 type="button"
-                x-ripple
                 @click="$store.confirm.confirm()"
-                class="flex-1 rounded-full px-4 py-2 text-sm font-medium text-white shadow-lg transition-all duration-300 ease-spring"
+                class="flex-1 rounded-lg px-4 py-2 text-sm font-medium text-white transition duration-150 ease-spring"
                 x-bind:class="$store.confirm.tone === 'danger'
                     ? 'bg-brand-700 '
                     : 'bg-brand-700 '"

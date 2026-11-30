@@ -11,10 +11,9 @@
         @else
             <button
                 type="button"
-                x-ripple
                 @click="open = true; tab = 'kerja'"
                 title="Panduan {{ $guide['title'] }}"
-                class="glass-panel inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-gray-700 transition-all duration-300 ease-spring hover:bg-white"
+                class="glass-panel inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-gray-700 transition duration-150 ease-spring hover:bg-white"
             >
                 <x-heroicon-o-book-open class="h-3.5 w-3.5" />
                 Panduan AI
@@ -32,7 +31,7 @@
                 <div class="glass-panel h-fit w-full max-w-2xl overflow-hidden rounded-2xl shadow-2xl" role="dialog" aria-modal="true" aria-label="Panduan {{ $guide['title'] }}">
                     <div class="flex items-start justify-between gap-4 px-6 pt-5">
                         <h2 class="min-w-0 text-lg font-semibold text-gray-900">{{ $guide['title'] }}</h2>
-                        <button type="button" @click="open = false" class="shrink-0 rounded-full p-1.5 text-gray-400 hover:bg-slate-50 hover:text-gray-600" aria-label="Tutup">
+                        <button type="button" @click="open = false" class="shrink-0 rounded-lg p-1.5 text-gray-400 hover:bg-slate-50 hover:text-gray-600" aria-label="Tutup">
                             <x-heroicon-o-x-mark class="h-5 w-5" />
                         </button>
                     </div>
@@ -89,7 +88,7 @@
                     </div>
 
                     <div class="flex flex-wrap justify-end gap-2 border-t border-slate-200 px-6 py-3">
-                        <button type="button" @click="open = false" class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-slate-50">Tutup</button>
+                        <button type="button" @click="open = false" class="rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-slate-50">Tutup</button>
                         <button
                             type="button"
                             @click="open = false; setTimeout(() => window.startAiTour && window.startAiTour('{{ $feature }}'), 250)"

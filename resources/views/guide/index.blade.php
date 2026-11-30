@@ -42,11 +42,11 @@
         <h2 class="text-base font-semibold text-gray-900">Alur kerja</h2>
         <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
             @foreach ($flow as [$label, $route])
-                <a href="{{ route($route) }}" class="rounded-full {{ $loop->last ? 'bg-brand-700 font-semibold text-white' : 'border border-slate-200 bg-white text-gray-700 hover:border-brand-300' }} px-3 py-1">{{ $label }}</a>
+                <a href="{{ route($route) }}" class="rounded-lg {{ $loop->last ? 'bg-brand-700 font-semibold text-white' : 'border border-slate-200 bg-white text-gray-700 hover:border-brand-300' }} px-3 py-1">{{ $label }}</a>
                 <span class="px-0.5 text-gray-400" aria-hidden="true">→</span>
             @endforeach
             @foreach ($followUps as [$label, $route])
-                <a href="{{ route($route) }}" class="rounded-full border border-slate-200 bg-white px-3 py-1 text-gray-700 hover:border-brand-300">{{ $label }}</a>
+                <a href="{{ route($route) }}" class="rounded-lg border border-slate-200 bg-white px-3 py-1 text-gray-700 hover:border-brand-300">{{ $label }}</a>
             @endforeach
         </div>
         <ol class="mt-4 list-decimal space-y-2 pl-5 text-sm text-gray-700 marker:text-gray-400">
@@ -106,7 +106,7 @@
         <h2 class="text-base font-semibold text-gray-900">Tanya Asisten</h2>
         <div class="mt-3 flex flex-wrap gap-2">
             @foreach ($askExamples as $q)
-                <button type="button" x-data @click="$dispatch('assistant-ask', { text: @js($q) })" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left text-sm text-gray-700 hover:border-brand-300 hover:bg-slate-50">{{ $q }}</button>
+                <button type="button" x-data @click="$dispatch('assistant-ask', { text: @js($q) })" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-sm text-gray-700 hover:border-brand-300 hover:bg-slate-50">{{ $q }}</button>
             @endforeach
         </div>
     </section>

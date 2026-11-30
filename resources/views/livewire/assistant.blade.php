@@ -53,7 +53,7 @@
         x-show="! open"
         @click="toggle(true)"
         data-tour="assistant-button"
-        class="assistant-launcher fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full bg-brand-700 py-3 pl-3.5 pr-4 text-sm font-medium text-white shadow-lg hover:bg-brand-800"
+        class="assistant-launcher fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-lg bg-brand-700 py-3 pl-3.5 pr-4 text-sm font-medium text-white hover:bg-brand-800"
     >
         <x-heroicon-o-chat-bubble-left-right class="h-5 w-5" />
         Asisten
@@ -72,11 +72,11 @@
             <p class="text-sm font-semibold text-gray-900">Asisten</p>
             <div class="flex items-center">
                 @if ($messages)
-                    <button type="button" wire:click="clear" title="Percakapan baru" aria-label="Percakapan baru" class="rounded-full p-2 text-gray-400 hover:bg-slate-50 hover:text-gray-700">
+                    <button type="button" wire:click="clear" title="Percakapan baru" aria-label="Percakapan baru" class="rounded-lg p-2 text-gray-400 hover:bg-slate-50 hover:text-gray-700">
                         <x-heroicon-o-pencil-square class="h-[18px] w-[18px]" />
                     </button>
                 @endif
-                <button type="button" @click="toggle(false)" title="Tutup" aria-label="Tutup" class="rounded-full p-2 text-gray-400 hover:bg-slate-50 hover:text-gray-700">
+                <button type="button" @click="toggle(false)" title="Tutup" aria-label="Tutup" class="rounded-lg p-2 text-gray-400 hover:bg-slate-50 hover:text-gray-700">
                     <x-heroicon-o-x-mark class="h-5 w-5" />
                 </button>
             </div>
@@ -89,7 +89,7 @@
                 </p>
                 <div x-show="! pending" class="flex flex-wrap gap-2">
                     @foreach ($examples as $example)
-                        <button type="button" @click="ask(@js($example))" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left text-sm text-gray-700 hover:border-brand-300 hover:bg-slate-50">{{ $example }}</button>
+                        <button type="button" @click="ask(@js($example))" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-sm text-gray-700 hover:border-brand-300 hover:bg-slate-50">{{ $example }}</button>
                     @endforeach
                 </div>
             @endif
@@ -178,7 +178,7 @@
                         @if ($suggestions)
                             <div x-show="! pending" class="mt-3 flex flex-wrap gap-2">
                                 @foreach ($suggestions as $suggestion)
-                                    <button type="button" @click="ask(@js($suggestion))" class="rounded-full border border-slate-200 bg-white px-3 py-1.5 text-left text-sm text-gray-700 hover:border-brand-300 hover:bg-slate-50">{{ $suggestion }}</button>
+                                    <button type="button" @click="ask(@js($suggestion))" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-left text-sm text-gray-700 hover:border-brand-300 hover:bg-slate-50">{{ $suggestion }}</button>
                                 @endforeach
                             </div>
                         @endif
@@ -214,7 +214,7 @@
                     @keydown.enter="if (! $event.shiftKey) { $event.preventDefault(); ask() }"
                     class="max-h-32 flex-1 resize-none border-0 bg-transparent py-1.5 text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:ring-0"
                 ></textarea>
-                <button type="submit" :disabled="pending !== '' || draft.trim().length < 2" title="Kirim" aria-label="Kirim" class="rounded-full bg-brand-700 p-2 text-white hover:bg-brand-800 disabled:bg-slate-200 disabled:text-gray-400">
+                <button type="submit" :disabled="pending !== '' || draft.trim().length < 2" title="Kirim" aria-label="Kirim" class="rounded-lg bg-brand-700 p-2 text-white hover:bg-brand-800 disabled:bg-slate-200 disabled:text-gray-400">
                     <x-heroicon-o-arrow-up class="h-4 w-4" />
                 </button>
             </div>

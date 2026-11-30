@@ -13,17 +13,17 @@
     >
         <div
             x-show="show"
-            x-transition:enter="transition ease-spring duration-400"
-            x-transition:enter-start="opacity-0 scale-75 translate-y-6"
-            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:enter="transition ease-spring duration-200"
+            x-transition:enter-start="opacity-0 translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
             x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
-            x-transition:leave-end="opacity-0 scale-90 translate-y-4"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 translate-y-2"
             class="glass-panel max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl shadow-2xl"
         >
             <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
                 <h2 class="text-lg font-semibold text-gray-900">Impor dari Excel</h2>
-                <button type="button" wire:click="close" class="rounded-full p-1.5 text-gray-400 transition-all duration-300 ease-spring hover:bg-slate-50 hover:text-gray-600">
+                <button type="button" wire:click="close" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
                     <x-heroicon-o-x-mark class="h-5 w-5" />
                 </button>
             </div>
@@ -51,9 +51,9 @@
                     <div
                         x-data="{ shown: false }" x-init="setTimeout(() => shown = true, 10)"
                         x-show="shown"
-                        x-transition:enter="transition ease-spring duration-400"
-                        x-transition:enter-start="opacity-0 -translate-y-2 scale-95"
-                        x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                        x-transition:enter="transition ease-spring duration-200"
+                        x-transition:enter-start="opacity-0 -translate-y-2"
+                        x-transition:enter-end="opacity-100 translate-y-0"
                         class="rounded-xl border border-slate-200 bg-white p-4"
                     >
                         <div class="flex gap-4 text-sm">
@@ -73,15 +73,14 @@
             </div>
 
             <div class="flex items-center justify-end gap-2 border-t border-slate-200 px-6 py-4">
-                <button type="button" wire:click="close" x-ripple class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-all duration-300 ease-spring hover:bg-slate-50">
+                <button type="button" wire:click="close" class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition duration-150 ease-spring hover:bg-slate-50">
                     Tutup
                 </button>
                 <button
                     wire:click="import"
                     wire:loading.attr="disabled"
                     wire:target="import"
-                    x-ripple
-                    class="rounded-full bg-brand-700 px-4 py-2 text-sm font-medium text-white shadow-lg transition-all duration-300 ease-spring disabled:opacity-50"
+                    class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white transition duration-150 ease-spring disabled:opacity-50"
                 >
                     <span wire:loading.remove wire:target="import">Impor</span>
                     <span wire:loading wire:target="import">Memproses...</span>

@@ -13,12 +13,12 @@
     >
         <div
             x-show="show"
-            x-transition:enter="transition ease-spring duration-400"
-            x-transition:enter-start="opacity-0 scale-75 translate-y-6"
-            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:enter="transition ease-spring duration-200"
+            x-transition:enter-start="opacity-0 translate-y-2"
+            x-transition:enter-end="opacity-100 translate-y-0"
             x-transition:leave="transition ease-in duration-150"
-            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
-            x-transition:leave-end="opacity-0 scale-90 translate-y-4"
+            x-transition:leave-start="opacity-100 translate-y-0"
+            x-transition:leave-end="opacity-0 translate-y-2"
             class="glass-panel max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-2xl shadow-2xl"
         >
             <form wire:submit="save">
@@ -26,7 +26,7 @@
                     <h2 class="text-lg font-semibold text-gray-900">
                         {{ $recordId ? 'Ubah Program Kerja' : 'Program Kerja Baru' }}
                     </h2>
-                    <button type="button" wire:click="close" data-tour="modal-close" class="rounded-full p-1.5 text-gray-400 transition-all duration-300 ease-spring hover:bg-slate-50 hover:text-gray-600">
+                    <button type="button" wire:click="close" data-tour="modal-close" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
                         <x-heroicon-o-x-mark class="h-5 w-5" />
                     </button>
                 </div>
@@ -34,7 +34,7 @@
                 <div class="space-y-4 px-6 py-5" data-tour="form-body">
                     <div>
                         <label class="mb-1 block text-sm font-medium text-gray-700">Aset Terkait <span class="font-normal text-gray-400">(opsional)</span></label>
-                        <select wire:model="asset_id" class="w-full rounded-lg border-slate-200 bg-white text-sm transition-all duration-300 ease-spring focus:border-brand-400 focus:ring-brand-400">
+                        <select wire:model="asset_id" class="w-full rounded-lg border-slate-200 bg-white text-sm transition duration-150 ease-spring focus:border-brand-400 focus:ring-brand-400">
                             <option value="">Tidak terkait aset spesifik (program kerja umum)</option>
                             @foreach ($assets as $assetOption)
                                 <option value="{{ $assetOption->id }}">{{ $assetOption->asset_code }} &mdash; {{ $assetOption->name }}</option>
@@ -86,7 +86,7 @@
                                 <div class="flex items-center gap-2" wire:key="kin-dynamic-row-{{ $index }}">
                                     <input type="text" placeholder="mis. 2026" wire:model="dynamicRows.{{ $index }}.key" class="w-2/5 rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
                                     <input type="text" placeholder="Target/Realisasi" wire:model="dynamicRows.{{ $index }}.value" class="flex-1 rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
-                                    <button type="button" wire:click="removeDynamicRow({{ $index }})" class="rounded p-1.5 text-gray-400 transition-all duration-150 hover:bg-red-50 hover:text-red-600 active:scale-90">
+                                    <button type="button" wire:click="removeDynamicRow({{ $index }})" class="rounded p-1.5 text-gray-400 transition duration-150 hover:bg-red-50 hover:text-red-600 active:scale-[0.98]">
                                         <x-heroicon-o-trash class="h-4 w-4" />
                                     </button>
                                 </div>
@@ -100,10 +100,10 @@
                 </div>
 
                 <div class="flex items-center justify-end gap-2 border-t border-slate-200 px-6 py-4">
-                    <button type="button" wire:click="close" x-ripple class="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-all duration-300 ease-spring hover:bg-slate-50">
+                    <button type="button" wire:click="close" class="rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition duration-150 ease-spring hover:bg-slate-50">
                         Batal
                     </button>
-                    <button type="submit" x-ripple class="rounded-full bg-brand-700 px-4 py-2 text-sm font-medium text-white shadow-lg transition-all duration-300 ease-spring">
+                    <button type="submit" class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white transition duration-150 ease-spring">
                         <span wire:loading.remove wire:target="save">Simpan</span>
                         <span wire:loading wire:target="save">Menyimpan...</span>
                     </button>

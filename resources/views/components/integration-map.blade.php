@@ -12,10 +12,9 @@
     <div x-data="{ open: false }" @keydown.escape.window="open = false">
         <button
             type="button"
-            x-ripple
             @click="open = true"
             data-tour="integration-map"
-            class="glass-panel inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium text-gray-700 hover:bg-slate-50"
+            class="glass-panel inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-gray-700 hover:bg-slate-50"
         >
             <x-heroicon-o-arrows-right-left class="h-3.5 w-3.5" />
             Alur Data
@@ -34,7 +33,7 @@
                         <h2 class="text-base font-semibold text-gray-900">Alur data {{ $map['label'] }}</h2>
                         <p class="mt-1 text-sm text-gray-600">{{ $map['intro'] }}</p>
                     </div>
-                    <button type="button" @click="open = false" class="shrink-0 rounded-full p-1.5 text-gray-400 hover:bg-slate-50 hover:text-gray-600">
+                    <button type="button" @click="open = false" class="shrink-0 rounded-lg p-1.5 text-gray-400 hover:bg-slate-50 hover:text-gray-600">
                         <x-heroicon-o-x-mark class="h-5 w-5" />
                     </button>
                 </div>
@@ -70,7 +69,7 @@
                         Alur semua modul
                         <x-heroicon-o-arrow-right class="h-3.5 w-3.5" />
                     </a>
-                    <button type="button" @click="open = false" class="rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-slate-50">
+                    <button type="button" @click="open = false" class="rounded-lg border border-slate-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-700 hover:bg-slate-50">
                         Tutup
                     </button>
                 </div>

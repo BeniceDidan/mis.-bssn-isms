@@ -1,4 +1,4 @@
-<div class="glass-panel rounded-2xl p-6 shadow-lg transition-all duration-300 ease-spring hover:shadow-xl hover:-translate-y-1">
+<div class="glass-panel rounded-2xl p-6 shadow-lg transition duration-150 ease-spring hover:shadow-xl">
     <h2 class="text-sm font-semibold text-gray-900">Ubah Kata Sandi</h2>
     <p class="mt-1 text-sm text-gray-500">Gunakan kata sandi yang kuat dan tidak digunakan di tempat lain.</p>
 
@@ -21,7 +21,7 @@
         </div>
 
         <div>
-            <button type="submit" x-ripple class="rounded-full bg-brand-700 px-4 py-2 text-sm font-medium text-white shadow-lg transition-all duration-300 ease-spring">
+            <button type="submit" class="rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white transition duration-150 ease-spring">
                 <span wire:loading.remove wire:target="updatePassword">Perbarui Kata Sandi</span>
                 <span wire:loading wire:target="updatePassword">Menyimpan...</span>
             </button>
