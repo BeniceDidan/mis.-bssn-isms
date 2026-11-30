@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Enums\Level;
+use App\Enums\RiskStatus;
 use App\Models\Asset;
 use App\Models\Change;
 use App\Models\DataInformation;
@@ -10,6 +12,9 @@ use App\Models\KnowledgeAsset;
 use App\Models\Risk;
 use App\Models\SecurityProgram;
 use App\Models\Service;
+use App\Models\ServiceTicket;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Livewire\Component;
 
@@ -49,6 +54,36 @@ class Dashboard extends Component
         return view('livewire.dashboard', [
             'modules' => $modules,
             'activeCount' => count(array_filter($modules, fn ($m) => $m['enabled'])),
+            ...$this->needsAction(),
         ]);
+    }
+
+    /**
+     * "Perlu tindakan" (ditambah 1 Des 2026 atas permintaan pengguna, bagian
+     * dari unslop: dashboard butuh satu isi yang berguna, bukan hanya ubin).
+     * Risiko Tinggi/Kritis yang belum Selesai dan tiket P1/P2 yang masih
+     * terbuka, paling mendesak di atas. Untuk membatalkan: hapus metode ini,
+     * baris ...$this->needsAction() di atas, dan <x-perlu-tindakan> di view.
+     *
+     * @return array{urgentRisks: \Illuminate\Support\Collection, urgentRiskTotal: int, urgentTickets: \Illuminate\Support\Collection, urgentTicketTotal: int}
+     */
+    private function needsAction(): array
+    {
+        $risks = fn (): Builder => Risk::query()
+            ->whereIn('risk_level', [Level::Kritis->value, Level::Tinggi->value])
+            ->where('status', '!=', RiskStatus::Closed->value);
+        $tickets = fn (): Builder => ServiceTicket::query()
+            ->whereIn('priority', ['P1', 'P2'])
+            ->where(fn ($q) => $q->whereNull('status')->orWhereNotIn(DB::raw('lower(status)'), ['selesai', 'ditutup']));
+
+        return [
+            'urgentRisks' => $risks()->with('asset')
+                ->orderByRaw("case when risk_level = 'kritis' then 0 else 1 end")
+                ->latest('id')->take(5)->get(),
+            'urgentRiskTotal' => $risks()->count(),
+            'urgentTickets' => $tickets()->with('service')
+                ->orderBy('priority')->latest('id')->take(5)->get(),
+            'urgentTicketTotal' => $tickets()->count(),
+        ];
     }
 }

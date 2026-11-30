@@ -50,4 +50,11 @@
             @endif
         @endforeach
     </div>
+
+    <x-perlu-tindakan
+        :risks="$urgentRisks"
+        :risk-total="$urgentRiskTotal"
+        :tickets="$urgentTickets"
+        :ticket-total="$urgentTicketTotal"
+    />
 </div>
