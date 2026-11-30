@@ -42,7 +42,7 @@ class DashboardNeedsActionTest extends TestCase
 
         $this->get(route('dashboard'))
             ->assertOk()
-            ->assertSee('Perlu tindakan')
+            ->assertSee('Risiko yang perlu ditangani')
             ->assertSeeInOrder(['Portal resmi disusupi iklan judi', 'Server ruang data kepanasan'])
             ->assertSee('RSK-T-0002')
             ->assertDontSee('Printer lantai dua macet')
