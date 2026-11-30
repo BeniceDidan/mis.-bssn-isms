@@ -1,6 +1,6 @@
 <div class="space-y-4" x-data="{ toast: null }" x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, Math.min(9000, Math.max(3000, $event.detail.message.length * 55)))">
 
-    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:flex-wrap md:items-center md:gap-3">
+    <div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
         <div class="relative w-full md:max-w-sm" x-data="{ focused: false }">
             <x-heroicon-o-magnifying-glass
                 class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 transition duration-150 ease-spring"
@@ -61,7 +61,7 @@
                     @forelse ($records as $record)
                         <tr
                             wire:key="service-{{ $record->id }}"
-                            class="transition duration-200 hover:bg-slate-50 hover:shadow-sm {{ $record->trashed() ? 'opacity-60' : '' }}"
+                            class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}"
                         >
                             <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">
                                 {{ $record->name }}

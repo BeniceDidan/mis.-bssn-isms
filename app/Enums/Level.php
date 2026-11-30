@@ -53,4 +53,20 @@ enum Level: string
     {
         return $this === self::Tinggi || $this === self::Kritis;
     }
+
+    /**
+     * Kelas gelembung level di tabel (unslop 1 Des 2026): semua lembut, merah
+     * hanya untuk Kritis, supaya yang paling mendesak menonjol sendirian.
+     * Rendah dan Sedang abu-abu, Tinggi biru tua lembut. Kelas ditulis utuh
+     * di sini supaya terbaca pemindai Tailwind.
+     */
+    public function chipClasses(): string
+    {
+        return match ($this) {
+            self::Rendah => 'bg-slate-100 text-gray-500',
+            self::Sedang => 'bg-slate-100 text-gray-800',
+            self::Tinggi => 'bg-brand-50 text-brand-800',
+            self::Kritis => 'bg-red-50 text-red-700',
+        };
+    }
 }

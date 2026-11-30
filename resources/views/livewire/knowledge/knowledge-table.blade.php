@@ -1,6 +1,6 @@
 <div class="space-y-4" x-data="{ toast: null }" x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, Math.min(9000, Math.max(3000, $event.detail.message.length * 55)))">
 
-    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:flex-wrap md:items-center md:gap-3">
+    <div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
         <div class="relative w-full md:max-w-sm" x-data="{ focused: false }">
             <x-heroicon-o-magnifying-glass
                 class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 transition duration-150 ease-spring"
@@ -68,11 +68,10 @@
                     @forelse ($records as $record)
                         <tr
                             wire:key="knowledge-{{ $record->id }}"
-                            class="transition duration-200 hover:bg-slate-50 hover:shadow-sm {{ $record->trashed() ? 'opacity-60' : '' }}"
-                            style="border-left: 3px solid {{ $record->knowledge_type?->value === 'tacit' ? '#5582bd' : ($record->knowledge_type ? '#183f70' : 'transparent') }}"
+                            class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}"
                         >
                             <td class="max-w-xs px-4 py-3">
-                                <p class="truncate font-semibold text-gray-900">
+                                <p class="truncate font-medium text-gray-900">
                                     {{ $record->title }}
                                     @if ($record->external_link || $record->document_path)
                                         <x-heroicon-o-paper-clip class="ml-1 inline h-3.5 w-3.5 text-gray-400" />

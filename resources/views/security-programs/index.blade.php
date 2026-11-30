@@ -12,24 +12,24 @@
                 type="button"
                 onclick="window.startModuleTour && window.startModuleTour('keamanan')"
                 title="Tutorial modul ini"
-                class="glass-panel inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-brand-700 hover:bg-brand-50"
+                class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm text-gray-700 transition-colors duration-150 hover:bg-slate-50"
             >
-                <x-heroicon-o-play class="h-3.5 w-3.5" />
+                <x-heroicon-o-play class="h-4 w-4 text-gray-500" />
                 Tutorial
             </button>
             <x-integration-map module="keamanan" />
             @if (auth()->user()?->canWrite())
                 <button
                     @click="$dispatch('open-security-program-importer')"
-                    class="glass-panel inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-slate-50"
+                    class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm text-gray-700 transition-colors duration-150 hover:bg-slate-50"
                 >
-                    <x-heroicon-o-arrow-up-tray class="h-4 w-4" />
+                    <x-heroicon-o-arrow-up-tray class="h-4 w-4 text-gray-500" />
                     Impor Excel
                 </button>
                 <button
                     data-tour="add-button"
                     @click="$dispatch('open-security-program-form')"
-                    class="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-3 py-2 text-sm font-medium text-white"
+                    class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand-700 px-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-brand-800"
                 >
                     <x-heroicon-o-plus class="h-4 w-4" />
                     Program Baru

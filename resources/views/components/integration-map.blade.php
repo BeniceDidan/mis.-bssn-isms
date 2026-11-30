@@ -14,9 +14,9 @@
             type="button"
             @click="open = true"
             data-tour="integration-map"
-            class="glass-panel inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium text-gray-700 hover:bg-slate-50"
+            class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm text-gray-700 transition-colors duration-150 hover:bg-slate-50"
         >
-            <x-heroicon-o-arrows-right-left class="h-3.5 w-3.5" />
+            <x-heroicon-o-arrows-right-left class="h-4 w-4 text-gray-500" />
             Alur Data
         </button>
 

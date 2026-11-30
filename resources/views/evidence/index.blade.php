@@ -18,7 +18,7 @@
                         @click="$dispatch('open-evidence-upload')"
                         class="inline-flex items-center gap-1.5 rounded-lg bg-brand-700 px-4 py-2 text-sm font-medium text-white"
                     >
-                        <x-heroicon-o-arrow-up-tray class="h-4 w-4" />
+                        <x-heroicon-o-arrow-up-tray class="h-4 w-4 text-gray-500" />
                         Unggah
                     </button>
                 @endif

@@ -567,6 +567,14 @@ tidak diubah. Aturannya:
   - Ciri khas: kode register (AST-…, RSK-…, CHG-…, MDI-…, SDM-…) memakai
     `font-mono` (IBM Plex Mono, dimuat lewat `bunny()` di
     `vite.config.js`) dan tampil di bawah judul pada tabel modul.
+  - Halaman modul: angka modul ada di satu panel register bergaris tipis
+    (`*-stats.blade.php`) di samping aktivitas. Gelembung level memakai
+    `Level::chipClasses()`, warnanya lembut, dan merah hanya untuk Kritis.
+    Baris tabel tanpa garis samping berwarna. Bilah filter tanpa kotak.
+    Tombol kepala halaman hanya dua gaya: utama (biru tua) dan pendamping
+    (putih bergaris).
+  - Dashboard: panel register 8 manajemen, masing-masing dengan ikon garis
+    abu, ditambah daftar "Perlu tindakan" (`x-perlu-tindakan`).
 
 ## Alur data dan bahasa tampilan (19 November 2026)
 

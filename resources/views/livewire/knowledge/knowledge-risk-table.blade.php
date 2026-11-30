@@ -1,6 +1,6 @@
 <div class="space-y-4" x-data="{ toast: null }" x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, Math.min(9000, Math.max(3000, $event.detail.message.length * 55)))">
 
-    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:flex-wrap md:items-center md:gap-3">
+    <div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
         <div class="relative w-full md:max-w-sm" x-data="{ focused: false }">
             <x-heroicon-o-magnifying-glass class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 transition duration-150 ease-spring" x-bind:class="focused ? 'text-brand-500' : ''" />
             <input type="search" wire:model.live.debounce.300ms="search" placeholder="Cari risiko, area dampak" class="w-full rounded-lg border-slate-200 bg-white pl-9 text-sm focus:border-brand-400 focus:bg-white focus:ring-brand-400" @focus="focused = true" @blur="focused = false">
@@ -36,7 +36,7 @@
                 </tbody>
                 <tbody wire:loading.remove wire:target="search,levelFilter,showArchived,previousPage,nextPage,gotoPage" class="divide-y divide-slate-200">
                     @forelse ($records as $record)
-                        <tr wire:key="krisk-{{ $record->id }}" class="transition duration-200 hover:bg-slate-50 hover:shadow-sm {{ $record->trashed() ? 'opacity-60' : '' }}" style="border-left: 3px solid {{ $record->tingkat_risiko_bawaan?->accentHex() ?? 'transparent' }}">
+                        <tr wire:key="krisk-{{ $record->id }}" class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}">
                             <td class="max-w-xs truncate px-4 py-3 font-medium text-gray-900">
                                 {{ $record->pernyataan_risiko }}
                                 @php
@@ -49,11 +49,11 @@
                                     <span class="mt-0.5 block w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold {{ $verificationBadge['class'] }}">{{ $verificationBadge['label'] }}</span>
                                 @endif
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->knowledgeAsset?->legacy_code ?? '—' }}</td>
+                            <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-gray-500">{{ $record->knowledgeAsset?->legacy_code ?? '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->skor_risiko_bawaan ?? '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($record->tingkat_risiko_bawaan)
-                                    <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-semibold text-white" style="background-color: {{ $record->tingkat_risiko_bawaan->accentHex() }}">{{ $record->tingkat_risiko_bawaan->label() }}</span>
+                                    <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-medium {{ $record->tingkat_risiko_bawaan->chipClasses() }}">{{ $record->tingkat_risiko_bawaan->label() }}</span>
                                 @else
                                     &mdash;
                                 @endif

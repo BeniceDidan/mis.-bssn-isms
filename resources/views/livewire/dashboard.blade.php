@@ -33,13 +33,22 @@
                         @if ($index === 0) data-tour="tile-sdm" @endif
                         class="flex flex-col gap-1 bg-white px-5 py-4 transition-colors duration-150 ease-spring hover:bg-slate-50"
                     >
-                        <span class="text-sm text-gray-600">{{ $short }}</span>
+                        {{-- Ikon garis set yang sama dengan sidebar, 18 px, warna
+                             teks redup, tanpa kotak berwarna (permintaan pengguna
+                             1 Des 2026: ikon tiap manajemen tetap ada). --}}
+                        <span class="flex items-center gap-2 text-sm text-gray-600">
+                            <x-dynamic-component :component="'heroicon-' . $module['icon']" class="size-4.5 shrink-0 text-gray-400" />
+                            <span class="truncate">{{ $short }}</span>
+                        </span>
                         <span class="text-2xl font-medium tabular-nums text-gray-900">{{ number_format($module['count']) }}</span>
                         <span class="truncate text-xs text-gray-500">{{ $module['description'] }}</span>
                     </a>
                 @else
                     <div class="flex flex-col gap-1 bg-white px-5 py-4 text-gray-400">
-                        <span class="text-sm">{{ $short }}</span>
+                        <span class="flex items-center gap-2 text-sm">
+                            <x-dynamic-component :component="'heroicon-' . $module['icon']" class="size-4.5 shrink-0" />
+                            {{ $short }}
+                        </span>
                         <span class="text-xs">Belum tersedia</span>
                     </div>
                 @endif

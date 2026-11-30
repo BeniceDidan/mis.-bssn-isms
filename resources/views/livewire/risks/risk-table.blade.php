@@ -1,6 +1,6 @@
 <div class="space-y-4" x-data="{ toast: null }" x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, Math.min(9000, Math.max(3000, $event.detail.message.length * 55)))">
 
-    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:flex-wrap md:items-center md:gap-3">
+    <div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
         <div class="relative w-full md:max-w-sm" x-data="{ focused: false }">
             <x-heroicon-o-magnifying-glass
                 class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400 transition duration-150 ease-spring"
@@ -82,30 +82,16 @@
                     @forelse ($risks as $risk)
                         <tr
                             wire:key="risk-{{ $risk->id }}"
-                            class="transition duration-200 hover:bg-slate-50 hover:shadow-sm {{ $risk->trashed() ? 'opacity-60' : '' }}"
-                            style="border-left: 3px solid {{ $risk->risk_level?->accentHex() ?? 'transparent' }}"
+                            class="transition duration-200 hover:bg-slate-50 {{ $risk->trashed() ? 'opacity-60' : '' }}"
                         >
                             <td class="whitespace-nowrap px-4 py-3"><span class="block font-medium text-gray-900">{{ $risk->title }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $risk->risk_code }}</span></td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $risk->category?->label() }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($risk->risk_level)
                                     @php
-                                        $isSevere = $risk->risk_level->isSevere();
-                                        $badgeClasses = $isSevere
-                                            ? [
-                                                'green' => 'bg-slate-400 text-white',
-                                                'yellow' => 'bg-brand-500 text-white',
-                                                'orange' => 'bg-brand-800 text-white',
-                                                'red' => 'bg-red-700 text-white',
-                                            ][$risk->risk_level->badgeColor()]
-                                            : [
-                                                'green' => 'bg-slate-100 text-slate-600',
-                                                'yellow' => 'bg-brand-50 text-brand-700',
-                                                'orange' => 'bg-brand-100 text-brand-800',
-                                                'red' => 'bg-red-50 text-red-700',
-                                            ][$risk->risk_level->badgeColor()];
+                                        $badgeClasses = $risk->risk_level->chipClasses();
                                     @endphp
-                                    <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-semibold transition-transform duration-300 ease-spring {{ $badgeClasses }}">
+                                    <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-medium {{ $badgeClasses }}">
                                         {{ $risk->risk_level->label() }}
                                     </span>
                                 @else

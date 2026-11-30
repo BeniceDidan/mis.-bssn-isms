@@ -1,5 +1,5 @@
 <div class="space-y-4">
-    <div class="glass-panel flex flex-col gap-3 rounded-2xl p-4 shadow-lg md:flex-row md:items-center md:gap-3">
+    <div class="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-center">
         <div class="relative w-full md:max-w-sm">
             <x-heroicon-o-magnifying-glass class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <input

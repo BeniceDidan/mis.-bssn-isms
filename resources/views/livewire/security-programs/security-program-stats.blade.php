@@ -1,37 +1,36 @@
-<div class="space-y-4">
-    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <div class="glass-panel rounded-2xl px-5 py-4">
-            <p class="text-2xl font-semibold text-gray-900">{{ number_format($totalRecords) }}</p>
-            <p class="text-sm text-gray-500">Total Program Kerja</p>
+{{-- Unslop 1 Des 2026: angka modul dalam satu panel register, bukan kartu-kartu terpisah; aktivitas di sampingnya supaya tabel utama naik. --}}
+<div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <dl @class([
+        'grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-slate-200 bg-gray-200',
+        'lg:col-span-3 lg:grid-cols-4' => $recentActivity->isEmpty(),
+    ])>
+        <div class="flex flex-col justify-center bg-white px-5 py-4 col-span-2">
+            <dt class="text-sm text-gray-600">Program kerja</dt>
+            <dd class="mt-1 text-2xl font-medium tabular-nums text-gray-900">{{ number_format($totalRecords) }}</dd>
         </div>
-    </div>
-
-    {{-- This module has no per-item asset_id (the source data is a
-         work-plan, not per-asset records), but its 5 program items
-         literally describe work the other modules already do — so instead
-         of a fake link, this pulls live counts as evidence the plan is
-         actually being carried out. --}}
-    <div class="glass-panel rounded-2xl px-5 py-4">
-        <h2 class="text-sm font-semibold text-gray-900">Dari modul lain</h2>
-        <dl class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div class="rounded-xl bg-slate-50 px-3 py-2.5">
-                <dd class="text-xl font-semibold text-gray-900">{{ number_format($assetCount) }}</dd>
-                <dt class="text-xs text-gray-500">Aset terdaftar</dt>
-            </div>
-            <div class="rounded-xl bg-slate-50 px-3 py-2.5">
-                <dd class="text-xl font-semibold text-gray-900">{{ number_format($riskCount) }}</dd>
-                <dt class="text-xs text-gray-500">Risiko tercatat</dt>
-            </div>
-            <div class="rounded-xl bg-slate-50 px-3 py-2.5">
-                <dd class="text-xl font-semibold {{ $severeRiskCount > 0 ? 'text-red-700' : 'text-gray-900' }}">{{ number_format($severeRiskCount) }}</dd>
-                <dt class="text-xs text-gray-500">Risiko Tinggi/Kritis</dt>
-            </div>
-            <div class="rounded-xl bg-slate-50 px-3 py-2.5">
-                <dd class="text-xl font-semibold text-gray-900">{{ number_format($sharingActivityCount) }}</dd>
-                <dt class="text-xs text-gray-500">Sosialisasi &amp; pelatihan</dt>
-            </div>
-        </dl>
-    </div>
-
-    <x-activity-feed :items="$recentActivity" title="Aktivitas terbaru" />
+        {{-- Modul ini tidak punya asset_id per baris (sumbernya rencana kerja),
+             jadi angka hidup dari modul lain jadi bukti rencana dijalankan. --}}
+        <div class="col-span-2 bg-white px-5 pb-1 pt-3 text-xs text-gray-500">Dari modul lain</div>
+        <div class="flex flex-col justify-center bg-white px-5 py-4">
+            <dt class="text-sm text-gray-600">Aset terdaftar</dt>
+            <dd class="mt-1 text-2xl font-medium tabular-nums text-gray-900">{{ number_format($assetCount) }}</dd>
+        </div>
+        <div class="flex flex-col justify-center bg-white px-5 py-4">
+            <dt class="text-sm text-gray-600">Risiko tercatat</dt>
+            <dd class="mt-1 text-2xl font-medium tabular-nums text-gray-900">{{ number_format($riskCount) }}</dd>
+        </div>
+        <div class="flex flex-col justify-center bg-white px-5 py-4">
+            <dt class="text-sm text-gray-600">Risiko Tinggi/Kritis</dt>
+            <dd class="mt-1 text-2xl font-medium tabular-nums text-gray-900">{{ number_format($severeRiskCount) }}</dd>
+        </div>
+        <div class="flex flex-col justify-center bg-white px-5 py-4">
+            <dt class="text-sm text-gray-600">Sosialisasi &amp; pelatihan</dt>
+            <dd class="mt-1 text-2xl font-medium tabular-nums text-gray-900">{{ number_format($sharingActivityCount) }}</dd>
+        </div>
+    </dl>
+    @if ($recentActivity->isNotEmpty())
+        <div class="min-w-0 lg:col-span-2">
+            <x-activity-feed :items="$recentActivity" title="Aktivitas terbaru" />
+        </div>
+    @endif
 </div>
