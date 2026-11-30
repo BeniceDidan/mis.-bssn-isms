@@ -104,7 +104,7 @@
                                     ][$asset->verification_status] ?? null;
                                 @endphp
                                 @if ($verificationBadge)
-                                    <span class="mt-0.5 block w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold {{ $verificationBadge['class'] }}">
+                                    <span class="mt-0.5 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold {{ $verificationBadge['class'] }}">
                                         {{ $verificationBadge['label'] }}
                                     </span>
                                 @endif
@@ -124,7 +124,7 @@
                                     <div class="flex items-center gap-1">
                                         @foreach ($links as $link)
                                             @if ($link['count'] > 0)
-                                                <span class="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[10px] font-medium transition-transform duration-300 ease-spring {{ $link['class'] }}">
+                                                <span class="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-xs font-medium transition-transform duration-300 ease-spring {{ $link['class'] }}">
                                                     <x-dynamic-component :component="'heroicon-' . $link['icon']" class="h-3 w-3" />
                                                     {{ $link['count'] }}
                                                 </span>
@@ -213,7 +213,7 @@
                     <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                         <div>
                             <p class="text-xs font-mono text-gray-400">{{ $viewingAsset->asset_code }}</p>
-                            <h2 class="text-lg font-semibold text-gray-900">{{ $viewingAsset->name }}</h2>
+                            <h2 class="text-lg font-medium text-gray-900">{{ $viewingAsset->name }}</h2>
                         </div>
                         <button wire:click="closeDetail" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
                             <x-heroicon-o-x-mark class="h-5 w-5" />

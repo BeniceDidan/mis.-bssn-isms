@@ -12,7 +12,7 @@
 @if ($items->isNotEmpty())
     {{-- Tiga teratas saja supaya halaman tidak penuh (masukan 26 Nov 2026); sisanya bisa dibuka. --}}
     <div class="glass-panel rounded-2xl" x-data="{ all: false }">
-        <h2 class="border-b border-slate-200 px-5 py-3 text-sm font-semibold text-gray-900">{{ $title }}</h2>
+        <h2 class="border-b border-slate-200 px-5 py-3 text-sm font-medium text-gray-900">{{ $title }}</h2>
         <ul class="divide-y divide-slate-200">
             @foreach ($items as $activity)
                 @php

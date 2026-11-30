@@ -23,7 +23,7 @@
         >
             <form wire:submit="save">
                 <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-                    <h2 class="text-lg font-semibold text-gray-900">
+                    <h2 class="text-lg font-medium text-gray-900">
                         {{ $recordId ? 'Ubah Risiko KM' : 'Risiko KM Baru' }}
                     </h2>
                     <button type="button" wire:click="close" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
@@ -87,7 +87,7 @@
                     @if ($this->derivedLevel())
                         <div class="flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
                             <span class="text-gray-500">Tingkat Risiko Bawaan (otomatis, matriks BSSN 5x5):</span>
-                            <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold text-white" style="background-color: {{ $this->derivedLevel()->accentHex() }}">{{ $this->derivedLevel()->label() }}</span>
+                            <span class="rounded-full px-2 py-0.5 text-xs font-semibold text-white" style="background-color: {{ $this->derivedLevel()->accentHex() }}">{{ $this->derivedLevel()->label() }}</span>
                         </div>
                     @endif
 
@@ -120,7 +120,7 @@
                                 <option value="{{ $hrRisk->personnel_ref }}">{{ $hrRisk->subject }} — {{ $hrRisk->record_code }}</option>
                             @endforeach
                         </datalist>
-                        <p class="mt-1 text-[11px] text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                        <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
                     </div>
                 </div>
 

@@ -1,7 +1,7 @@
 <div class="relative z-10 w-full max-w-sm">
     <div class="mb-6 flex flex-col items-center gap-2 text-center">
         <img src="{{ asset('images/kominfo-logo.png') }}" alt="Logo Kominfo" class="h-16 w-16 object-contain" onerror="this.style.display='none'">
-        <h1 class="text-lg font-semibold text-gray-900">Atur Ulang Kata Sandi</h1>
+        <h1 class="text-lg font-medium text-gray-900">Atur Ulang Kata Sandi</h1>
         <p class="text-sm text-gray-500">Buat kata sandi baru untuk akun {{ $email }}</p>
     </div>
 

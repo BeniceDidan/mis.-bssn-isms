@@ -1,11 +1,11 @@
 @props(['module'])
 
 {{--
-    Titik integrasi dalam satu baris (masukan pengguna 26 Nov 2026: "titik-titik
-    integrasi harus dibuat lebih jelas bentuknya"). Kiri: modul asal data, tengah:
-    modul ini, kanan: modul tujuan. Gelembung bisa diklik; penjelasannya muncul
-    saat kursor diarahkan (title) dan lengkap di tombol Alur Data.
-    Isinya dari App\Support\IntegrationMap, sama dengan tombol Alur Data dan Asisten.
+    Alur modul di bawah judul halaman. Dua baris berlabel: modul asal data dan
+    modul tujuan (dibuat ulang 1 Des 2026: deretan gelembung tanpa label
+    membingungkan karena modul yang sama bisa muncul di kedua sisi panah).
+    Hanya 8 modul yang ditampilkan; fitur seperti Analisis tiket ada di Alur Data.
+    Isinya dari App\Support\IntegrationMap, sama dengan Alur Data dan Asisten.
 --}}
 @php
     $map = \App\Support\IntegrationMap::for($module);
@@ -18,9 +18,6 @@
         'Perubahan' => route('changes.index'),
         'Layanan' => route('services.index'),
         'Data & Informasi' => route('data-information.index'),
-        'Tanya Dokumen' => route('knowledge.index', ['tab' => 'tanya']),
-        'Analisis tiket' => route('services.index', ['tab' => 'helpdesk']),
-        'Excel' => null,
     ];
     $alias = ['Impor Excel' => 'Excel', 'Analisis AI tiket' => 'Analisis tiket'];
     $side = function (string $dir) use ($map, $pages, $alias) {
@@ -50,23 +47,19 @@
 @endphp
 
 @if ($map && ($from || $to))
-    {{-- Gelembung saja, tanpa kotak, judul, atau ikon (masukan 26 Nov 2026). --}}
-    <div class="flex flex-wrap items-center gap-1.5 text-xs" data-tour="module-flow">
-        @foreach ([$from, null, $to] as $items)
-            @if ($items === null)
-                @if ($from)
-                    <span class="px-0.5 text-gray-400" aria-hidden="true">→</span>
-                @endif
-                <span class="rounded-full bg-brand-700 px-3 py-1 font-semibold text-white">{{ $self }}</span>
-                @if ($to)
-                    <span class="px-0.5 text-gray-400" aria-hidden="true">→</span>
-                @endif
-            @else
+    <dl class="grid gap-2 text-sm sm:grid-cols-[7rem_1fr]" data-tour="module-flow">
+        @foreach (['Datang dari' => $from, 'Dikirim ke' => $to] as $label => $items)
+            @continue(! $items)
+            <dt class="pt-1 text-gray-500">{{ $label }}</dt>
+            <dd class="flex flex-wrap gap-1.5">
                 @foreach ($items as $name => $item)
-                    @php $tag = $item['url'] ? 'a' : 'span'; @endphp
-                    <{{ $tag }} @if ($item['url']) href="{{ $item['url'] }}" @endif title="{{ implode(' ', array_unique($item['why'])) }}" class="rounded-full border border-slate-200 bg-white px-3 py-1 text-gray-700 hover:border-brand-300 hover:text-brand-700">{{ $name }}</{{ $tag }}>
+                    <a
+                        href="{{ $item['url'] }}"
+                        title="{{ implode(' ', array_unique($item['why'])) }}"
+                        class="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs text-gray-700 transition-colors duration-150 hover:border-brand-300 hover:text-brand-700"
+                    >{{ $name }}</a>
                 @endforeach
-            @endif
+            </dd>
         @endforeach
-    </div>
+    </dl>
 @endif

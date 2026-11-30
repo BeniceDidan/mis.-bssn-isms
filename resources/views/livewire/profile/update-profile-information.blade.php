@@ -1,5 +1,5 @@
 <div class="glass-panel rounded-2xl p-6 shadow-lg transition duration-150 ease-spring hover:shadow-xl">
-    <h2 class="text-sm font-semibold text-gray-900">Informasi Profil</h2>
+    <h2 class="text-sm font-medium text-gray-900">Informasi Profil</h2>
 
     <form wire:submit="save" class="mt-4 space-y-4">
         <div>

@@ -23,7 +23,7 @@
         >
             <form wire:submit.prevent="save">
                 <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-                    <h2 class="text-lg font-semibold text-gray-900">Evaluasi Kinerja Baru</h2>
+                    <h2 class="text-lg font-medium text-gray-900">Evaluasi Kinerja Baru</h2>
                     <button type="button" wire:click="close" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
                         <x-heroicon-o-x-mark class="h-5 w-5" />
                     </button>

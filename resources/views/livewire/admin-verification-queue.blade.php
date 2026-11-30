@@ -3,19 +3,25 @@
     x-data="{ toast: null, open: {{ $pending->isNotEmpty() ? 'true' : 'false' }} }"
     x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, Math.min(9000, Math.max(3000, $event.detail.message.length * 55)))"
 >
+    @if ($pending->isEmpty())
+        <p class="flex items-center gap-2 text-sm text-gray-500">
+            <x-heroicon-o-check-circle class="size-4.5 text-gray-400" />
+            Tidak ada data yang menunggu verifikasi.
+        </p>
+    @else
     <button
         type="button"
         @click="open = !open"
         class="glass-panel flex w-full items-center justify-between rounded-2xl px-4 py-3 text-left transition duration-150 ease-spring hover:bg-slate-50"
     >
-        <span class="flex items-center gap-2 text-sm font-semibold text-gray-900">
-            <x-heroicon-o-clipboard-document-check class="h-5 w-5 text-brand-600" />
-            Verifikasi — {{ auth()->user()?->adminModuleLabel() }}
+        <span class="flex items-center gap-2 text-sm font-medium text-gray-900">
+            <x-heroicon-o-clipboard-document-check class="size-4.5 text-gray-500" />
+            Menunggu verifikasi
             @if ($pending->isNotEmpty())
-                <span class="flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[10px] font-bold text-white">{{ $pending->count() }}</span>
+                <span class="rounded-full bg-red-50 px-2 py-0.5 font-mono text-xs text-red-700">{{ $pending->count() }}</span>
             @endif
         </span>
-        <x-heroicon-o-chevron-down class="h-4 w-4 text-gray-400 transition-transform duration-300 ease-spring" x-bind:class="open ? 'rotate-180' : ''" />
+        <x-heroicon-o-chevron-down class="h-4 w-4 text-gray-400 transition-transform duration-150 ease-spring" x-bind:class="open ? 'rotate-180' : ''" />
     </button>
 
     <div
@@ -97,6 +103,7 @@
             </table>
         </div>
     </div>
+    @endif
 
     <div
         x-show="toast"

@@ -36,9 +36,9 @@ class AssistantConversationTest extends TestCase
         $a = new AppAssistant();
 
         $hello = $a->answer('halo');
-        $this->assertStringStartsWith('Halo! Saya Asisten BSSN ISMS.', $hello['answer']);
+        $this->assertStringStartsWith('Halo. Saya Asisten BSSN ISMS.', $hello['answer']);
         $this->assertNotEmpty($hello['suggestions']);
-        $this->assertStringStartsWith('Selamat pagi!', $a->answer('selamat pagi')['answer']);
+        $this->assertStringStartsWith('Selamat pagi.', $a->answer('selamat pagi')['answer']);
         $this->assertStringStartsWith('Sama-sama.', $a->answer('makasih ya')['answer']);
         $this->assertStringContainsString('Yang bisa saya bantu', $a->answer('kamu bisa apa?')['answer']);
         $this->assertNotSame(AppAssistant::OUT_OF_SCOPE, $a->answer('ok')['answer']);

@@ -1,5 +1,5 @@
 <div class="glass-panel rounded-2xl p-6 shadow-lg transition duration-150 ease-spring hover:shadow-xl">
-    <h2 class="text-sm font-semibold text-gray-900">Ubah Kata Sandi</h2>
+    <h2 class="text-sm font-medium text-gray-900">Ubah Kata Sandi</h2>
     <p class="mt-1 text-sm text-gray-500">Gunakan kata sandi yang kuat dan tidak digunakan di tempat lain.</p>
 
     <form wire:submit="updatePassword" class="mt-4 space-y-4">

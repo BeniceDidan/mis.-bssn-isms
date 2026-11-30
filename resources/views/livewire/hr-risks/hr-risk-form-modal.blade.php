@@ -23,7 +23,7 @@
         >
             <form wire:submit="save">
                 <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-                    <h2 class="text-lg font-semibold text-gray-900">
+                    <h2 class="text-lg font-medium text-gray-900">
                         {{ $recordId ? 'Ubah Risiko SDM' : 'Risiko SDM Baru' }}
                     </h2>
                     <button type="button" wire:click="close" data-tour="modal-close" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
@@ -89,7 +89,7 @@
                         <div data-tour="personnel-field">
                             <label class="mb-1 block text-sm font-medium text-gray-700">Kode Personil <span class="font-normal text-gray-400">(opsional)</span></label>
                             <input type="text" wire:model="personnel_ref" placeholder="Dikosongkan = digenerate otomatis" class="w-full rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
-                            <p class="mt-1 text-[11px] text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
                         </div>
 
                         <div class="border-t border-slate-200 pt-4">

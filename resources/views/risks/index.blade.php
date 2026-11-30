@@ -5,7 +5,7 @@
 @section('content')
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-            <h1 class="text-xl font-semibold text-gray-900">Manajemen Risiko</h1>
+            <h1 class="text-xl font-medium text-gray-900">Manajemen Risiko</h1>
         </div>
         <div class="flex flex-wrap items-center gap-2" x-data>
             <button

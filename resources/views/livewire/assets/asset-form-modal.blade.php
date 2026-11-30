@@ -41,7 +41,7 @@
                 "
             >
                 <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-                    <h2 class="text-lg font-semibold text-gray-900">
+                    <h2 class="text-lg font-medium text-gray-900">
                         {{ $assetId ? 'Ubah Aset' : 'Aset Baru' }}
                     </h2>
                     <button type="button" wire:click="close" data-tour="modal-close" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
@@ -66,7 +66,7 @@
                             <label class="mb-1 block text-sm font-medium text-gray-700">
                                 Kritikalitas
                                 @if ($this->computedCriticality())
-                                    <span class="ml-1 text-[10px] font-normal text-brand-600">Dihitung otomatis</span>
+                                    <span class="ml-1 text-xs font-normal text-brand-600">Dihitung otomatis</span>
                                 @endif
                             </label>
                             @if ($this->computedCriticality())
@@ -197,7 +197,7 @@
                                     <option value="{{ $hrRisk->personnel_ref }}">{{ $hrRisk->subject }} — {{ $hrRisk->record_code }}</option>
                                 @endforeach
                             </datalist>
-                            <p class="mt-1 text-[11px] text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
                         </div>
 
                         <div>

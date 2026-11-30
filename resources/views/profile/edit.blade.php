@@ -4,7 +4,7 @@
 
 @section('content')
     <div>
-        <h1 class="text-xl font-semibold text-gray-900">Profil Saya</h1>
+        <h1 class="text-xl font-medium text-gray-900">Profil Saya</h1>
     </div>
 
     <div

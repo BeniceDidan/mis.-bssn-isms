@@ -85,7 +85,7 @@
         <div x-ref="list" class="flex flex-1 flex-col gap-5 overflow-y-auto px-4 py-4" data-tour="assistant-messages">
             @if (! $messages)
                 <p x-show="! pending" class="mt-auto text-sm text-gray-700">
-                    Halo! {{ $page && $page !== 'Dashboard' ? 'Anda di ' . $page . '.' : 'Saya Asisten BSSN ISMS.' }} Mau dibantu apa? Tanya apa saja tentang aplikasi ini.
+                    {{ $page && $page !== 'Dashboard' ? 'Anda di ' . $page . '.' : 'Saya Asisten BSSN ISMS.' }} Tanya apa saja tentang aplikasi ini.
                 </p>
                 <div x-show="! pending" class="flex flex-wrap gap-2">
                     @foreach ($examples as $example)
@@ -113,11 +113,11 @@
                         @endif
 
                         @if (! empty($message['ai']))
-                            <p class="mt-1.5 text-[11px] text-gray-400" data-tour="assistant-ai-label">Dirangkum AI dari {{ $message['ai'] }}</p>
+                            <p class="mt-1.5 text-xs text-gray-400" data-tour="assistant-ai-label">Dirangkum AI dari {{ $message['ai'] }}</p>
                         @endif
 
                         @if (! empty($message['draft']))
-                            <p class="mt-1.5 text-[11px] text-gray-400" data-tour="assistant-draft-label">Riset draf, belum ditinjau</p>
+                            <p class="mt-1.5 text-xs text-gray-400" data-tour="assistant-draft-label">Riset draf, belum ditinjau</p>
                         @endif
 
                         @if ($actions)

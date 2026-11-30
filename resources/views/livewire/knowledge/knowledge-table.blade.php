@@ -78,7 +78,7 @@
                                     @endif
                                 </p>
                                 @if (! empty($record->ai_tags))
-                                    <p class="mt-0.5 truncate text-[11px] text-gray-500">{{ implode(' · ', $record->ai_tags) }}</p>
+                                    <p class="mt-0.5 truncate text-xs text-gray-500">{{ implode(' · ', $record->ai_tags) }}</p>
                                 @endif
                             </td>
                             <td class="whitespace-nowrap px-4 py-3">
@@ -100,7 +100,7 @@
                                     ][$record->verification_status] ?? null;
                                 @endphp
                                 @if ($verificationBadge)
-                                    <span class="mt-0.5 block w-fit rounded-full px-2 py-0.5 text-[10px] font-semibold {{ $verificationBadge['class'] }}">
+                                    <span class="mt-0.5 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold {{ $verificationBadge['class'] }}">
                                         {{ $verificationBadge['label'] }}
                                     </span>
                                 @endif
@@ -188,7 +188,7 @@
                     <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
                         <div>
                             <p class="text-xs font-mono text-gray-400">{{ $viewingRecord->record_code }}</p>
-                            <h2 class="text-lg font-semibold text-gray-900">{{ $viewingRecord->title }}</h2>
+                            <h2 class="text-lg font-medium text-gray-900">{{ $viewingRecord->title }}</h2>
                         </div>
                         <button wire:click="closeDetail" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
                             <x-heroicon-o-x-mark class="h-5 w-5" />
@@ -226,7 +226,7 @@
                                     @endforeach
                                 </div>
                             @endif
-                            <p class="mt-2 text-[11px] text-gray-400">
+                            <p class="mt-2 text-xs text-gray-400">
                                 {{ [
                                     'terindeks' => 'Isi PDF bisa ditanya lewat tab Tanya Dokumen.',
                                     'kata_kunci' => 'Isi PDF bisa dicari dengan kata kunci (model embedding tidak aktif saat diindeks).',

@@ -23,7 +23,7 @@
         >
             <form wire:submit="save">
                 <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-                    <h2 class="text-lg font-semibold text-gray-900">
+                    <h2 class="text-lg font-medium text-gray-900">
                         {{ $riskId ? 'Ubah Risiko' : 'Risiko Baru' }}
                     </h2>
                     <button type="button" wire:click="close" data-tour="modal-close" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
@@ -59,7 +59,7 @@
                                 @endphp
                                 <p class="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
                                     Kritikalitas aset:
-                                    <span class="inline-flex rounded-full px-2 py-0.5 text-[11px] font-medium {{ $badgeClasses }}">{{ $assetLevel->label() }}</span>
+                                    <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-medium {{ $badgeClasses }}">{{ $assetLevel->label() }}</span>
                                 </p>
                             @endif
                         </div>
@@ -160,7 +160,7 @@
                                     <option value="{{ $hrRisk->personnel_ref }}">{{ $hrRisk->subject }} — {{ $hrRisk->record_code }}</option>
                                 @endforeach
                             </datalist>
-                            <p class="mt-1 text-[11px] text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
                         </div>
 
                         <div>

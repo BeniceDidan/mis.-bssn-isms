@@ -32,7 +32,7 @@
             />
         </div>
 
-        <h3 class="mt-3 text-base font-semibold text-gray-900" x-text="$store.confirm.title"></h3>
+        <h3 class="mt-3 text-base font-medium text-gray-900" x-text="$store.confirm.title"></h3>
         <p class="mt-1 text-sm text-gray-500" x-text="$store.confirm.message"></p>
 
         <div class="mt-5 flex gap-2">

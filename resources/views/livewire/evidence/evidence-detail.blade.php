@@ -43,7 +43,7 @@
             >
                 <div class="flex items-start justify-between gap-4 px-6 pt-5">
                     <div class="min-w-0">
-                        <h2 class="truncate text-lg font-semibold text-gray-900">{{ $record->title }}</h2>
+                        <h2 class="truncate text-lg font-medium text-gray-900">{{ $record->title }}</h2>
                         <p class="text-sm text-gray-500">{{ $record->moduleLabel() }}@if ($record->unit_name) &middot; {{ $record->unit_name }}@endif</p>
                     </div>
                     <button type="button" wire:click="close" class="shrink-0 rounded-lg p-1.5 text-gray-400 hover:bg-slate-50 hover:text-gray-600">
@@ -111,7 +111,7 @@
                                         </ul>
                                     @endif
                                 </div>
-                                <p class="mt-1 text-[11px] text-gray-400">Ringkasan AI</p>
+                                <p class="mt-1 text-xs text-gray-400">Ringkasan AI</p>
                             </div>
                         @endif
 

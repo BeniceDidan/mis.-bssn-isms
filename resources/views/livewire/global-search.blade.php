@@ -78,7 +78,7 @@
             <div wire:loading.remove wire:target="query">
                 @forelse ($groups as $group)
                     <div class="mb-1 last:mb-0">
-                        <p class="flex items-center gap-1.5 px-3 py-1.5 text-[11px] font-semibold text-gray-400">
+                        <p class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-gray-400">
                             <x-dynamic-component :component="'heroicon-' . $group['icon']" class="h-3.5 w-3.5" />
                             {{ $group['label'] }}
                         </p>
@@ -89,7 +89,7 @@
                             >
                                 <span class="truncate">{{ $item['title'] }}</span>
                                 @if ($item['meta'])
-                                    <span class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium {{ $badgeClasses[$group['color']] ?? $badgeClasses['slate'] }}">
+                                    <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-medium {{ $badgeClasses[$group['color']] ?? $badgeClasses['slate'] }}">
                                         {{ $item['meta'] }}
                                     </span>
                                 @endif

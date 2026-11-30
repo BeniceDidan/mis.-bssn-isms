@@ -23,7 +23,7 @@
         >
             <form wire:submit="save">
                 <div class="flex items-center justify-between border-b border-slate-200 px-6 py-4">
-                    <h2 class="text-lg font-semibold text-gray-900">
+                    <h2 class="text-lg font-medium text-gray-900">
                         {{ $recordId ? 'Ubah Aset Pengetahuan' : 'Aset Pengetahuan Baru' }}
                     </h2>
                     <button type="button" wire:click="close" data-tour="modal-close" class="rounded-lg p-1.5 text-gray-400 transition duration-150 ease-spring hover:bg-slate-50 hover:text-gray-600">
@@ -125,7 +125,7 @@
                                     <option value="{{ $hrRisk->personnel_ref }}">{{ $hrRisk->subject }} — {{ $hrRisk->record_code }}</option>
                                 @endforeach
                             </datalist>
-                            <p class="mt-1 text-[11px] text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
                         </div>
 
                         <div class="border-t border-slate-200 pt-4">

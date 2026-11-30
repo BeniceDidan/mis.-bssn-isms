@@ -154,7 +154,7 @@ trait GuidesConversation
         $words = count(preg_split('/\s+/u', $flat, -1, PREG_SPLIT_NO_EMPTY));
 
         if ($words <= 5 && preg_match('/^(halo+|hallo|hai+|hi|hello|hey|hei|pagi|siang|sore|malam|selamat (pagi|siang|sore|malam)|assalamualaikum|assalamu alaikum|permisi|punten)\b/u', $flat, $m)) {
-            $greet = preg_match('/^selamat (pagi|siang|sore|malam)/u', $flat, $time) ? 'Selamat ' . $time[1] . '!' : 'Halo!';
+            $greet = preg_match('/^selamat (pagi|siang|sore|malam)/u', $flat, $time) ? 'Selamat ' . $time[1] . '.' : 'Halo.';
 
             return $this->chat("{$greet} Saya Asisten BSSN ISMS.\n\n" . self::CAPABILITIES, self::STARTERS);
         }

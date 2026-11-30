@@ -9,7 +9,7 @@
         class="space-y-4"
     >
         <div class="flex flex-wrap items-center justify-between gap-3">
-            <h1 class="text-xl font-semibold text-gray-900">Evaluasi Bukti Dukung</h1>
+            <h1 class="text-xl font-medium text-gray-900">Evaluasi Bukti Dukung</h1>
             <div class="flex flex-wrap items-center gap-2">
                 <x-ai-guide feature="bukti" />
                 @if (auth()->user()?->canWrite())
