@@ -2,6 +2,8 @@
 
 namespace App\Livewire;
 
+use App\Enums\Level;
+use App\Enums\RiskStatus;
 use App\Models\Asset;
 use App\Models\Change;
 use App\Models\DataInformation;
@@ -10,6 +12,9 @@ use App\Models\KnowledgeAsset;
 use App\Models\Risk;
 use App\Models\SecurityProgram;
 use App\Models\Service;
+use App\Models\ServiceTicket;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 use Livewire\Component;
 
@@ -32,14 +37,14 @@ class Dashboard extends Component
     public function render()
     {
         $modules = [
-            ['label' => 'Manajemen SDM', 'route' => 'hr-risks.index', 'icon' => 's-users', 'color' => 'slate', 'description' => 'Risiko SDM & pihak ketiga', 'count' => HrRisk::count()],
-            ['label' => 'Manajemen Pengetahuan', 'route' => 'knowledge.index', 'icon' => 's-light-bulb', 'color' => 'amber', 'description' => 'Manual book & dokumentasi', 'count' => KnowledgeAsset::count()],
-            ['label' => 'Manajemen Aset', 'route' => 'assets.index', 'icon' => 's-archive-box', 'color' => 'teal', 'description' => 'Inventaris aset TIK', 'count' => Asset::count()],
-            ['label' => 'Manajemen Keamanan Informasi', 'route' => 'security-programs.index', 'icon' => 's-shield-check', 'color' => 'emerald', 'description' => 'Program kerja keamanan SPBE', 'count' => SecurityProgram::count()],
-            ['label' => 'Manajemen Risiko', 'route' => 'risks.index', 'icon' => 's-exclamation-triangle', 'color' => 'purple', 'description' => 'Risk register terpusat', 'count' => Risk::count()],
-            ['label' => 'Manajemen Perubahan', 'route' => 'changes.index', 'icon' => 's-arrow-path', 'color' => 'indigo', 'description' => 'Register perubahan TIK', 'count' => Change::count()],
-            ['label' => 'Manajemen Layanan', 'route' => 'services.index', 'icon' => 's-wrench-screwdriver', 'color' => 'rose', 'description' => 'Katalog layanan SPBE', 'count' => Service::count()],
-            ['label' => 'Manajemen Data Informasi', 'route' => 'data-information.index', 'icon' => 's-circle-stack', 'color' => 'sky', 'description' => 'Tata kelola data & informasi', 'count' => DataInformation::count()],
+            ['label' => 'Manajemen SDM', 'route' => 'hr-risks.index', 'icon' => 'o-users', 'color' => 'slate', 'description' => 'risiko pegawai & pihak ketiga', 'count' => HrRisk::count()],
+            ['label' => 'Manajemen Pengetahuan', 'route' => 'knowledge.index', 'icon' => 'o-light-bulb', 'color' => 'amber', 'description' => 'dokumen SOP & manual', 'count' => KnowledgeAsset::count()],
+            ['label' => 'Manajemen Aset', 'route' => 'assets.index', 'icon' => 'o-archive-box', 'color' => 'teal', 'description' => 'aset TIK terdaftar', 'count' => Asset::count()],
+            ['label' => 'Manajemen Keamanan Informasi', 'route' => 'security-programs.index', 'icon' => 'o-shield-check', 'color' => 'emerald', 'description' => 'program kerja keamanan', 'count' => SecurityProgram::count()],
+            ['label' => 'Manajemen Risiko', 'route' => 'risks.index', 'icon' => 'o-exclamation-triangle', 'color' => 'purple', 'description' => 'risiko TIK tercatat', 'count' => Risk::count()],
+            ['label' => 'Manajemen Perubahan', 'route' => 'changes.index', 'icon' => 'o-arrow-path', 'color' => 'indigo', 'description' => 'perubahan aset TIK', 'count' => Change::count()],
+            ['label' => 'Manajemen Layanan', 'route' => 'services.index', 'icon' => 'o-wrench-screwdriver', 'color' => 'rose', 'description' => 'layanan TIK', 'count' => Service::count()],
+            ['label' => 'Manajemen Data & Informasi', 'route' => 'data-information.index', 'icon' => 'o-circle-stack', 'color' => 'sky', 'description' => 'catatan pengelolaan data', 'count' => DataInformation::count()],
         ];
 
         foreach ($modules as &$module) {
@@ -49,6 +54,36 @@ class Dashboard extends Component
         return view('livewire.dashboard', [
             'modules' => $modules,
             'activeCount' => count(array_filter($modules, fn ($m) => $m['enabled'])),
+            ...$this->needsAction(),
         ]);
+    }
+
+    /**
+     * "Perlu tindakan" (ditambah 1 Des 2026 atas permintaan pengguna, bagian
+     * dari unslop: dashboard butuh satu isi yang berguna, bukan hanya ubin).
+     * Risiko Tinggi/Kritis yang belum Selesai dan tiket P1/P2 yang masih
+     * terbuka, paling mendesak di atas. Untuk membatalkan: hapus metode ini,
+     * baris ...$this->needsAction() di atas, dan <x-perlu-tindakan> di view.
+     *
+     * @return array{urgentRisks: \Illuminate\Support\Collection, urgentRiskTotal: int, urgentTickets: \Illuminate\Support\Collection, urgentTicketTotal: int}
+     */
+    private function needsAction(): array
+    {
+        $risks = fn (): Builder => Risk::query()
+            ->whereIn('risk_level', [Level::Kritis->value, Level::Tinggi->value])
+            ->where('status', '!=', RiskStatus::Closed->value);
+        $tickets = fn (): Builder => ServiceTicket::query()
+            ->whereIn('priority', ['P1', 'P2'])
+            ->where(fn ($q) => $q->whereNull('status')->orWhereNotIn(DB::raw('lower(status)'), ['selesai', 'ditutup']));
+
+        return [
+            'urgentRisks' => $risks()->with('asset')
+                ->orderByRaw("case when risk_level = 'kritis' then 0 else 1 end")
+                ->latest('id')->take(5)->get(),
+            'urgentRiskTotal' => $risks()->count(),
+            'urgentTickets' => $tickets()->with('service')
+                ->orderBy('priority')->latest('id')->take(5)->get(),
+            'urgentTicketTotal' => $tickets()->count(),
+        ];
     }
 }
