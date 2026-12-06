@@ -27,9 +27,6 @@ class KnowledgeAsk extends Component
 
     public function render()
     {
-        return view('livewire.knowledge.knowledge-ask', [
-            'indexedCount' => KnowledgeAsset::whereIn('index_status', ['terindeks', 'kata_kunci'])->count(),
-            'pendingCount' => KnowledgeAsset::where('index_status', 'menunggu')->count(),
-        ]);
+        return view('livewire.knowledge.knowledge-ask');
     }
 }

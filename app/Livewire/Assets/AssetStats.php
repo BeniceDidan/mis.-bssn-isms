@@ -3,15 +3,12 @@
 namespace App\Livewire\Assets;
 
 use App\Enums\Level;
-use App\Livewire\Concerns\DedupesActivityFeed;
 use App\Models\Asset;
 use Livewire\Attributes\On;
 use Livewire\Component;
 
 class AssetStats extends Component
 {
-    use DedupesActivityFeed;
-
     #[On('asset-saved')]
     public function refresh(): void
     {
@@ -31,7 +28,6 @@ class AssetStats extends Component
             'highCriticalityAssets' => Asset::whereIn('criticality_level', [Level::Tinggi->value, Level::Kritis->value])->count(),
             'assetsByCriticality' => $assetsByCriticality,
             'levels' => Level::cases(),
-            'recentActivity' => $this->dedupedRecentActivity('asset'),
         ]);
     }
 }

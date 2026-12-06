@@ -21,6 +21,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
                 <h1 class="text-xl font-medium text-gray-900">Manajemen Pengetahuan</h1>
+                <x-module-purpose module="pengetahuan" />
             </div>
             <div class="flex flex-wrap items-center gap-2">
                 <button
@@ -78,7 +79,6 @@
             @endforeach
         </div>
 
-        <x-module-flow module="pengetahuan" />
 
         @if (auth()->user()?->admin_module === 'pengetahuan')
             <livewire:admin-verification-queue />

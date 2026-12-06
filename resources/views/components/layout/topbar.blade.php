@@ -23,7 +23,7 @@
          of its max-w-xl cap the search box actually uses — without it, the
          leftover space between the capped search box and this group just
          sits unclaimed to the right of the buttons instead of before them. --}}
-    <div class="ml-auto flex items-center gap-1 sm:gap-3" x-data="{ createOpen: false, profileOpen: false }">
+    <div class="ml-auto flex items-center gap-1 sm:gap-3" x-data="{ profileOpen: false }">
         <button
             type="button"
             @click="darkMode = ! darkMode"
@@ -55,63 +55,6 @@
         >
             <x-heroicon-o-question-mark-circle class="h-5 w-5" />
         </a>
-
-        {{-- Repeatable, not a once-at-first-login modal — this is the only
-             entry point, so it has to always be reachable, not tucked away
-             behind a "seen it" flag anywhere. --}}
-        <button
-            type="button"
-            onclick="window.startTour && window.startTour()"
-            title="Mulai Tutorial"
-            class="hidden h-9 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 text-sm text-gray-700 transition duration-150 ease-spring hover:bg-slate-50 sm:flex"
-        >
-            <x-heroicon-o-play class="h-4 w-4 text-gray-500" />
-            Mulai Tutorial
-        </button>
-
-        @if (auth()->user()?->canWrite())
-            <div class="relative">
-                <button
-                    aria-label="Buat Baru"
-                    @click="createOpen = !createOpen"
-                    @click.outside="createOpen = false"
-                    class="flex h-9 items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand-700 px-3 text-sm font-medium text-white transition duration-150 ease-spring hover:bg-brand-800"
-                >
-                    <x-heroicon-o-plus class="h-4 w-4" />
-                    <span class="hidden sm:inline">Buat Baru</span>
-                    <x-heroicon-o-chevron-down class="h-3.5 w-3.5 transition-transform duration-150 ease-spring" x-bind:class="createOpen ? 'rotate-180' : ''" />
-                </button>
-
-                <div
-                    x-show="createOpen"
-                    x-transition:enter="transition ease-spring duration-200"
-                    x-transition:enter-start="opacity-0 -translate-y-2"
-                    x-transition:enter-end="opacity-100 translate-y-0"
-                    x-transition:leave="transition ease-in duration-150"
-                    x-transition:leave-start="opacity-100 translate-y-0"
-                    x-transition:leave-end="opacity-0 -translate-y-2"
-                    x-cloak
-                    class="absolute right-0 z-50 mt-2 w-48 origin-top-right rounded-xl border border-slate-200 bg-white py-1 shadow-lg"
-                >
-                    {{-- Solid-ish background (not the usual .glass-panel
-                         translucency) on purpose — this floats directly over
-                         the topbar's own icons, and the normal frosted-glass
-                         look let them show through and read as visual noise
-                         when the menu was open. --}}
-                    {{-- The create-modals only mount on their own index pages, so
-                         these shortcuts navigate there with a query flag rather
-                         than dispatching an event that may have no listener on
-                         the current page. --}}
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('assets.index') ? route('assets.index', ['create' => 1]) : '#' }}" class="block px-4 py-2 text-sm text-gray-700 transition duration-200 hover:bg-brand-50 hover:text-brand-700">Aset Baru</a>
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('risks.index') ? route('risks.index', ['create' => 1]) : '#' }}" class="block px-4 py-2 text-sm text-gray-700 transition duration-200 hover:bg-brand-50 hover:text-brand-700">Risiko Baru</a>
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('changes.index') ? route('changes.index', ['create' => 1]) : '#' }}" class="block px-4 py-2 text-sm text-gray-700 transition duration-200 hover:bg-brand-50 hover:text-brand-700">Perubahan Baru</a>
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('data-information.index') ? route('data-information.index', ['create' => 1]) : '#' }}" class="block px-4 py-2 text-sm text-gray-700 transition duration-200 hover:bg-brand-50 hover:text-brand-700">Catatan Data Baru</a>
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('hr-risks.index') ? route('hr-risks.index', ['create' => 1]) : '#' }}" class="block px-4 py-2 text-sm text-gray-700 transition duration-200 hover:bg-brand-50 hover:text-brand-700">Risiko SDM Baru</a>
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('knowledge.index') ? route('knowledge.index', ['create' => 1]) : '#' }}" class="block px-4 py-2 text-sm text-gray-700 transition duration-200 hover:bg-brand-50 hover:text-brand-700">Dokumen Pengetahuan Baru</a>
-                    <a href="{{ \Illuminate\Support\Facades\Route::has('services.index') ? route('services.index', ['create' => 1]) : '#' }}" class="block px-4 py-2 text-sm text-gray-700 transition duration-200 hover:bg-brand-50 hover:text-brand-700">Layanan Baru</a>
-                </div>
-            </div>
-        @endif
 
         <div class="relative">
             <button

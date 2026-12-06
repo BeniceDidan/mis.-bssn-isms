@@ -1,14 +1,9 @@
-@props(['feature', 'variant' => 'button'])
+@props(['feature'])
 
 @php($guide = \App\Support\AiGuide::for($feature))
 
 @if ($guide)
     <div x-data="{ open: false, tab: 'kerja' }" @keydown.escape.window="open = false" class="inline-block">
-        @if ($variant === 'link')
-            <button type="button" @click="open = true; tab = 'kerja'" class="text-xs font-medium text-brand-700 hover:underline">
-                Cara kerjanya?
-            </button>
-        @else
             <button
                 type="button"
                 @click="open = true; tab = 'kerja'"
@@ -18,7 +13,6 @@
                 <x-heroicon-o-book-open class="h-4 w-4 text-gray-500" />
                 Panduan AI
             </button>
-        @endif
 
         <template x-teleport="body">
             <div

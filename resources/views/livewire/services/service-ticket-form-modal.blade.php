@@ -61,7 +61,6 @@
                         <div class="mb-1 flex items-center justify-between">
                             <label class="text-sm font-medium text-gray-700">Isi Permintaan / Gangguan <span class="text-red-500">*</span></label>
                             <div class="flex items-center gap-3">
-                            <x-ai-guide feature="triase" variant="link" />
                             <button type="button" data-tour="ticket-analyze" wire:click="analyze" wire:loading.attr="disabled" wire:target="analyze" class="inline-flex items-center gap-1 rounded-lg bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700 hover:bg-brand-100 disabled:opacity-60">
                                 <x-heroicon-o-sparkles class="h-3.5 w-3.5" />
                                 <span wire:loading.remove wire:target="analyze">Analisis AI</span>

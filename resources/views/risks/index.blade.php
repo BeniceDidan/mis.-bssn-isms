@@ -6,6 +6,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-xl font-medium text-gray-900">Manajemen Risiko</h1>
+            <x-module-purpose module="risiko" />
         </div>
         <div class="flex flex-wrap items-center gap-2" x-data>
             <button
@@ -31,7 +32,6 @@
         </div>
     </div>
 
-    <x-module-flow module="risiko" />
 
     @if (auth()->user()?->admin_module === 'risiko')
         <livewire:admin-verification-queue />

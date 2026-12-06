@@ -61,7 +61,7 @@ class AppHelp
         ],
         [
             'title' => 'Menambah data baru',
-            'text' => 'Ada dua cara. Pertama, buka modulnya lalu klik tombol biru di kanan atas: Aset Baru, Risiko Baru, Perubahan Baru, Catatan Baru (Data & Informasi), Risiko Baru (SDM), Tambah Baru (Pengetahuan), Program Baru (Keamanan Informasi), atau Layanan Baru. Kedua, klik Buat Baru di bagian atas halaman mana pun, lalu pilih jenis datanya. Isi form, lalu klik Simpan. Data langsung muncul di tabel.',
+            'text' => 'Buka modulnya lalu klik tombol biru di kanan atas: Aset Baru, Risiko Baru, Perubahan Baru, Catatan Baru (Data & Informasi), Risiko Baru (SDM), Tambah Baru (Pengetahuan), Program Baru (Keamanan Informasi), atau Layanan Baru. Isi form, lalu klik Simpan. Data langsung muncul di tabel.',
             'words' => 'tambah menambah menambahkan input masukkan buat membuat bikin baru entri isi form simpan create',
             'route' => null,
         ],
@@ -103,7 +103,7 @@ class AppHelp
         ],
         [
             'title' => 'Tutorial dan panduan',
-            'text' => 'Tombol Mulai Tutorial di bagian atas halaman mengajak tur keliling 8 modul. Setiap modul punya tombol Tutorial. Fitur AI punya tombol Panduan AI yang berisi penjelasan dan tutorial interaktif (Mulai tutorial). Urutan kerja dan alur data semua modul ada di halaman Panduan (menu nama pengguna di pojok kanan atas).',
+            'text' => 'Tombol Tutorial di Dashboard mengajak tur keliling 8 modul. Setiap modul juga punya tombol Tutorial sendiri. Fitur AI punya tombol Panduan AI yang berisi penjelasan dan tutorial interaktif (Mulai tutorial). Urutan kerja dan alur data semua modul ada di halaman Panduan (menu nama pengguna di pojok kanan atas).',
             'words' => 'tutorial panduan bantuan petunjuk belajar tur cara pakai manual help',
             'route' => 'guide.index',
         ],

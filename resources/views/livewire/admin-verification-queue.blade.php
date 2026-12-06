@@ -1,14 +1,10 @@
+{{-- Kosong = tidak tampil apa pun (8 Des 2026); "contents" supaya tidak menambah jarak, toast tetap bisa muncul. --}}
 <div
-    class="space-y-4"
+    class="{{ $pending->isEmpty() ? 'contents' : 'space-y-4' }}"
     x-data="{ toast: null, open: {{ $pending->isNotEmpty() ? 'true' : 'false' }} }"
     x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, Math.min(9000, Math.max(3000, $event.detail.message.length * 55)))"
 >
-    @if ($pending->isEmpty())
-        <p class="flex items-center gap-2 text-sm text-gray-500">
-            <x-heroicon-o-check-circle class="size-4.5 text-gray-400" />
-            Tidak ada data yang menunggu verifikasi.
-        </p>
-    @else
+    @if ($pending->isNotEmpty())
     <button
         type="button"
         @click="open = !open"

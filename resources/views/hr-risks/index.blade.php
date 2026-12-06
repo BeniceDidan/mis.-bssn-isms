@@ -6,6 +6,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
             <h1 class="text-xl font-medium text-gray-900">Manajemen SDM</h1>
+            <x-module-purpose module="sdm" />
         </div>
         <div class="flex flex-wrap items-center gap-2" x-data>
             <button
@@ -38,7 +39,6 @@
         </div>
     </div>
 
-    <x-module-flow module="sdm" />
 
     @if (auth()->user()?->admin_module === 'sdm')
         <livewire:admin-verification-queue />

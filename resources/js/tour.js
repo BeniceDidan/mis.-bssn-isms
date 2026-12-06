@@ -206,7 +206,7 @@ const MODULES = [
             openDesc: 'Klik untuk menambah catatan data.',
             fieldsDesc: 'Isi ancaman atau gangguan data, aset terkait, jenis risiko, kategori data, prioritas, level risiko, target, keputusan, status, dan penanggung jawab.',
             flowDesc: 'Catatan tinjauan dari risiko Tinggi atau Kritis masuk ke sini otomatis.',
-            closeDesc: 'Tutup form. Ini modul terakhir. Tur bisa diulang lewat <b>Mulai Tutorial</b> di atas, atau tombol <b>Tutorial</b> di tiap modul.',
+            closeDesc: 'Tutup form. Ini modul terakhir. Tur bisa diulang lewat tombol <b>Tutorial</b> di Dashboard, atau tombol <b>Tutorial</b> di tiap modul.',
         }),
     },
 ];
