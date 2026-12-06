@@ -631,6 +631,35 @@ Indonesia di sistem informasi pelayanan); Perpres 95/2018 Pasal 2, 47–54.
   terkait" bukan pertanyaan riwayat aktivitas. Teks modul di `AppHelp`
   memuat tujuan resmi Perpres 95/2018. Tes: `tests/Feature/DataFlowTest.php`.
 
+## Evaluasi ulang (7 Desember 2026, commit 221d88a)
+
+- **Tindak lanjut terlihat di layar.** `Risk::followUps()` mengumpulkan
+  data bertanda `dynamic_data->auto_generated_from_risk = risk_code` di
+  Keamanan, Perubahan, Data & Informasi, dan tiket Layanan (modul, kode,
+  status, tautan pencarian). Detail risiko menampilkan daftar "Tindak
+  lanjut otomatis". Tes: `tests/Feature/RiskFollowUpsTest.php`.
+- **`x-extra-fields`** (`components/extra-fields`) menggantikan 8 blok
+  `dynamic_data` di panel detail. Kunci `auto_generated_from_risk` tampil
+  sebagai kalimat "Dibuat otomatis karena risiko <kode>"; kunci berawalan
+  `auto_`/`_` tidak ditampilkan mentah.
+- **Esc menutup** 22 form modal (`$wire.close()`) dan 11 panel detail
+  (`$wire.closeDetail()`). Dulu modal bisa bertumpuk.
+- **Antrean verifikasi:** terbuka sendiri bila ada yang menunggu, judul
+  `line-clamp-2`, kolom Bagian hanya bila modulnya lebih dari satu, tanda
+  "Otomatis dari risiko <kode>".
+- **Asisten:** FAQ baru `manfaat`, `impor`, `terpenting`, `ai_fitur`,
+  `hak_user`; `AppAssistant::OFF_TOPIC` menolak cuaca, resep, hitung-
+  hitungan, dsb. Pola `verifikasi` hanya "cara verifikasi"/"tugas admin",
+  supaya "peran admin dan user" tetap dijawab AppHelp.
+- **Uji tanpa menyentuh DB demo:** salinan `bssn_isms_uji` (pg_dump lalu
+  pg_restore; di Windows nama DB harus argumen terakhir) dan konfigurasi
+  preview `bssn-isms-uji` di port 8002 (`DB_DATABASE=bssn_isms_uji`,
+  `AI_PROVIDER=none`) di `D:\kominfo\.claude\launch.json`. Puppeteer untuk
+  login berganti akun butuh `browser.createBrowserContext()` per akun.
+- Penjelasan untuk pengguna dan rencana presentasi 15 menit:
+  https://claude.ai/artifact/8YLtypNSco1d2z3TkKtSgk (sumber
+  `D:\kominfo\demo-ai\memahami-bssn-isms.html`).
+
 ## Konteks lintas proyek
 
 Ada di vault Obsidian di `C:\Users\benic\Documents\Obsidian Vault`. Mulai dari `MOC - Memori Bos Didan.md`; catatan repo ini di `02-Projects/Lainnya/BSSN ISMS.md`.
