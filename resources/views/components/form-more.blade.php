@@ -6,7 +6,7 @@
 --}}
 <div x-data="{ more: false }" data-form-more class="border-t border-slate-200 pt-3">
     <button type="button" @click="more = ! more" data-form-more-toggle class="inline-flex items-center gap-1 text-sm font-medium text-brand-700 hover:text-brand-800">
-        <span x-text="more ? 'Sembunyikan isian lain' : 'Isian lain (opsional)'">Isian lain (opsional)</span>
+        <span x-text="more ? 'Sembunyikan isian lain' : 'Isian lain'">Isian lain</span>
         <x-heroicon-o-chevron-down class="h-4 w-4 transition" x-bind:class="more && 'rotate-180'" />
     </button>
     <div x-show="more" x-cloak class="mt-4 space-y-4">

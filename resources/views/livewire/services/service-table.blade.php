@@ -25,7 +25,7 @@
     </div>
 
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[65vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
@@ -63,7 +63,7 @@
                             wire:key="service-{{ $record->id }}"
                             class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}"
                         >
-                            <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">
+                            <td class="min-w-[12rem] px-4 py-3 font-medium text-gray-900">
                                 {{ $record->name }}
                                 @php
                                     $verificationBadge = [
@@ -77,9 +77,9 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->owner_unit ?: '—' }}</td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $record->owner_unit ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->sla_target ?: '—' }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->status ? \Illuminate\Support\Str::ucfirst($record->status) : '—' }}</td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $record->status ? \Illuminate\Support\Str::ucfirst($record->status) : '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 <span class="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-semibold text-brand-700">
                                     <x-heroicon-o-archive-box class="h-3 w-3" /> {{ $record->assets_count }}
@@ -201,7 +201,7 @@
                             <div class="flex flex-wrap gap-1.5">
                                 @foreach ($viewingRecord->assets as $asset)
                                     <span class="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-medium text-brand-700">
-                                        {{ $asset->asset_code }} — {{ $asset->name }}
+                                        {{ $asset->name }}
                                     </span>
                                 @endforeach
                             </div>

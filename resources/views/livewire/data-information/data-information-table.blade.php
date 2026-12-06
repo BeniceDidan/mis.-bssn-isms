@@ -39,7 +39,7 @@
     </div>
 
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[65vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
@@ -78,8 +78,8 @@
                             wire:key="data-information-{{ $record->id }}"
                             class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}"
                         >
-                            <td class="min-w-[16rem] max-w-md px-4 py-3"><span class="line-clamp-2 font-medium text-gray-900">{{ $record->title }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $record->record_code }}</span></td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->category ?: '—' }}</td>
+                            <td class="min-w-[16rem] max-w-md px-4 py-3"><span class="block font-medium text-gray-900">{{ $record->title }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $record->record_code }}</span></td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $record->category ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($record->inherent_risk_level)
                                     @php
@@ -107,7 +107,7 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="max-w-[12rem] truncate px-4 py-3 text-gray-600" title="{{ $record->asset?->name }}">{{ $record->asset?->name ?? '—' }}</td>
+                            <td class="min-w-[10rem] px-4 py-3 text-gray-600" title="{{ $record->asset?->name }}">{{ $record->asset?->name ?? '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 <div class="flex items-center justify-end gap-1">
                                     <button wire:click="viewDetail({{ $record->id }})" title="Lihat Detail" class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-brand-100 hover:text-brand-600 active:scale-[0.98]">

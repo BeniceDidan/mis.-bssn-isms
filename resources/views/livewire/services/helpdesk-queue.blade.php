@@ -58,16 +58,16 @@
                                 @endif
                             </td>
                             <td class="max-w-md px-4 py-3">
-                                <p class="truncate text-gray-900">{{ $ticket->issue }}</p>
+                                <p class="text-gray-900">{{ $ticket->issue }}</p>
                                 <p class="text-xs text-gray-500">
                                     <span class="font-mono">{{ $ticket->label() }}</span>
                                     @if ($ticket->requester_name) &middot; {{ $ticket->requester_name }} @endif
                                     @if ($ticket->reported_at) &middot; {{ $ticket->reported_at->translatedFormat('d M Y') }} @endif
                                 </p>
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-700">{{ $ticket->categoryLabel() ?? '—' }}</td>
-                            <td class="max-w-[12rem] truncate px-4 py-3 text-gray-700">{{ $ticket->service?->name }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ ucfirst((string) $ticket->status) }}</td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-700">{{ $ticket->categoryLabel() ?? '—' }}</td>
+                            <td class="min-w-[10rem] px-4 py-3 text-gray-700">{{ $ticket->service?->name }}</td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ ucfirst((string) $ticket->status) }}</td>
                         </tr>
                     @empty
                         <tr>

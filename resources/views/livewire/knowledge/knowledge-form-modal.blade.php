@@ -44,7 +44,7 @@
                             <select wire:model="asset_id" class="w-full rounded-lg border-slate-200 bg-white text-sm transition duration-150 ease-spring focus:border-brand-400 focus:ring-brand-400">
                                 <option value="">Tidak terkait aset spesifik</option>
                                 @foreach ($assets as $assetOption)
-                                    <option value="{{ $assetOption->id }}">{{ $assetOption->asset_code }} &mdash; {{ $assetOption->name }}</option>
+                                    <option value="{{ $assetOption->id }}">{{ $assetOption->name }} ({{ $assetOption->asset_code }})</option>
                                 @endforeach
                             </select>
                         </div>
@@ -86,7 +86,6 @@
                                     <x-heroicon-o-trash class="h-4 w-4" />
                                 </button>
                             </div>
-                            <p class="mt-1 text-xs text-gray-400">Pilih file baru di bawah untuk menggantinya.</p>
                         @endif
 
                         <label class="mt-2 flex cursor-pointer items-center gap-3" x-data="{ name: '' }">
@@ -117,22 +116,14 @@
                             <input type="date" wire:model="last_reviewed_at" class="w-full rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
                         </div>
 
-                        <div data-tour="personnel-field">
-                            <label class="mb-1 block text-sm font-medium text-gray-700">Kode Personil <span class="font-normal text-gray-400">(opsional)</span></label>
-                            <input type="text" list="knowledge-personnel-suggestions" wire:model="personnel_ref" placeholder="Pilih atau ketik kode" class="w-full rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
-                            <datalist id="knowledge-personnel-suggestions">
-                                @foreach ($hrRisks as $hrRisk)
-                                    <option value="{{ $hrRisk->personnel_ref }}">{{ $hrRisk->subject }} — {{ $hrRisk->record_code }}</option>
-                                @endforeach
-                            </datalist>
-                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                        <div>
+                            <x-personnel-select wire:model="personnel_ref" :value="$personnel_ref" />
                         </div>
 
                         <div class="border-t border-slate-200 pt-4">
                             <label class="mb-1 block text-sm font-medium text-gray-700">Tautan Referensi</label>
                             <input type="url" wire:model="external_link" placeholder="https://..." class="w-full rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
                             @error('external_link') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
-                            <p class="mt-1 text-xs text-gray-400">Isi tautan, unggah PDF, atau keduanya.</p>
                         </div>
 
                         <div class="border-t border-slate-200 pt-4">

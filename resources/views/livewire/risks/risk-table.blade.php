@@ -46,7 +46,7 @@
     </div>
 
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[65vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
@@ -84,8 +84,8 @@
                             wire:key="risk-{{ $risk->id }}"
                             class="transition duration-200 hover:bg-slate-50 {{ $risk->trashed() ? 'opacity-60' : '' }}"
                         >
-                            <td class="whitespace-nowrap px-4 py-3"><span class="block font-medium text-gray-900">{{ $risk->title }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $risk->risk_code }}</span></td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $risk->category?->label() }}</td>
+                            <td class="min-w-[8rem] px-4 py-3"><span class="block font-medium text-gray-900">{{ $risk->title }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $risk->risk_code }}</span></td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $risk->category?->label() }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($risk->risk_level)
                                     @php
@@ -228,7 +228,7 @@
                                 @foreach ($followUps as $item)
                                     <li class="flex items-center justify-between gap-3 py-2.5 text-sm">
                                         <span class="min-w-0">
-                                            <span class="block truncate text-gray-900">{{ $item['module'] }}</span>
+                                            <span class="block text-gray-900">{{ $item['module'] }}</span>
                                             <a href="{{ $item['url'] }}" class="font-mono text-xs text-brand-700 hover:underline">{{ $item['code'] }}</a>
                                         </span>
                                         <span class="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-gray-600">{{ $item['status'] }}</span>

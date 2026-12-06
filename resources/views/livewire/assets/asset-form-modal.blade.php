@@ -65,9 +65,6 @@
                         <div>
                             <label class="mb-1 block text-sm font-medium text-gray-700">
                                 Kritikalitas
-                                @if ($this->computedCriticality())
-                                    <span class="ml-1 text-xs font-normal text-brand-600">Dihitung otomatis</span>
-                                @endif
                             </label>
                             @if ($this->computedCriticality())
                                 @php
@@ -95,13 +92,10 @@
                         </div>
                     </div>
 
-                    <div class="rounded-md border border-brand-100 bg-brand-50 p-3">
-                        <p class="mb-2 text-xs font-medium text-brand-800">
-                            Nilai 1–5 (opsional). Isi ketiganya, kritikalitas dihitung otomatis.
-                        </p>
+                    <div>
                         <div class="grid grid-cols-3 gap-3">
                             <div>
-                                <label class="mb-1 block text-xs font-medium text-gray-600">Kerahasiaan</label>
+                                <label class="mb-1 block text-sm font-medium text-gray-700">Kerahasiaan</label>
                                 <select wire:model.live="confidentiality_score" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
                                     <option value="">-</option>
                                     @for ($n = 1; $n <= 5; $n++)
@@ -110,7 +104,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="mb-1 block text-xs font-medium text-gray-600">Integritas</label>
+                                <label class="mb-1 block text-sm font-medium text-gray-700">Integritas</label>
                                 <select wire:model.live="integrity_score" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
                                     <option value="">-</option>
                                     @for ($n = 1; $n <= 5; $n++)
@@ -119,7 +113,7 @@
                                 </select>
                             </div>
                             <div>
-                                <label class="mb-1 block text-xs font-medium text-gray-600">Ketersediaan</label>
+                                <label class="mb-1 block text-sm font-medium text-gray-700">Ketersediaan</label>
                                 <select wire:model.live="availability_score" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
                                     <option value="">-</option>
                                     @for ($n = 1; $n <= 5; $n++)
@@ -189,15 +183,8 @@
                     </div>
 
                     <x-form-more>
-                        <div data-tour="personnel-field">
-                            <label class="mb-1 block text-sm font-medium text-gray-700">Kode Personil <span class="font-normal text-gray-400">(opsional)</span></label>
-                            <input type="text" list="asset-personnel-suggestions" wire:model="personnel_ref" placeholder="Pilih atau ketik kode" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
-                            <datalist id="asset-personnel-suggestions">
-                                @foreach ($hrRisks as $hrRisk)
-                                    <option value="{{ $hrRisk->personnel_ref }}">{{ $hrRisk->subject }} — {{ $hrRisk->record_code }}</option>
-                                @endforeach
-                            </datalist>
-                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                        <div>
+                            <x-personnel-select wire:model="personnel_ref" :value="$personnel_ref" />
                         </div>
 
                         <div>

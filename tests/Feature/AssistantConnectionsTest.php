@@ -229,7 +229,9 @@ class AssistantConnectionsTest extends TestCase
         $this->assertSame('Berlaku · contoh.go.id', $all['links'][0]['meta']);
         $this->assertTrue($all['draft']);
 
-        $basis = $a->answer('Apa dasar aturan manajemen risiko?');
+        // 8 Des 2026: "dasar aturan <modul>" dijawab tetap dari PPT (AppBasis); ringkasan riset lewat "rujukan".
+        $this->assertStringStartsWith('Dasar Manajemen Risiko:', $a->answer('Apa dasar aturan manajemen risiko?')['answer']);
+        $basis = $a->answer('Rujukan manajemen risiko');
         $this->assertSame("Rujukan Manajemen Risiko: Perpres 95/2018 dan PermenPANRB 5/2020.\nHasil pengecekan 3 fitur: 1 sesuai, 1 sesuai sebagian, dan 1 perlu penyesuaian.", $basis['answer']);
         $this->assertFalse($basis['draft']); // berkas 04 sudah ditandai DITINJAU
 
@@ -268,7 +270,7 @@ class AssistantConnectionsTest extends TestCase
         $this->actingAs(User::factory()->create(['role' => 'user']));
 
         Livewire::test(Assistant::class)
-            ->call('send', 'Dasar aturan manajemen risiko')
+            ->call('send', 'Rujukan manajemen risiko')
             ->assertSee('Rujukan Manajemen Risiko')
             // Bukan pertanyaan lanjutan dari "manajemen risiko": daftar semua sumber.
             ->call('send', 'Referensi apa saja yang sudah dicari?')

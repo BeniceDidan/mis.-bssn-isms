@@ -7,7 +7,6 @@ use App\Enums\Level;
 use App\Livewire\Concerns\GeneratesPersonnelRef;
 use App\Livewire\Concerns\GuardsWriteAccess;
 use App\Models\Asset;
-use App\Models\HrRisk;
 use App\Services\KritikalitasService;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -213,7 +212,6 @@ class AssetFormModal extends Component
         return view('livewire.assets.asset-form-modal', [
             'categories' => AssetCategory::cases(),
             'levels' => Level::cases(),
-            'hrRisks' => HrRisk::whereNotNull('personnel_ref')->where('personnel_ref', '!=', '')->orderBy('subject')->get(['id', 'subject', 'record_code', 'personnel_ref']),
         ]);
     }
 }

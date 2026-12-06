@@ -5,7 +5,6 @@ namespace App\Livewire\Services;
 use App\Livewire\Concerns\GeneratesPersonnelRef;
 use App\Livewire\Concerns\GuardsWriteAccess;
 use App\Models\Asset;
-use App\Models\HrRisk;
 use App\Models\Service;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -147,7 +146,6 @@ class ServiceFormModal extends Component
     {
         return view('livewire.services.service-form-modal', [
             'assets' => Asset::orderBy('name')->get(['id', 'name', 'asset_code']),
-            'hrRisks' => HrRisk::whereNotNull('personnel_ref')->where('personnel_ref', '!=', '')->orderBy('subject')->get(['id', 'subject', 'record_code', 'personnel_ref']),
         ]);
     }
 }

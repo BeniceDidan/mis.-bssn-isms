@@ -33,11 +33,11 @@
 
                 <div class="space-y-4 px-6 py-5" data-tour="form-body">
                     <div>
-                        <label class="mb-1 block text-sm font-medium text-gray-700">Aset Terkait <span class="font-normal text-gray-400">(opsional)</span></label>
+                        <label class="mb-1 block text-sm font-medium text-gray-700">Aset Terkait</label>
                         <select wire:model="asset_id" class="w-full rounded-lg border-slate-200 bg-white text-sm transition duration-150 ease-spring focus:border-brand-400 focus:ring-brand-400">
                             <option value="">Tidak terkait aset spesifik (program kerja umum)</option>
                             @foreach ($assets as $assetOption)
-                                <option value="{{ $assetOption->id }}">{{ $assetOption->asset_code }} &mdash; {{ $assetOption->name }}</option>
+                                <option value="{{ $assetOption->id }}">{{ $assetOption->name }} ({{ $assetOption->asset_code }})</option>
                             @endforeach
                         </select>
                     </div>
@@ -60,15 +60,8 @@
                     </div>
 
                     <x-form-more>
-                        <div data-tour="personnel-field">
-                            <label class="mb-1 block text-sm font-medium text-gray-700">Kode Personil <span class="font-normal text-gray-400">(opsional)</span></label>
-                            <input type="text" list="security-program-personnel-suggestions" wire:model="personnel_ref" placeholder="Pilih atau ketik kode" class="w-full rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
-                            <datalist id="security-program-personnel-suggestions">
-                                @foreach ($hrRisks as $hrRisk)
-                                    <option value="{{ $hrRisk->personnel_ref }}">{{ $hrRisk->subject }} — {{ $hrRisk->record_code }}</option>
-                                @endforeach
-                            </datalist>
-                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                        <div>
+                            <x-personnel-select wire:model="personnel_ref" :value="$personnel_ref" />
                         </div>
 
                     </x-form-more>
@@ -92,9 +85,6 @@
                                 </div>
                             @endforeach
 
-                            @if (empty($dynamicRows))
-                                <p class="text-xs text-gray-400">Belum ada target tahunan tercatat.</p>
-                            @endif
                         </div>
                     </div>
                 </div>

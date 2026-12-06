@@ -32,7 +32,7 @@
     </div>
 
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[65vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
@@ -70,9 +70,9 @@
                             wire:key="hr-risk-{{ $record->id }}"
                             class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}"
                         >
-                            <td class="whitespace-nowrap px-4 py-3"><span class="block font-medium text-gray-900">{{ $record->subject }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $record->record_code }}</span></td>
-                            <td class="max-w-xs truncate px-4 py-3 text-gray-600">{{ $record->title }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->category ?: '—' }}</td>
+                            <td class="min-w-[8rem] px-4 py-3"><span class="block font-medium text-gray-900">{{ $record->subject }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $record->record_code }}</span></td>
+                            <td class="min-w-[12rem] max-w-sm px-4 py-3 text-gray-600">{{ $record->title }}</td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $record->category ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($record->inherent_risk_level)
                                     @php
@@ -238,7 +238,7 @@
                                 @foreach ($matches as $match)
                                     <div class="mb-1 rounded-lg bg-brand-50 px-3 py-2 text-xs">
                                         <div class="flex items-center justify-between gap-2">
-                                            <span class="truncate font-medium text-gray-800">{{ $match['title'] }}</span>
+                                            <span class="min-w-0 font-medium text-gray-800">{{ $match['title'] }}</span>
                                             <span class="shrink-0 font-mono text-xs text-gray-400">{{ $match['code'] }}</span>
                                         </div>
                                         <div class="mt-0.5 flex items-center justify-between gap-2">

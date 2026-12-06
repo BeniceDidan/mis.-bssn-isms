@@ -186,12 +186,12 @@
 
                     <x-form-more>
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-gray-700">Risiko Terkait <span class="text-gray-400">(opsional)</span></label>
+                            <label class="mb-1 block text-sm font-medium text-gray-700">Risiko Terkait</label>
                             <input type="text" wire:model="related_risk_text" placeholder="mis. RSK-2026-0006" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500">
                         </div>
 
                         <div>
-                            <label class="mb-1 block text-sm font-medium text-gray-700">Kode dari Excel Lama <span class="text-gray-400">(opsional)</span></label>
+                            <label class="mb-1 block text-sm font-medium text-gray-700">Kode dari Excel Lama</label>
                             <input type="text" wire:model="legacy_code" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500">
                         </div>
 

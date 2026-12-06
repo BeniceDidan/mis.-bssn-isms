@@ -86,12 +86,12 @@ class AppFields
             'text' => 'Nama orang atau unit yang mengerjakan. Contoh: Tim TIK, Bidang Aplikasi Informatika.'],
         ['label' => 'Aset Terkait', 'modules' => ['risiko', 'perubahan', 'data_informasi', 'keamanan', 'pengetahuan'], 'aliases' => [],
             'text' => 'Aset yang terkena atau dibahas. Memilih aset membuat catatan ini muncul di Riwayat Terkait aset itu dan tersambung ke modul lain. Untuk risiko, aset yang penting juga menaikkan levelnya.'],
-        ['label' => 'Kode Personil', 'modules' => ['aset', 'risiko', 'perubahan', 'data_informasi', 'sdm', 'keamanan', 'layanan', 'pengetahuan'], 'aliases' => ['kode personel'],
-            'text' => 'Kode untuk satu orang atau pihak ketiga, mirip nomor pegawai. Kode yang sama di modul lain berarti orang yang sama. Kosongkan saja, sistem membuatnya otomatis. Letaknya di Isian lain.'],
+        ['label' => 'Pegawai', 'modules' => ['aset', 'risiko', 'perubahan', 'data_informasi', 'sdm', 'keamanan', 'layanan', 'pengetahuan'], 'aliases' => ['kode personil', 'kode personel', 'personil'],
+            'text' => 'Orang atau pihak ketiga yang mengurus data ini. Pilih namanya dari daftar. Orang yang sama di modul lain membuat datanya tersambung. Kalau tidak ada, biarkan Tidak terkait pegawai. Letaknya di Isian lain.'],
         ['label' => 'Kolom Tambahan', 'modules' => ['aset', 'risiko', 'perubahan', 'data_informasi', 'sdm', 'layanan', 'pengetahuan'], 'aliases' => ['tambah kolom'],
             'text' => 'Tempat isian lain yang tidak ada kolomnya, misalnya rencana mitigasi. Buka Isian lain, klik Tambah Kolom, lalu isi nama dan nilainya.'],
-        ['label' => 'Isian lain (opsional)', 'modules' => ['aset', 'risiko', 'perubahan', 'data_informasi', 'sdm', 'keamanan', 'layanan', 'pengetahuan', 'tiket'], 'aliases' => ['isian lain', 'opsional'],
-            'text' => 'Bagian terlipat di bawah formulir, berisi isian yang jarang dipakai seperti Kode Personil dan Kolom Tambahan. Klik tulisannya untuk membuka. Boleh dikosongkan.'],
+        ['label' => 'Isian lain', 'modules' => ['aset', 'risiko', 'perubahan', 'data_informasi', 'sdm', 'keamanan', 'layanan', 'pengetahuan', 'tiket'], 'aliases' => ['isian lain', 'opsional'],
+            'text' => 'Bagian terlipat di bawah formulir, berisi isian yang jarang dipakai seperti Pegawai dan Kolom Tambahan. Klik tulisannya untuk membuka. Boleh dikosongkan.'],
 
         // ---------- SDM ----------
         ['label' => 'Pegawai atau Pihak Ketiga', 'modules' => ['sdm'], 'aliases' => ['pegawai', 'pihak ketiga'],

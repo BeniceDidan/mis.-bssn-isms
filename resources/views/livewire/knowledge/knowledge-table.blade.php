@@ -32,7 +32,7 @@
     </div>
 
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[65vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
@@ -70,16 +70,13 @@
                             wire:key="knowledge-{{ $record->id }}"
                             class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}"
                         >
-                            <td class="max-w-xs px-4 py-3">
-                                <p class="truncate font-medium text-gray-900">
+                            <td class="min-w-[14rem] max-w-sm px-4 py-3">
+                                <p class="font-medium text-gray-900">
                                     {{ $record->title }}
                                     @if ($record->external_link || $record->document_path)
                                         <x-heroicon-o-paper-clip class="ml-1 inline h-3.5 w-3.5 text-gray-400" />
                                     @endif
                                 </p>
-                                @if (! empty($record->ai_tags))
-                                    <p class="mt-0.5 truncate text-xs text-gray-500">{{ implode(' · ', $record->ai_tags) }}</p>
-                                @endif
                             </td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($record->knowledge_type)
@@ -90,7 +87,7 @@
                                     &mdash;
                                 @endif
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->category ?: '—' }}</td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $record->category ?: '—' }}</td>
                             <td class="min-w-[10rem] max-w-[14rem] px-4 py-3 text-gray-600">
                                 {{ $record->owner_unit ?: '—' }}
                                 @php
@@ -107,9 +104,7 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($record->asset)
-                                    <span class="inline-flex items-center gap-1 rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700">
-                                        <x-heroicon-o-archive-box class="h-3 w-3" /> {{ $record->asset->asset_code }}
-                                    </span>
+                                    <span class="text-gray-700">{{ $record->asset->name }}</span>
                                 @else
                                     <span class="text-xs text-gray-400">Belum tertaut</span>
                                 @endif
@@ -203,7 +198,7 @@
                             'Unit Pemilik' => $viewingRecord->owner_unit,
                             'Tingkat Aksesibilitas' => $viewingRecord->access_level,
                             'Terakhir Ditinjau' => optional($viewingRecord->last_reviewed_at)?->translatedFormat('d M Y'),
-                            'Aset Terkait' => $viewingRecord->asset ? "{$viewingRecord->asset->asset_code} — {$viewingRecord->asset->name}" : null,
+                            'Aset Terkait' => $viewingRecord->asset ? $viewingRecord->asset->name : null,
                             'Kode Lama' => $viewingRecord->legacy_code,
                         ] as $label => $value)
                             @continue(blank($value))

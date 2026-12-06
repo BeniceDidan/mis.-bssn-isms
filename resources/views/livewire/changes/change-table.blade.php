@@ -39,7 +39,7 @@
     </div>
 
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[65vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
@@ -78,8 +78,8 @@
                             wire:key="change-{{ $change->id }}"
                             class="transition duration-200 hover:bg-slate-50 {{ $change->trashed() ? 'opacity-60' : '' }}"
                         >
-                            <td class="min-w-[16rem] max-w-md px-4 py-3"><span class="line-clamp-2 font-medium text-gray-900">{{ $change->title }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $change->change_code }}</span></td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $change->change_type?->label() }}</td>
+                            <td class="min-w-[16rem] max-w-md px-4 py-3"><span class="block font-medium text-gray-900">{{ $change->title }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $change->change_code }}</span></td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $change->change_type?->label() }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($change->inherent_risk_level)
                                     @php
@@ -107,7 +107,7 @@
                                     </span>
                                 @endif
                             </td>
-                            <td class="max-w-[12rem] truncate px-4 py-3 text-gray-600" title="{{ $change->asset?->name }}">
+                            <td class="min-w-[10rem] px-4 py-3 text-gray-600" title="{{ $change->asset?->name }}">
                                 {{ $change->asset?->name ?? '—' }}
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">

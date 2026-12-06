@@ -44,24 +44,9 @@
                             <select wire:model.live="asset_id" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
                                 <option value="">Tidak terkait aset spesifik</option>
                                 @foreach ($assets as $assetOption)
-                                    <option value="{{ $assetOption->id }}">{{ $assetOption->asset_code }} &mdash; {{ $assetOption->name }}</option>
+                                    <option value="{{ $assetOption->id }}">{{ $assetOption->name }} ({{ $assetOption->asset_code }})</option>
                                 @endforeach
                             </select>
-                            @if ($this->selectedAssetCriticality())
-                                @php
-                                    $assetLevel = $this->selectedAssetCriticality();
-                                    $badgeClasses = [
-                                        'green' => 'bg-slate-100 text-slate-600',
-                                        'yellow' => 'bg-brand-50 text-brand-700',
-                                        'orange' => 'bg-brand-100 text-brand-800',
-                                        'red' => 'bg-red-50 text-red-700',
-                                    ][$assetLevel->badgeColor()];
-                                @endphp
-                                <p class="mt-1 flex items-center gap-1.5 text-xs text-gray-500">
-                                    Kritikalitas aset:
-                                    <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-medium {{ $badgeClasses }}">{{ $assetLevel->label() }}</span>
-                                </p>
-                            @endif
                         </div>
 
                         <div>
@@ -89,7 +74,7 @@
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="mb-1 block text-sm font-medium text-gray-700">Kemungkinan</label>
-                            <select wire:model="likelihood" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
+                            <select wire:model.live="likelihood" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
                                 <option value="">Pilih tingkat...</option>
                                 @foreach ($levels as $levelOption)
                                     <option value="{{ $levelOption->value }}">{{ $levelOption->label() }}</option>
@@ -99,7 +84,7 @@
                         </div>
                         <div>
                             <label class="mb-1 block text-sm font-medium text-gray-700">Dampak</label>
-                            <select wire:model="impact" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
+                            <select wire:model.live="impact" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
                                 <option value="">Pilih tingkat...</option>
                                 @foreach ($levels as $levelOption)
                                     <option value="{{ $levelOption->value }}">{{ $levelOption->label() }}</option>
@@ -108,21 +93,14 @@
                             @error('impact') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                         </div>
                     </div>
-                    @php
-                        $escalatedByAsset = in_array($this->selectedAssetCriticality()?->value, ['tinggi', 'kritis'], true);
-                        $escalatedBySdm = $this->hasSevereSdmLink();
-                    @endphp
-                    <p class="text-xs text-gray-500">
-                        @if ($escalatedByAsset && $escalatedBySdm)
-                            Level risiko dihitung dari Kemungkinan &times; Dampak saat disimpan, lalu naik dua tingkat karena aset terkait berkritikalitas {{ $this->selectedAssetCriticality()->label() }} dan ada risiko SDM Tinggi/Kritis dengan Kode Personil yang sama.
-                        @elseif ($escalatedByAsset)
-                            Level risiko dihitung dari Kemungkinan &times; Dampak saat disimpan, lalu naik satu tingkat karena aset terkait berkritikalitas {{ $this->selectedAssetCriticality()->label() }}.
-                        @elseif ($escalatedBySdm)
-                            Level risiko dihitung dari Kemungkinan &times; Dampak saat disimpan, lalu naik satu tingkat karena ada risiko SDM Tinggi/Kritis dengan Kode Personil yang sama.
-                        @else
-                            Level risiko dihitung dari Kemungkinan &times; Dampak saat disimpan.
-                        @endif
-                    </p>
+                    @if ($level = $this->previewLevel())
+                        <div>
+                            <label class="mb-1 block text-sm font-medium text-gray-700">Level Risiko</label>
+                            <div class="flex h-[38px] items-center rounded-md border border-gray-200 bg-gray-50 px-3">
+                                <span class="inline-flex rounded-full px-2 py-0.5 text-xs font-medium {{ $level->chipClasses() }}">{{ $level->label() }}</span>
+                            </div>
+                        </div>
+                    @endif
 
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -152,15 +130,8 @@
                     </div>
 
                     <x-form-more>
-                        <div data-tour="personnel-field">
-                            <label class="mb-1 block text-sm font-medium text-gray-700">Kode Personil <span class="font-normal text-gray-400">(opsional)</span></label>
-                            <input type="text" list="risk-personnel-suggestions" wire:model="personnel_ref" placeholder="Pilih atau ketik kode" class="w-full rounded-md border-gray-300 text-sm focus:border-brand-500 focus:ring-brand-500 transition-colors duration-150">
-                            <datalist id="risk-personnel-suggestions">
-                                @foreach ($hrRisks as $hrRisk)
-                                    <option value="{{ $hrRisk->personnel_ref }}">{{ $hrRisk->subject }} — {{ $hrRisk->record_code }}</option>
-                                @endforeach
-                            </datalist>
-                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                        <div>
+                            <x-personnel-select wire:model.live="personnel_ref" :value="$personnel_ref" />
                         </div>
 
                         <div>

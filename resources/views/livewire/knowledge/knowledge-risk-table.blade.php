@@ -20,7 +20,7 @@
     </div>
 
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[60vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
@@ -37,7 +37,7 @@
                 <tbody wire:loading.remove wire:target="search,levelFilter,showArchived,previousPage,nextPage,gotoPage" class="divide-y divide-slate-200">
                     @forelse ($records as $record)
                         <tr wire:key="krisk-{{ $record->id }}" class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}">
-                            <td class="max-w-xs truncate px-4 py-3 font-medium text-gray-900">
+                            <td class="min-w-[12rem] max-w-sm px-4 py-3 font-medium text-gray-900">
                                 {{ $record->pernyataan_risiko }}
                                 @php
                                     $verificationBadge = [

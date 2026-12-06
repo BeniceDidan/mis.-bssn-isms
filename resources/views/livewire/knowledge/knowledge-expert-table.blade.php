@@ -12,7 +12,7 @@
     </div>
 
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[60vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
@@ -29,7 +29,7 @@
                 <tbody wire:loading.remove wire:target="search,showArchived,previousPage,nextPage,gotoPage" class="divide-y divide-slate-200">
                     @forelse ($records as $record)
                         <tr wire:key="expert-{{ $record->id }}" class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}">
-                            <td class="whitespace-nowrap px-4 py-3 font-medium text-gray-900">
+                            <td class="min-w-[12rem] px-4 py-3 font-medium text-gray-900">
                                 {{ $record->nama_pegawai }}
                                 @php
                                     $verificationBadge = [
@@ -118,7 +118,7 @@
                         </p>
                         @forelse ($viewingRecord->activities as $activity)
                             <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs">
-                                <span class="truncate text-gray-700">{{ $activity->nama_kegiatan }}</span>
+                                <span class="min-w-0 text-gray-700">{{ $activity->nama_kegiatan }}</span>
                                 <span class="ml-2 shrink-0 font-mono text-brand-600">{{ $activity->legacy_code }}</span>
                             </div>
                         @empty

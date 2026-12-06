@@ -9,7 +9,6 @@ use App\Livewire\Concerns\GuardsWriteAccess;
 use App\Livewire\Concerns\NormalizesEnumInputs;
 use App\Models\Asset;
 use App\Models\Change;
-use App\Models\HrRisk;
 use Livewire\Attributes\On;
 use Livewire\Component;
 use App\Support\SaveNotice;
@@ -150,7 +149,6 @@ class ChangeFormModal extends Component
     {
         return view('livewire.changes.change-form-modal', [
             'assets' => Asset::orderBy('name')->get(['id', 'name', 'asset_code']),
-            'hrRisks' => HrRisk::whereNotNull('personnel_ref')->where('personnel_ref', '!=', '')->orderBy('subject')->get(['id', 'subject', 'record_code', 'personnel_ref']),
             'types' => ChangeType::cases(),
             'levels' => Level::cases(),
         ]);

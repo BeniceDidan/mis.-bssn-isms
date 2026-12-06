@@ -37,8 +37,8 @@
                             class="cursor-pointer hover:bg-slate-50"
                         >
                             <td class="max-w-sm px-4 py-3">
-                                <p class="truncate font-medium text-gray-900">{{ $record->title }}</p>
-                                <p class="truncate text-xs text-gray-500">{{ $record->moduleLabel() }}</p>
+                                <p class="font-medium text-gray-900">{{ $record->title }}</p>
+                                <p class="text-xs text-gray-500">{{ $record->moduleLabel() }}</p>
                             </td>
                             {{-- Gelembung, bukan teks panjang (masukan 30 Nov 2026). Biru = nilai sesuai klaim. --}}
                             @php

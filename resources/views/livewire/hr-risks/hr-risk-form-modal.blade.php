@@ -86,10 +86,8 @@
                     </div>
 
                     <x-form-more>
-                        <div data-tour="personnel-field">
-                            <label class="mb-1 block text-sm font-medium text-gray-700">Kode Personil <span class="font-normal text-gray-400">(opsional)</span></label>
-                            <input type="text" wire:model="personnel_ref" placeholder="Dikosongkan = digenerate otomatis" class="w-full rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
-                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                        <div>
+                            <x-personnel-select wire:model="personnel_ref" :value="$personnel_ref" empty="Orang baru" />
                         </div>
 
                         <div class="border-t border-slate-200 pt-4">

@@ -660,6 +660,52 @@ Indonesia di sistem informasi pelayanan); Perpres 95/2018 Pasal 2, 47–54.
   https://claude.ai/artifact/8YLtypNSco1d2z3TkKtSgk (sumber
   `D:\kominfo\demo-ai\memahami-bssn-isms.html`).
 
+### Penyederhanaan 8 Des 2026 (masukan: "web bersih, setiap manajemen langsung jelas buat apa")
+
+Menggantikan catatan lama soal `x-module-flow`, `x-activity-feed`, dan
+"Aktivitas terbaru" di atas; komponen itu sudah dihapus.
+
+- **Halaman modul:** satu kalimat "buat apa" di bawah judul
+  (`<x-module-purpose module="…">`, teks di `App\Support\ModulePurpose`,
+  sumbernya slide modul PPT). Baris Datang dari / Dikirim ke dan panel
+  Aktivitas terbaru dihapus; alur data tetap di tombol Alur Data
+  (pop-out `integration-map`). Kotak verifikasi admin hanya muncul bila ada
+  yang menunggu (root `contents` supaya toast tetap jalan). Tautan "Cara
+  kerjanya?" dihapus.
+- **Bilah atas:** tanpa Mulai Tutorial dan Buat Baru. Tur 8 modul lewat
+  tombol Tutorial di Dashboard; tiap modul punya tombol Tutorial sendiri.
+- **Panduan** (`guide/index`): satu tabel dari `ModulePurpose::MODULES`
+  (Modul, Buat apa, Siapa mengisi, Siapa memeriksa). `id="alur"` tetap
+  karena ditaut tombol Alur Data dan Asisten.
+- **Formulir:** teks kecil dihapus ("Kosongkan untuk dibuat otomatis",
+  "(opsional)", kalimat kotak CIA, kalimat panjang level risiko). Contoh di
+  placeholder sengaja **dipertahankan** (user: "poin 2 nggausa"). Pesan
+  error merah tetap. Formulir risiko hanya menampilkan badge "Level Risiko"
+  (`RiskFormModal::previewLevel()`, rumus sama dengan yang disimpan).
+  Penggeser "Isian lain" bernama "Isian lain".
+- **Pegawai, bukan Kode Personil:** `<x-personnel-select>` di 11 formulir
+  memilih orang lewat nama (`App\Support\Personnel::options()`: Subjek SDM,
+  ditimpa nama Peta Keahlian). Kode yang tidak ada di daftar tetap jadi
+  pilihan pertama supaya simpan ulang tidak menggantinya. Formulir SDM dan
+  Peta Keahlian memakai pilihan kosong "Orang baru" (kode dibuat
+  `GeneratesPersonnelRef`). Di pilihan aset, nama tampil sebelum kode.
+- **Tabel:** tanpa kotak gulir dalam (`max-h-[..vh] overflow-auto` jadi
+  `overflow-x-auto`), nama panjang membungkus (tanpa `truncate` /
+  `line-clamp`), kolom Terhubung di Aset berupa satu angka. Potongan
+  URL/nama berkas tetap dipotong.
+- **Asisten:** jawaban tetap dicek di `GuidesConversation::faqAnswer()`
+  sebelum FAQ umum: `AppCodes` (arti awalan AST, RSK, KIN, CHG, MDI, LYN,
+  TKT, SDM, KNW, PKP, KLB, RKM, BKT, PSN; kode lengkap seperti
+  RSK-2026-0001 tetap dicari di data) dan `AppBasis` (dasar hukum per modul
+  dan per isian dari slide PPT, format kutipan + "Artinya"; "rujukan",
+  "sumber", "masih berlaku" tetap ke riset). FAQ baru `admin_alasan`
+  (kenapa admin hanya memeriksa) dan `pemohon`. Nama peraturan hanya
+  muncul bila ditanya dasar hukumnya. Uji 54 pertanyaan:
+  `tests/Feature/AssistantPlainAnswersTest.php`; halaman modul dibuka
+  dengan data di `ModulePagesRenderTest` (halaman Aset sempat rusak tanpa
+  ketahuan karena tidak ada tes yang membukanya).
+- Tangkapan layar PPT dan video demo dibuat sebelum perubahan ini.
+
 ## Konteks lintas proyek
 
 Ada di vault Obsidian di `C:\Users\benic\Documents\Obsidian Vault`. Mulai dari `MOC - Memori Bos Didan.md`; catatan repo ini di `02-Projects/Lainnya/BSSN ISMS.md`.

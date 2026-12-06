@@ -28,7 +28,7 @@ const MODE_KEY = 'bssnTourMode';
 const STEP_KEY = 'bssnTourStep';
 
 const PERSONNEL_DESC =
-    'Kode yang sama di modul lain berarti orang yang sama. Sistem tidak mencocokkan nama. Kosongkan untuk dibuat otomatis.';
+    'Pilih orang yang mengurus data ini. Orang yang sama di modul lain membuat datanya tersambung.';
 
 const DEFAULT_CLOSE_DESC =
     'Tutup form ini untuk lanjut. Isian uji coba tidak tersimpan. Untuk menyimpan data sungguhan, klik <b>Simpan</b>.';
@@ -54,7 +54,7 @@ function moduleSteps({ path, openDesc, fieldsDesc, flowDesc, closeDesc = DEFAULT
         {
             path,
             el: '[data-tour="personnel-field"]',
-            title: 'Kode Personil',
+            title: 'Pegawai',
             desc: PERSONNEL_DESC,
         },
         {
@@ -119,14 +119,14 @@ const MODULES = [
             path: '/hr-risks',
             openDesc: 'Klik tombol ini untuk menambah risiko SDM.',
             fieldsDesc: 'Isi siapa orangnya, kategori dan uraian ancamannya, level risiko, target waktu, status, dan penanggung jawab.',
-            flowDesc: 'Risiko SDM Tinggi atau Kritis menaikkan satu tingkat level risiko di Manajemen Risiko yang memakai Kode Personil yang sama.',
+            flowDesc: 'Risiko SDM Tinggi atau Kritis menaikkan satu tingkat level risiko di Manajemen Risiko untuk pegawai yang sama.',
             integration: {
                 triggerEl: 'button[title="Lihat Detail"]',
                 triggerTitle: 'Lihat detail',
                 triggerDesc: 'Klik <b>Lihat Detail</b> pada salah satu baris di tabel.',
                 panelEl: '[data-tour="cross-module-panel"]',
                 panelTitle: 'Data orang yang sama',
-                panelDesc: 'Data di modul lain yang memakai Kode Personil yang sama terkumpul di sini.',
+                panelDesc: 'Data di modul lain untuk pegawai yang sama terkumpul di sini.',
             },
         }),
     },

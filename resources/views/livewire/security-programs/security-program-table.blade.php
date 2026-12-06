@@ -12,11 +12,10 @@
     </div>
 
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[65vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Kode</th>
                         <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Program Kerja</th>
                         <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Kegiatan</th>
                         <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Penanggung Jawab</th>
@@ -25,14 +24,14 @@
                     </tr>
                 </thead>
                 <tbody wire:loading wire:target="search,showArchived,previousPage,nextPage,gotoPage" class="divide-y divide-slate-200">
-                    <x-table-skeleton :columns="6" />
+                    <x-table-skeleton :columns="5" />
                 </tbody>
                 <tbody wire:loading.remove wire:target="search,showArchived,previousPage,nextPage,gotoPage" class="divide-y divide-slate-200">
                     @forelse ($records as $record)
                         <tr wire:key="kin-{{ $record->id }}" class="transition duration-200 hover:bg-slate-50 {{ $record->trashed() ? 'opacity-60' : '' }}">
-                            <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-gray-700">{{ $record->record_code ?: $record->legacy_code }}</td>
                             <td class="max-w-md px-4 py-3 text-gray-900">
-                                {{ \Illuminate\Support\Str::limit($record->program_kerja, 90) }}
+                                <span class="block">{{ $record->program_kerja }}</span>
+                                <span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $record->record_code ?: $record->legacy_code }}</span>
                                 @php
                                     $verificationBadge = [
                                         'menunggu_verifikasi' => ['label' => 'Menunggu Verifikasi', 'class' => 'bg-brand-100 text-brand-700'],
@@ -43,9 +42,9 @@
                                     <span class="mt-0.5 block w-fit rounded-full px-2 py-0.5 text-xs font-semibold {{ $verificationBadge['class'] }}">{{ $verificationBadge['label'] }}</span>
                                 @endif
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->kegiatan ?: '—' }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $record->pic ?: '—' }}</td>
-                            <td class="max-w-[12rem] truncate px-4 py-3 text-gray-600" title="{{ $record->asset?->name }}">{{ $record->asset?->name ?: '—' }}</td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $record->kegiatan ?: '—' }}</td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $record->pic ?: '—' }}</td>
+                            <td class="min-w-[10rem] px-4 py-3 text-gray-600" title="{{ $record->asset?->name }}">{{ $record->asset?->name ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 <div class="flex items-center justify-end gap-1">
                                     <button wire:click="viewDetail({{ $record->id }})" title="Lihat Detail" class="rounded-full p-1.5 text-gray-500 transition duration-150 ease-spring hover:bg-brand-100 hover:text-brand-600 active:scale-[0.98]">
@@ -94,7 +93,7 @@
 
                     <dl class="divide-y divide-slate-200 px-5">
                         @foreach ([
-                            'Aset Terkait' => $viewingRecord->asset ? "{$viewingRecord->asset->asset_code} — {$viewingRecord->asset->name}" : null,
+                            'Aset Terkait' => $viewingRecord->asset ? $viewingRecord->asset->name : null,
                             'Program Kerja' => $viewingRecord->program_kerja,
                             'Kegiatan' => $viewingRecord->kegiatan,
                             'PIC' => $viewingRecord->pic,

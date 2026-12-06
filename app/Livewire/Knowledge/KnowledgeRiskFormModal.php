@@ -6,7 +6,6 @@ use App\Enums\Level;
 use App\Livewire\Concerns\GeneratesPersonnelRef;
 use App\Livewire\Concerns\GuardsWriteAccess;
 use App\Livewire\Concerns\NormalizesEnumInputs;
-use App\Models\HrRisk;
 use App\Models\KnowledgeAsset;
 use App\Models\KnowledgeRisk;
 use App\Services\KnowledgeRiskLevelService;
@@ -130,7 +129,6 @@ class KnowledgeRiskFormModal extends Component
     {
         return view('livewire.knowledge.knowledge-risk-form-modal', [
             'assets' => KnowledgeAsset::orderBy('title')->get(['id', 'title', 'legacy_code']),
-            'hrRisks' => HrRisk::whereNotNull('personnel_ref')->where('personnel_ref', '!=', '')->orderBy('subject')->get(['id', 'subject', 'record_code', 'personnel_ref']),
             'levels' => Level::cases(),
         ]);
     }

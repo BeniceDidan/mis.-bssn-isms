@@ -5,7 +5,7 @@ namespace App\Support;
 /**
  * Jawaban "data modul ini dikirim ke mana dan datang dari mana?", tampil di
  * pop-out "Alur Data" pada 8 halaman modul (components/integration-map),
- * di halaman Panduan, dan dipakai Asisten (Concerns\AnswersConnections,
+ * dan dipakai Asisten (Concerns\AnswersConnections,
  * AppHelp).
  *
  * Dasar resmi (docs/riset/06-alur-dan-bahasa.md): Permenkomdigi 6/2025
@@ -259,7 +259,7 @@ class IntegrationMap
 
     /**
      * "Kalau saya melakukan X di modul Y, datanya ke mana?" Satu baris per
-     * kejadian, dipakai tabel di halaman Panduan dan jawaban Asisten
+     * kejadian, dipakai jawaban Asisten
      * (AppHelp). Sumber perilaku sama dengan daftar di docblock kelas;
      * verifikasi: User::canAutoVerify(), GuardsWriteAccess; bukti dukung:
      * EvidenceAssessor; impor: App\Imports\{Change,DataInformation,Service}Import.

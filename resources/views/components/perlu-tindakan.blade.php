@@ -29,10 +29,9 @@
                             'bg-slate-100 text-gray-700' => ! $kritis,
                         ])>{{ $risk->risk_level?->label() }}</span>
                         <div class="min-w-0 flex-1">
-                            <p class="truncate text-sm text-gray-900">{{ $risk->title }}</p>
-                            <p class="mt-0.5 truncate text-xs text-gray-500">
-                                <span class="font-mono text-gray-400">{{ $risk->risk_code }}</span>
-                                &middot; {{ $risk->asset?->name ?? 'Tanpa aset' }}
+                            <p class="text-sm text-gray-900">{{ $risk->title }}</p>
+                            <p class="mt-0.5 text-xs text-gray-500">
+                                {{ $risk->asset?->name ?? 'Tanpa aset' }}
                             </p>
                         </div>
                         <span class="hidden shrink-0 text-xs text-gray-500 sm:block">{{ $risk->status?->label() }}</span>
@@ -66,8 +65,8 @@
                             'bg-slate-100 text-gray-700' => $ticket->priority !== 'P1',
                         ])>{{ $ticket->priority }}</span>
                         <div class="min-w-0 flex-1">
-                            <p class="truncate text-sm text-gray-900">{{ $ticket->issue }}</p>
-                            <p class="mt-0.5 truncate text-xs text-gray-500">
+                            <p class="text-sm text-gray-900">{{ $ticket->issue }}</p>
+                            <p class="mt-0.5 text-xs text-gray-500">
                                 {{ $ticket->service?->name ?? 'Tanpa layanan' }}@if ($ticket->reported_at) &middot; {{ $ticket->reported_at->translatedFormat('j M') }}@endif
                             </p>
                         </div>

@@ -12,6 +12,8 @@ use App\Models\Risk;
 use App\Models\SecurityProgram;
 use App\Models\ServiceTicket;
 use App\Support\AdminModules;
+use App\Support\AppBasis;
+use App\Support\AppCodes;
 use App\Support\AppFaq;
 use App\Support\AppFields;
 use Illuminate\Support\Str;
@@ -416,6 +418,18 @@ trait GuidesConversation
     /** Penjelasan baku untuk hal yang sering membingungkan (App\Support\AppFaq). */
     private function faqAnswer(string $flat): ?array
     {
+        // Arti awalan kode dan dasar hukum (8 Des 2026): jawaban tetap dari PPT,
+        // dicek sebelum FAQ umum supaya "dasar hukum level risiko" tidak dijawab arti level.
+        if (($code = AppCodes::find($flat)) !== null) {
+            return ['answer' => $code['answer'], 'engine' => 'Panduan aplikasi', 'links' => [], 'actions' => []];
+        }
+        if (($basis = AppBasis::find($flat, $this->pageKey($flat))) !== null) {
+            $actions = $basis['module'] !== null && isset(self::PAGES[$basis['module']])
+                ? [['label' => 'Buka ' . self::PAGES[$basis['module']]['label'], 'url' => self::pageUrl($basis['module'])]]
+                : [];
+
+            return ['answer' => $basis['answer'], 'engine' => 'Panduan aplikasi', 'links' => [], 'actions' => $actions];
+        }
         $faq = AppFaq::find($flat);
         // "Kalau aset diarsipkan apa yang terjadi?" dijawab dari peta integrasi, yang lebih rinci.
         if ($faq === null || ($faq['id'] === 'arsip' && self::wantsConnection($flat))) {
@@ -432,7 +446,7 @@ trait GuidesConversation
     /** "Apa fungsi manajemen perubahan?", "Tanya Dokumen itu apa?": penjelasan seperti di slide. */
     private function moduleExplainAnswer(string $flat): ?array
     {
-        if (! preg_match('/\b(apa itu|itu apa|apa fungsi|fungsi|fungsinya|kegunaan|kegunaannya|gunanya|tujuan|tujuannya|untuk apa|jelaskan|penjelasan|maksud|isinya apa|isinya|tentang)\b/u', $flat)) {
+        if (! preg_match('/\b(apa itu|itu apa|apa fungsi|fungsi|fungsinya|kegunaan|kegunaannya|gunanya|tujuan|tujuannya|untuk apa|buat apa|guna apa|jelaskan|penjelasan|maksud|isinya apa|isinya|tentang)\b/u', $flat)) {
             return null;
         }
         $rest = str_replace('tanya dokumen', '', $flat);
@@ -765,14 +779,14 @@ trait GuidesConversation
             return null;
         }
         $lines = collect($fields)
-            ->reject(fn ($f) => in_array($f['label'], ['Kode Personil', 'Kolom Tambahan', 'Isian lain (opsional)'], true))
+            ->reject(fn ($f) => in_array($f['label'], ['Pegawai', 'Kolom Tambahan', 'Isian lain'], true))
             ->map(fn ($f) => '• ' . $f['label'] . ': ' . Str::before(str_replace("\n", ' ', $f['text']), '. ') . '.')
             ->unique()->values();
         $this->resolved = $flat;
 
         return [
             'answer' => 'Isian di formulir ' . (self::FORM_NAMES[$key] ?? self::PAGES[$key]['label']) . ":\n" . $lines->implode("\n")
-                . "\n\nKode Personil dan Kolom Tambahan ada di bagian Isian lain (opsional) dan boleh dikosongkan.",
+                . "\n\nPegawai dan Kolom Tambahan ada di bagian Isian lain dan boleh dikosongkan.",
             'engine' => 'Panduan aplikasi',
             'links' => [],
             'actions' => isset(self::ADD_BUTTONS[$key]) ? [['label' => 'Buka formulirnya', 'url' => self::pageUrl($key, ['create' => $key === 'tiket' ? 'tiket' : 1]), 'point' => true]] : [],

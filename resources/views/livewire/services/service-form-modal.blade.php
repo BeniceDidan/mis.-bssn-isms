@@ -81,12 +81,11 @@
 
                     <div>
                         <label class="mb-1 block text-sm font-medium text-gray-700">Aset TIK Terkait</label>
-                        <p class="mb-1.5 text-xs text-gray-400">Centang aset yang dipakai layanan ini.</p>
                         <div class="max-h-48 space-y-1 overflow-y-auto rounded-lg border border-slate-200 bg-white p-2">
                             @forelse ($assets as $asset)
                                 <label class="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm transition-colors duration-150 hover:bg-brand-50">
                                     <input type="checkbox" wire:model="asset_ids" value="{{ $asset->id }}" class="rounded border-gray-300 text-brand-600 transition-colors duration-150 focus:ring-brand-500">
-                                    <span class="text-gray-700">{{ $asset->asset_code }} — {{ $asset->name }}</span>
+                                    <span class="text-gray-700">{{ $asset->name }}</span>
                                 </label>
                             @empty
                                 <p class="px-2 py-1.5 text-sm text-gray-400">Belum ada aset yang bisa dipilih.</p>
@@ -95,15 +94,8 @@
                     </div>
 
                     <x-form-more>
-                        <div data-tour="personnel-field">
-                            <label class="mb-1 block text-sm font-medium text-gray-700">Kode Personil <span class="font-normal text-gray-400">(opsional)</span></label>
-                            <input type="text" list="service-personnel-suggestions" wire:model="personnel_ref" placeholder="Pilih atau ketik kode" class="w-full rounded-lg border-slate-200 bg-white text-sm focus:border-brand-400 focus:ring-brand-400">
-                            <datalist id="service-personnel-suggestions">
-                                @foreach ($hrRisks as $hrRisk)
-                                    <option value="{{ $hrRisk->personnel_ref }}">{{ $hrRisk->subject }} — {{ $hrRisk->record_code }}</option>
-                                @endforeach
-                            </datalist>
-                            <p class="mt-1 text-xs text-gray-400">Kosongkan untuk dibuat otomatis.</p>
+                        <div>
+                            <x-personnel-select wire:model="personnel_ref" :value="$personnel_ref" />
                         </div>
 
                         <div class="border-t border-slate-200 pt-4">

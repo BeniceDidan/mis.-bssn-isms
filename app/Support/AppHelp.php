@@ -90,8 +90,8 @@ class AppHelp
             'route' => null,
         ],
         [
-            'title' => 'Kode Personil',
-            'text' => 'Kode Personil menautkan data di berbagai modul ke orang atau pihak ketiga yang sama. Isi dengan kode yang sama persis dengan yang dipakai di modul lain, misalnya Manajemen SDM. Kosongkan untuk dibuat otomatis. Sistem tidak menebak dari kemiripan nama.',
+            'title' => 'Pegawai dan Kode Personil',
+            'text' => 'Isian Pegawai menautkan data di berbagai modul ke orang atau pihak ketiga yang sama. Pilih namanya dari daftar di bagian Isian lain. Di belakang layar sistem menyimpan Kode Personil (PSN-…) orang itu, jadi kode tidak perlu diketik atau dihafal.',
             'words' => 'kode personil personel pegawai orang pihak ketiga tautan hubungkan',
             'route' => null,
         ],

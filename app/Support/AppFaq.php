@@ -20,6 +20,26 @@ namespace App\Support;
 class AppFaq
 {
     public const ENTRIES = [
+        // Uji 8 Des 2026: "Kenapa tugas admin hanya menyetujui?" dijawab cara verifikasi,
+        // "Kenapa semua modul ada verifikasinya?" dijawab cara menghitung level risiko.
+        'admin_alasan' => [
+            'match' => [
+                '/\b(kenapa|mengapa|alasan\w*)\b.*\b(verifikasi\w*|diverifikasi|memverifikasi|menyetujui|disetujui|persetujuan|diperiksa|memeriksa|admin)\b/u',
+                '/\b(untuk apa|buat apa)\b.*\b(verifikasi|diverifikasi|disetujui|diperiksa)\b/u',
+            ],
+            'skip' => '/\b(menunggu|ditolak|tolak|dikembalikan|koreksi|dasar|dasarnya|hukum|aturan|pasal|regulasi|siapa|bukti)\b|\b[a-z]{3}-\d/u',
+            'answer' => "Karena setiap data dikerjakan dua orang: petugas yang mengisi dan admin modul yang memeriksa. Dengan begitu, data yang salah ketik atau belum lengkap ketahuan sebelum dipakai.\n\n"
+                . "Ini penting karena data di satu modul dipakai modul lain. Misalnya risiko yang salah dicatat bisa langsung membuat tugas di tiga modul lain.\n\n"
+                . "Caranya sama di semua modul supaya mudah dipelajari: pengguna mengisi, lalu admin modul memilih Setujui atau Tolak / Minta Koreksi. Siapa yang menyetujui dan kapan, semuanya tercatat.\n\n"
+                . 'Admin juga boleh mengisi data. Data yang diisi admin modul itu sendiri langsung Tervalidasi.',
+        ],
+        'pemohon' => [
+            'match' => ['/\bpemohon\b/u'],
+            'skip' => '/\b(berapa|daftar|tampilkan|cari|carikan|siapa saja|dasar|dasarnya|hukum|aturan|pasal)\b/u',
+            'answer' => "Pemohon adalah orang yang melapor keluhan, gangguan, atau permintaan lewat tiket helpdesk di Manajemen Layanan. Misalnya pegawai yang tidak bisa membuka e-Surat, atau OPD yang meminta server baru.\n\n"
+                . 'Namanya ditulis di isian Nama Pemohon saat membuat tiket. Petugas helpdesk lalu menangani tiketnya dan bisa menyiapkan balasan untuk pemohon.',
+            'actions' => [['Buka Tiket Helpdesk', 'services.index', ['tab' => 'helpdesk'], false]],
+        ],
         'manfaat' => [
             // Uji 7 Des 2026: "manfaatnya untuk diskominfo apa" dan "kenapa butuh aplikasi ini" salah jawab.
             'match' => [
@@ -197,7 +217,7 @@ class AppFaq
             'skip' => '/\b(berapa|daftar|cari|carikan|psn-)/u',
             'answer' => "Kode Personil adalah kode untuk satu orang atau pihak ketiga, mirip nomor pegawai. Contohnya PSN-1A2B3C.\n\n"
                 . "Kalau kodenya sama, berarti orangnya sama. Jadi data di beberapa modul tidak tertukar walaupun ada dua orang dengan nama yang mirip. Kode dipakai supaya data pribadi seperti NIP tidak perlu ditulis.\n\n"
-                . 'Saat mengisi formulir, kosongkan saja. Sistem akan membuatnya otomatis.',
+                . 'Di formulir, kode ini tidak perlu diketik. Buka Isian lain, lalu pilih nama orangnya di isian Pegawai. Sistem menyimpan kodenya sendiri.',
         ],
         'hak_user' => [
             // Uji 7 Des 2026 (AI mati): "Saya user biasa, boleh menambah data?" dijawab potongan dokumen.

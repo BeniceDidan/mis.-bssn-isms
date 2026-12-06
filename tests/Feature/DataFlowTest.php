@@ -50,12 +50,13 @@ class DataFlowTest extends TestCase
             ->assertSee('Datang dari modul lain')
             ->assertDontSee('Titik Integrasi');
 
-        // Panduan disederhanakan 29 Nov 2026: alur kerja + tabel; "Alur per modul" dihapus.
+        // Panduan 8 Des 2026: satu tabel modul (buat apa, siapa mengisi, siapa memeriksa).
         $this->get(route('guide.index'))->assertOk()
-            ->assertSee('Alur kerja')
-            ->assertSee('Setelah disimpan, datanya ke mana')
-            ->assertSee(IntegrationMap::EVENTS[0]['action'])
-            ->assertDontSee('Alur per modul');
+            ->assertSee('Buat apa')
+            ->assertSee('Siapa memeriksa')
+            ->assertSee(\App\Support\ModulePurpose::MODULES['risiko']['text'])
+            ->assertSee('Admin Risiko')
+            ->assertDontSee('Kosongkan saja');
     }
 
     public function test_saving_a_critical_risk_says_where_the_follow_ups_went(): void

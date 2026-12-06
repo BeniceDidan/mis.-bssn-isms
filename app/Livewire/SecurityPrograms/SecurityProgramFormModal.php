@@ -5,7 +5,6 @@ namespace App\Livewire\SecurityPrograms;
 use App\Livewire\Concerns\GeneratesPersonnelRef;
 use App\Livewire\Concerns\GuardsWriteAccess;
 use App\Models\Asset;
-use App\Models\HrRisk;
 use App\Models\SecurityProgram;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -118,7 +117,6 @@ class SecurityProgramFormModal extends Component
     {
         return view('livewire.security-programs.security-program-form-modal', [
             'assets' => Asset::orderBy('name')->get(['id', 'name', 'asset_code']),
-            'hrRisks' => HrRisk::whereNotNull('personnel_ref')->where('personnel_ref', '!=', '')->orderBy('subject')->get(['id', 'subject', 'record_code', 'personnel_ref']),
         ]);
     }
 }

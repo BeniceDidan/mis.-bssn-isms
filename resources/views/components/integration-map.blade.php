@@ -65,7 +65,7 @@
 
                 <div class="flex items-center justify-between gap-3 border-t border-slate-200 px-6 py-3">
                     <a href="{{ route('guide.index') }}#alur" class="inline-flex items-center gap-1 text-sm text-brand-700 hover:text-brand-900">
-                        Alur semua modul
+                        Semua modul
                         <x-heroicon-o-arrow-right class="h-3.5 w-3.5" />
                     </a>
                     <button type="button" @click="open = false" class="h-9 rounded-lg border border-slate-200 bg-white px-4 text-sm text-gray-700 transition-colors duration-150 hover:bg-slate-50">

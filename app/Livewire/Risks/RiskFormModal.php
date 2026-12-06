@@ -97,27 +97,18 @@ class RiskFormModal extends Component
     }
 
     /**
-     * Exposed to the Blade view so the form can show *why* the level might
-     * be escalated — the linked asset's own kritikalitas badge.
+     * Level yang akan tersimpan, ditampilkan di formulir begitu Kemungkinan
+     * dan Dampak dipilih (8 Des 2026: menggantikan kalimat panjang "Level
+     * risiko dihitung dari ... lalu naik satu tingkat karena ..."). Rumusnya
+     * sama dengan saat menyimpan, termasuk kenaikan karena aset dan SDM.
      */
-    public function selectedAssetCriticality(): ?Level
+    public function previewLevel(): ?Level
     {
-        if (! $this->asset_id) {
+        if (! $this->likelihood || ! $this->impact) {
             return null;
         }
 
-        return Asset::find($this->asset_id)?->criticality_level;
-    }
-
-    /**
-     * Exposed to the Blade view for the same "why the badge jumped" caption
-     * as selectedAssetCriticality() — true if the *currently entered* Kode
-     * Personil (still live-typed, not yet resolved by ensurePersonnelRef())
-     * already has a Tinggi/Kritis SDM record attached.
-     */
-    public function hasSevereSdmLink(): bool
-    {
-        return HrRisk::hasSevereRiskFor($this->personnel_ref);
+        return Level::tryFrom((string) $this->deriveRiskLevel($this->personnel_ref ?: null));
     }
 
     #[On('open-risk-form')]
@@ -208,7 +199,6 @@ class RiskFormModal extends Component
     {
         return view('livewire.risks.risk-form-modal', [
             'assets' => Asset::orderBy('name')->get(['id', 'name', 'asset_code']),
-            'hrRisks' => HrRisk::whereNotNull('personnel_ref')->where('personnel_ref', '!=', '')->orderBy('subject')->get(['id', 'subject', 'record_code', 'personnel_ref']),
             'categories' => RiskCategory::cases(),
             'levels' => Level::cases(),
             'treatmentStrategies' => TreatmentStrategy::cases(),

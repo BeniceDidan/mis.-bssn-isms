@@ -41,7 +41,7 @@
 
     {{-- Data grid --}}
     <div class="glass-panel overflow-hidden rounded-2xl shadow-lg">
-        <div class="max-h-[65vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     <tr>
@@ -80,9 +80,9 @@
                             wire:key="asset-{{ $asset->id }}"
                             class="transition duration-200 hover:bg-slate-50 {{ $asset->trashed() ? 'opacity-60' : '' }}"
                         >
-                            <td class="whitespace-nowrap px-4 py-3"><span class="block font-medium text-gray-900">{{ $asset->name }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $asset->asset_code }}</span></td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $asset->category?->label() }}</td>
-                            <td class="whitespace-nowrap px-4 py-3 text-gray-600">{{ $asset->owner ?: '—' }}</td>
+                            <td class="min-w-[8rem] px-4 py-3"><span class="block font-medium text-gray-900">{{ $asset->name }}</span><span class="mt-0.5 block font-mono text-xs text-gray-400">{{ $asset->asset_code }}</span></td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $asset->category?->label() }}</td>
+                            <td class="min-w-[8rem] px-4 py-3 text-gray-600">{{ $asset->owner ?: '—' }}</td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @if ($asset->criticality_level)
                                     @php
@@ -111,29 +111,10 @@
                             </td>
                             <td class="whitespace-nowrap px-4 py-3">
                                 @php
-                                    $links = [
-                                        ['count' => $asset->risks_count, 'icon' => 'o-exclamation-triangle', 'class' => 'bg-brand-100 text-brand-700'],
-                                        ['count' => $asset->changes_count, 'icon' => 'o-arrow-path', 'class' => 'bg-brand-100 text-brand-700'],
-                                        ['count' => $asset->data_information_records_count, 'icon' => 'o-circle-stack', 'class' => 'bg-brand-100 text-brand-700'],
-                                        ['count' => $asset->knowledge_assets_count, 'icon' => 'o-light-bulb', 'class' => 'bg-brand-100 text-brand-700'],
-                                        ['count' => $asset->services_count, 'icon' => 'o-wrench-screwdriver', 'class' => 'bg-brand-100 text-brand-700'],
-                                        ['count' => $asset->security_programs_count, 'icon' => 'o-shield-check', 'class' => 'bg-brand-100 text-brand-700'],
-                                    ];
+                                    $linked = $asset->risks_count + $asset->changes_count + $asset->data_information_records_count
+                                        + $asset->knowledge_assets_count + $asset->services_count + $asset->security_programs_count;
                                 @endphp
-                                @if (collect($links)->sum('count') > 0)
-                                    <div class="flex items-center gap-1">
-                                        @foreach ($links as $link)
-                                            @if ($link['count'] > 0)
-                                                <span class="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-xs font-medium transition-transform duration-300 ease-spring {{ $link['class'] }}">
-                                                    <x-dynamic-component :component="'heroicon-' . $link['icon']" class="h-3 w-3" />
-                                                    {{ $link['count'] }}
-                                                </span>
-                                            @endif
-                                        @endforeach
-                                    </div>
-                                @else
-                                    <span class="text-xs text-gray-400">—</span>
-                                @endif
+                                <span class="tabular-nums text-gray-600">{{ $linked ?: '—' }}</span>
                             </td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 <div class="flex items-center justify-end gap-1">
@@ -286,11 +267,11 @@
                                 </p>
                                 @forelse ($relatedSdm as $relatedPerson)
                                     <div class="mb-1 flex items-center justify-between rounded-lg bg-slate-50/70 px-3 py-2 text-xs transition duration-200 hover:bg-slate-100/70">
-                                        <span class="truncate text-gray-700">{{ $relatedPerson->subject }}</span>
+                                        <span class="min-w-0 text-gray-700">{{ $relatedPerson->subject }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-slate-500">{{ $relatedPerson->record_code }}</span>
                                     </div>
                                 @empty
-                                    <p class="text-xs text-gray-400">{{ $viewingAsset->personnel_ref ? 'Belum ada SDM dengan Kode Personil yang sama.' : 'Aset ini belum diisi Kode Personil.' }}</p>
+                                    <p class="text-xs text-gray-400">{{ $viewingAsset->personnel_ref ? 'Belum ada data SDM untuk pegawai ini.' : 'Pegawai belum dipilih.' }}</p>
                                 @endforelse
                             </div>
 
@@ -300,7 +281,7 @@
                                 </p>
                                 @forelse ($viewingAsset->risks as $relatedRisk)
                                     <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
-                                        <span class="truncate text-gray-700">{{ $relatedRisk->title }}</span>
+                                        <span class="min-w-0 text-gray-700">{{ $relatedRisk->title }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedRisk->risk_code }}</span>
                                     </div>
                                 @empty
@@ -314,7 +295,7 @@
                                 </p>
                                 @forelse ($viewingAsset->securityPrograms as $relatedProgram)
                                     <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
-                                        <span class="truncate text-gray-700">{{ $relatedProgram->program_kerja }}</span>
+                                        <span class="min-w-0 text-gray-700">{{ $relatedProgram->program_kerja }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedProgram->record_code }}</span>
                                     </div>
                                 @empty
@@ -328,7 +309,7 @@
                                 </p>
                                 @forelse ($viewingAsset->changes as $relatedChange)
                                     <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
-                                        <span class="truncate text-gray-700">{{ $relatedChange->title }}</span>
+                                        <span class="min-w-0 text-gray-700">{{ $relatedChange->title }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedChange->change_code }}</span>
                                     </div>
                                 @empty
@@ -342,7 +323,7 @@
                                 </p>
                                 @forelse ($viewingAsset->dataInformationRecords as $relatedRecord)
                                     <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
-                                        <span class="truncate text-gray-700">{{ $relatedRecord->title }}</span>
+                                        <span class="min-w-0 text-gray-700">{{ $relatedRecord->title }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedRecord->record_code }}</span>
                                     </div>
                                 @empty
@@ -356,7 +337,7 @@
                                 </p>
                                 @forelse ($viewingAsset->knowledgeAssets as $relatedDoc)
                                     <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
-                                        <span class="truncate text-gray-700">{{ $relatedDoc->title }}</span>
+                                        <span class="min-w-0 text-gray-700">{{ $relatedDoc->title }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedDoc->record_code }}</span>
                                     </div>
                                 @empty
@@ -383,7 +364,7 @@
                                 </p>
                                 @forelse ($viewingAsset->services as $relatedService)
                                     <div class="mb-1 flex items-center justify-between rounded-lg bg-brand-50 px-3 py-2 text-xs transition duration-200 hover:bg-brand-100">
-                                        <span class="truncate text-gray-700">{{ $relatedService->name }}</span>
+                                        <span class="min-w-0 text-gray-700">{{ $relatedService->name }}</span>
                                         <span class="ml-2 shrink-0 font-mono text-brand-500">{{ $relatedService->service_code }}</span>
                                     </div>
                                 @empty

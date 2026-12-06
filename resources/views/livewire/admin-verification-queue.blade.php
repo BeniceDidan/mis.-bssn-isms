@@ -31,7 +31,7 @@
         x-cloak
         class="glass-panel overflow-hidden rounded-2xl"
     >
-        <div class="max-h-[70vh] overflow-auto">
+        <div class="overflow-x-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
                     @php $showModule = $pending->pluck('moduleLabel')->unique()->count() > 1; @endphp
@@ -53,7 +53,7 @@
                             @endif
                             <td class="whitespace-nowrap px-4 py-3 align-top font-mono text-xs text-gray-700">{{ $item['code'] }}</td>
                             <td class="min-w-64 px-4 py-3">
-                                <p class="line-clamp-2 font-medium text-gray-900" title="{{ $item['title'] }}">{{ $item['title'] }}</p>
+                                <p class="font-medium text-gray-900" title="{{ $item['title'] }}">{{ $item['title'] }}</p>
                                 @if ($item['fromRisk'])
                                     <p class="mt-0.5 text-xs text-gray-500">Otomatis dari risiko <span class="font-mono">{{ $item['fromRisk'] }}</span></p>
                                 @endif
