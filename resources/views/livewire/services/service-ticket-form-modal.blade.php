@@ -1,4 +1,4 @@
-<div x-data="{ show: @entangle('show') }">
+<div x-data="{ show: @entangle('show') }" @keydown.escape.window="show && $wire.close()">
     <div
         x-show="show"
         x-transition:enter="transition ease-out duration-250"

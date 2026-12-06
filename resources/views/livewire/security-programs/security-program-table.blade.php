@@ -78,7 +78,8 @@
     </div>
 
     <div x-data="{ open: @entangle('detailOpen') }">
-        <div x-show="open" x-transition:enter="transition ease-out duration-250" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" x-cloak class="fixed inset-x-0 top-16 bottom-0 z-50 flex justify-end bg-slate-900/30 " wire:click.self="closeDetail">
+        <div x-show="open" x-transition:enter="transition ease-out duration-250" x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0" x-cloak class="fixed inset-x-0 top-16 bottom-0 z-50 flex justify-end bg-slate-900/30 " wire:click.self="closeDetail"
+            @keydown.escape.window="open && $wire.closeDetail()">
             <div x-show="open" x-transition:enter="transition ease-spring duration-300" x-transition:enter-start="translate-x-full" x-transition:enter-end="translate-x-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="translate-x-0" x-transition:leave-end="translate-x-full" class="glass-panel h-full w-full max-w-md overflow-y-auto shadow-2xl">
                 @if ($viewingRecord)
                     <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
@@ -106,19 +107,7 @@
                         @endforeach
                     </dl>
 
-                    @if (! empty($viewingRecord->dynamic_data))
-                        <div class="border-t border-slate-200 px-5 py-4">
-                            <p class="mb-2 text-xs font-semibold text-gray-400">Target & Realisasi Tahunan</p>
-                            <dl class="divide-y divide-slate-200">
-                                @foreach ($viewingRecord->dynamic_data as $key => $value)
-                                    <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
-                                        <dt class="text-gray-500">{{ $key }}</dt>
-                                        <dd class="break-words text-gray-900">{{ is_array($value) ? json_encode($value) : $value }}</dd>
-                                    </div>
-                                @endforeach
-                            </dl>
-                        </div>
-                    @endif
+                    <x-extra-fields :data="$viewingRecord->dynamic_data" title="Target & Realisasi Tahunan" />
 
                     @if ($viewingRecord->verifications->isNotEmpty())
                         <div class="border-t border-slate-200 px-5 py-4">

@@ -33,27 +33,35 @@
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
         x-cloak
-        class="glass-panel overflow-hidden rounded-2xl shadow-lg"
+        class="glass-panel overflow-hidden rounded-2xl"
     >
         <div class="max-h-[70vh] overflow-auto">
             <table class="min-w-full divide-y divide-slate-200 text-sm">
                 <thead class="sticky top-0 z-10 bg-white ">
+                    @php $showModule = $pending->pluck('moduleLabel')->unique()->count() > 1; @endphp
                     <tr>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Modul</th>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Kode</th>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Judul / Nama</th>
-                        <th class="px-4 py-3 text-left text-xs font-semibold text-gray-500">Diajukan</th>
-                        <th class="px-4 py-3 text-right text-xs font-semibold text-gray-500">Aksi</th>
+                        @if ($showModule)
+                            <th class="px-4 py-3 text-left text-xs font-medium text-gray-500">Bagian</th>
+                        @endif
+                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500">Kode</th>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500">Judul</th>
+                        <th class="px-4 py-3 text-left text-xs font-medium text-gray-500">Diajukan</th>
+                        <th class="px-4 py-3 text-right text-xs font-medium text-gray-500">Aksi</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-200">
                     @forelse ($pending as $item)
                         <tr wire:key="pending-{{ $item['moduleKey'] }}-{{ $item['id'] }}" class="transition duration-200 hover:bg-slate-50">
-                            <td class="whitespace-nowrap px-4 py-3">
-                                <span class="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700">{{ $item['moduleLabel'] }}</span>
+                            @if ($showModule)
+                                <td class="whitespace-nowrap px-4 py-3 text-xs text-gray-600">{{ $item['moduleLabel'] }}</td>
+                            @endif
+                            <td class="whitespace-nowrap px-4 py-3 align-top font-mono text-xs text-gray-700">{{ $item['code'] }}</td>
+                            <td class="min-w-64 px-4 py-3">
+                                <p class="line-clamp-2 font-medium text-gray-900" title="{{ $item['title'] }}">{{ $item['title'] }}</p>
+                                @if ($item['fromRisk'])
+                                    <p class="mt-0.5 text-xs text-gray-500">Otomatis dari risiko <span class="font-mono">{{ $item['fromRisk'] }}</span></p>
+                                @endif
                             </td>
-                            <td class="whitespace-nowrap px-4 py-3 font-mono text-xs text-gray-700">{{ $item['code'] }}</td>
-                            <td class="max-w-xs truncate px-4 py-3 font-semibold text-gray-900">{{ $item['title'] }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-xs text-gray-500">{{ $item['updatedAt']?->diffForHumans() }}</td>
                             <td class="whitespace-nowrap px-4 py-3 text-right">
                                 @if ($decidingModuleKey === $item['moduleKey'] && $decidingId === $item['id'])

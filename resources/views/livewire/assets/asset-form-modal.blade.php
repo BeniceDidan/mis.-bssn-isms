@@ -2,7 +2,7 @@
      wrapper must stay present even while the modal itself is hidden.
      @entangle syncs $show into Alpine so x-show can animate the modal
      in/out instead of the instant show/hide an @if would give. --}}
-<div x-data="{ show: @entangle('show') }">
+<div x-data="{ show: @entangle('show') }" @keydown.escape.window="show && $wire.close()">
     <div
         x-show="show"
         x-transition:enter="transition ease-out duration-250"

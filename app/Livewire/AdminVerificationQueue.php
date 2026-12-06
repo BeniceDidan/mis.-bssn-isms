@@ -56,6 +56,9 @@ class AdminVerificationQueue extends Component
                             ?? $record->pernyataan_risiko ?? $record->program_kerja
                             ?? '(tanpa judul)',
                         'updatedAt' => $record->updated_at,
+                        // Tindak lanjut otomatis dari risiko: judulnya mirip satu sama
+                        // lain, jadi kode risikonya ditampilkan sebagai pembeda.
+                        'fromRisk' => is_array($record->dynamic_data ?? null) ? ($record->dynamic_data['auto_generated_from_risk'] ?? null) : null,
                     ]);
                 });
         }

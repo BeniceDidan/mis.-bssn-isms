@@ -174,6 +174,7 @@
             x-cloak
             class="fixed inset-x-0 top-16 bottom-0 z-50 flex justify-end bg-slate-900/30 "
             wire:click.self="closeDetail"
+            @keydown.escape.window="open && $wire.closeDetail()"
         >
             <div
                 x-show="open"
@@ -219,19 +220,26 @@
                         @endforeach
                     </dl>
 
-                    @if (! empty($viewingRisk->dynamic_data))
+                    @php $followUps = $viewingRisk->followUps(); @endphp
+                    @if ($followUps->isNotEmpty())
                         <div class="border-t border-slate-200 px-5 py-4">
-                            <p class="mb-2 text-xs font-semibold text-gray-400">Kolom Tambahan</p>
-                            <dl class="divide-y divide-slate-200">
-                                @foreach ($viewingRisk->dynamic_data as $key => $value)
-                                    <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
-                                        <dt class="text-gray-500">{{ $key }}</dt>
-                                        <dd class="break-words text-gray-900">{{ is_array($value) ? json_encode($value) : $value }}</dd>
-                                    </div>
+                            <p class="mb-2 text-xs font-medium text-gray-500">Tindak lanjut otomatis</p>
+                            <ul class="divide-y divide-slate-200">
+                                @foreach ($followUps as $item)
+                                    <li class="flex items-center justify-between gap-3 py-2.5 text-sm">
+                                        <span class="min-w-0">
+                                            <span class="block truncate text-gray-900">{{ $item['module'] }}</span>
+                                            <a href="{{ $item['url'] }}" class="font-mono text-xs text-brand-700 hover:underline">{{ $item['code'] }}</a>
+                                        </span>
+                                        <span class="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 text-xs text-gray-600">{{ $item['status'] }}</span>
+                                    </li>
                                 @endforeach
-                            </dl>
+                            </ul>
                         </div>
+                    @elseif (in_array($viewingRisk->risk_level?->value, ['tinggi', 'kritis'], true) === false)
+                        <p class="border-t border-slate-200 px-5 py-4 text-sm text-gray-500">Belum ada tindak lanjut otomatis. Tindak lanjut dibuat bila level risiko Tinggi atau Kritis.</p>
                     @endif
+                    <x-extra-fields :data="$viewingRisk->dynamic_data" />
 
                     @if ($viewingRisk->verifications->isNotEmpty())
                         <div class="border-t border-slate-200 px-5 py-4">

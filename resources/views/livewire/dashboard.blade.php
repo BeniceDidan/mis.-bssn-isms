@@ -41,7 +41,7 @@
                             <span class="truncate">{{ $short }}</span>
                         </span>
                         <span class="text-2xl font-medium tabular-nums text-gray-900">{{ number_format($module['count']) }}</span>
-                        <span class="truncate text-xs text-gray-500">{{ $module['description'] }}</span>
+                        <span class="line-clamp-2 text-xs text-gray-500">{{ $module['description'] }}</span>
                     </a>
                 @else
                     <div class="flex flex-col gap-1 bg-white px-5 py-4 text-gray-400">

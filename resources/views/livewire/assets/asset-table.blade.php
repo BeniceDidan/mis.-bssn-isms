@@ -198,6 +198,7 @@
             x-cloak
             class="fixed inset-x-0 top-16 bottom-0 z-50 flex justify-end bg-slate-900/30 "
             wire:click.self="closeDetail"
+            @keydown.escape.window="open && $wire.closeDetail()"
         >
             <div
                 x-show="open"
@@ -266,19 +267,7 @@
                         </div>
                     @endif
 
-                    @if (! empty($viewingAsset->dynamic_data))
-                        <div class="border-t border-slate-200 px-5 py-4">
-                            <p class="mb-2 text-xs font-semibold text-gray-400">Kolom Tambahan</p>
-                            <dl class="divide-y divide-slate-200">
-                                @foreach ($viewingAsset->dynamic_data as $key => $value)
-                                    <div class="grid grid-cols-2 gap-2 py-2.5 text-sm">
-                                        <dt class="text-gray-500">{{ $key }}</dt>
-                                        <dd class="break-words text-gray-900">{{ is_array($value) ? json_encode($value) : $value }}</dd>
-                                    </div>
-                                @endforeach
-                            </dl>
-                        </div>
-                    @endif
+                    <x-extra-fields :data="$viewingAsset->dynamic_data" />
 
                     {{-- Riwayat Terkait: the "benang merah" panel — every other
                          module that carries this asset's asset_id shows up

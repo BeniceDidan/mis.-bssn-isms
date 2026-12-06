@@ -106,6 +106,16 @@ class AppAssistant
 
     public const OUT_OF_SCOPE = 'Maaf, saya hanya bisa menjawab pertanyaan seputar aplikasi ini.';
 
+    /**
+     * Pertanyaan yang jelas di luar aplikasi. Saat AI mati, pertanyaan seperti
+     * ini dulu dijawab potongan dokumen atau riset (uji 7 Des 2026: "cuaca hari
+     * ini", "siapa presiden indonesia", "hitung 25 kali 4").
+     */
+    private const OFF_TOPIC = '/\b(cuaca|resep|puisi|pantun|lirik|lagu|film|sepak ?bola|zodiak|ramalan|horoskop)\b'
+        . '|\bsiapa (presiden|wakil presiden|gubernur|menteri|wali ?kota|bupati)\b'
+        . '|\bhitung\w*\b.*\d+\s*(kali|x|tambah|kurang|bagi|dibagi|\+|\*|\/)\s*\d+'
+        . '|^\d+\s*(kali|x|tambah|kurang|bagi|dibagi|\+|\*|\/|-)\s*\d+/u';
+
     /** Kalimat yang diminta dari LLM bila bahan tidak memuat jawaban (dipetakan ke NOT_FOUND). */
     private const LLM_NOT_FOUND = 'Maaf, saya belum menemukan informasinya di aplikasi ini.';
 
@@ -245,6 +255,9 @@ class AppAssistant
         }
         if (($add = $this->howToAddAnswer($flat)) !== null) {
             return $add;
+        }
+        if (preg_match(self::OFF_TOPIC, $flat)) {
+            return ['answer' => self::OUT_OF_SCOPE, 'engine' => 'Asisten', 'links' => []];
         }
         // Penjelasan baku (alur, istilah, AI, keamanan) dan penjelasan tiap modul seperti di slide.
         if (($faq = $this->faqAnswer($flat)) !== null) {

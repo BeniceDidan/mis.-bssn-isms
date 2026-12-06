@@ -20,6 +20,40 @@ namespace App\Support;
 class AppFaq
 {
     public const ENTRIES = [
+        'manfaat' => [
+            // Uji 7 Des 2026: "manfaatnya untuk diskominfo apa" dan "kenapa butuh aplikasi ini" salah jawab.
+            'match' => [
+                '/\b(manfaat\w*|kegunaan\w*|keuntungan\w*|kelebihan\w*|untungnya)\b/u',
+                '/\b(kenapa|mengapa|untuk apa|buat apa)\b.*\b(butuh|perlu|pakai|memakai|dibuat|membuat)\b.*\b(aplikasi|sistem|isms)\b/u',
+                '/\b(bedanya|beda|perbedaan|dibanding\w*|daripada)\b.*\bexcel\b|\bexcel\b.*\b(bedanya|beda|perbedaan|dibanding\w*)\b/u',
+            ],
+            'skip' => '/\b(ai|asisten|bukti|tiket|tanya dokumen|kode|riwayat|tombol|menu|kolom|isian|risiko|aset|layanan|perubahan|sdm|pengetahuan|keamanan|data informasi|level|kritikalitas|verifikasi)\b/u',
+            'answer' => "Dulu delapan pengelolaan ini dicatat di delapan berkas Excel yang terpisah. Kalau satu risiko besar ditemukan, petugas harus memberi tahu bagian lain satu per satu, dan mudah ada yang terlewat.\n\n"
+                . "Di aplikasi ini:\n"
+                . "• Semua data ada di satu tempat dan saling tersambung lewat Kode Aset dan Kode Personil.\n"
+                . "• Risiko Tinggi atau Kritis langsung membuat tugas di modul lain, jadi tidak ada yang terlewat.\n"
+                . "• Setiap data diperiksa admin modulnya sebelum dianggap sah.\n"
+                . "• Semua perubahan tercatat: siapa, kapan, dan apa.\n"
+                . "• Bukti dukung bisa dicek dulu sebelum dinilai asesor.\n\n"
+                . 'Data lama dari Excel tetap bisa dimasukkan lewat tombol Impor Excel.',
+            'actions' => [['Buka Dashboard', 'dashboard', [], false]],
+        ],
+        'impor' => [
+            'match' => ['/\b(bisa|boleh|cara|bagaimana|gimana|dukung|mendukung)\b.*\b(impor\w*|import\w*|unggah excel|upload excel|excel)\b|\b(impor|import)\w*\b.*\b(bisa|tidak|apa|bagaimana)\b/u'],
+            'skip' => '/\b(beda\w*|perbedaan|dibanding\w*|daripada)\b/u',
+            'answer' => "Klik Impor Excel di kanan atas halaman modul, lalu unggah berkas .xlsx sesuai templat modul itu.\n\n"
+                . "Kolom Aset Terkait di Excel dicocokkan sendiri dengan aset yang sudah terdaftar, jadi datanya langsung tersambung.\n\n"
+                . 'Setiap impor dicatat: siapa, kapan, berkas apa, berapa data baru, diperbarui, dan gagal.',
+            'actions' => [['Buka Manajemen Aset', 'assets.index', [], false]],
+        ],
+        'terpenting' => [
+            'match' => ['/\b(modul|manajemen|bagian)\w*\b.*\b(paling penting|terpenting|utama|inti|pusat\w*)\b|\b(paling penting|terpenting|inti|pusat\w*)\b.*\b(modul|manajemen)\b/u'],
+            'answer' => "Dua modul jadi poros:\n"
+                . "• Manajemen Aset adalah pusatnya. Enam modul lain menautkan datanya ke aset, jadi aset didaftarkan lebih dulu.\n"
+                . "• Manajemen Risiko adalah pemicunya. Risiko Tinggi atau Kritis langsung membuat tugas di Keamanan Informasi, Perubahan, Data & Informasi, dan tiket di Layanan.\n\n"
+                . 'Enam modul lainnya tetap perlu diisi, karena aturan SPBE meminta kedelapannya dikelola.',
+            'actions' => [['Buka Manajemen Aset', 'assets.index', [], false]],
+        ],
         'alur' => [
             'match' => [
                 '/\b(alur|cara kerja)\s+(aplikasi|aplikasinya|kerja|kerjanya|sistem|sistemnya|keseluruhan|semua modul|antar ?modul|bisnis)\b/u',
@@ -28,6 +62,9 @@ class AppFaq
                 '/\bmodul\w*\s+(saling )?(tersambung|terhubung|berhubungan|terkait)\b/u',
                 '/\bdari aset sampai\b/u',
                 '/^(bagaimana |jelaskan )?alur(nya)?( bagaimana| seperti apa| aplikasi)?$/u',
+                // Uji 7 Des 2026: "alur datanya bagaimana dari awal sampai akhir" dijawab isi SOP.
+                '/\balur\w*\b.*\b(dari awal|sampai akhir|awal sampai|keseluruhan|secara umum|gambaran|besarnya)\b/u',
+                '/^(bagaimana |jelaskan |gimana )?alur ?data\w*( bagaimana| seperti apa| gimana)?$/u',
             ],
             'answer' => "Alurnya dimulai dari aset, lalu bergerak ke modul lain:\n"
                 . "1. Aset: daftarkan dulu perangkat, aplikasi, dan data kantor. Setiap aset punya kode, misalnya AST-2026-0007.\n"
@@ -73,6 +110,7 @@ class AppFaq
                 '/\b(duluan|dahulu|lebih dulu|terlebih dahulu|pertama kali|mulai dari mana|dari mana mulai|urutan(nya)?)\b.*\b(isi|mengisi|diisi|mulai|modul|data|input)\b|\b(isi|mengisi|diisi|modul)\b.*\b(duluan|dahulu|lebih dulu|pertama)\b/u',
                 // "Saya bingung, harus mulai dari mana?", "langkah pertama apa?", "baru pertama kali pakai".
                 '/\b(mulai dari mana|dari mana mulai|mulainya dari mana|harus mulai dari|langkah pertama|langkah awal|baru pertama kali|pertama kali pakai|pertama kali memakai)\b/u',
+                '/\b(kenapa|mengapa)\b.*\baset\b.*\b(dulu|duluan|dahulu|pertama|pusat\w*)\b/u',
             ],
             'answer' => "Mulai dari Manajemen Aset. Modul lain menunjuk ke aset, jadi asetnya harus terdaftar lebih dulu.\n\n"
                 . "Setelah itu:\n"
@@ -86,6 +124,21 @@ class AppFaq
             'match' => ['/\b(data|isi|dokumen|contoh)\w*\b.*\b(asli|nyata|beneran|fiktif|dummy|sungguhan|palsu)\b/u'],
             'answer' => "Belum. Aplikasi ini masih tahap uji coba, jadi semua data di dalamnya adalah data contoh (fiktif) untuk demo.\n\n"
                 . 'Tidak ada data pegawai atau warga yang asli. PDF contohnya juga diberi tanda sebagai dokumen contoh.',
+        ],
+        'ai_fitur' => [
+            // Uji 7 Des 2026: "AI nya dipakai di mana saja" dijawab isi SOP.
+            'match' => [
+                '/\b(ai|ainya|kecerdasan buatan|kecerdasan artifisial)\b.*\b(di ?mana|dimana|apa saja|untuk apa|buat apa|fungsi\w*|kegunaan\w*|dipakai|digunakan|bisa apa|ngapain)\b/u',
+                '/\bfitur\w* (ai|kecerdasan)\b/u',
+            ],
+            'skip' => '/\b(internet|mati|tidak aktif|nonaktif|aman|model|merek|llm|ollama|bukti|tiket|tanya dokumen)\b/u',
+            'answer' => "AI dipakai di empat tempat. Semuanya membantu, bukan memutuskan:\n"
+                . "1. Evaluasi Bukti Dukung: PDF bukti dukung dicocokkan dengan rubrik, lalu keluar Nilai Level 1–5 dan daftar unsur yang kurang. Nilainya dihitung aturan, AI hanya menulis ringkasan satu kalimat.\n"
+                . "2. Tanya Dokumen di Manajemen Pengetahuan: menjawab pertanyaan dari isi SOP, lengkap dengan sumber dan halamannya.\n"
+                . "3. Analisis AI tiket di Manajemen Layanan: menyarankan kategori, prioritas P1–P4, langkah awal, dan draf balasan. Prioritasnya dihitung aturan.\n"
+                . "4. Asisten (tombol kanan bawah): menjawab pertanyaan tentang aplikasi dan mencarikan data.\n\n"
+                . 'AI berjalan di server sendiri. Kalau AI mati, aplikasi tetap jalan; yang hilang hanya kalimat buatan AI.',
+            'actions' => [['Buka Evaluasi Bukti Dukung', 'evidence.index', [], false]],
         ],
         'ai_model' => [
             'match' => ['/\b(ai|ainya|kecerdasan buatan|kecerdasan artifisial|model)\b.*\b(pakai|memakai|menggunakan|pake|jenis|merek|buatan|apa namanya)\b|\bpakai (ai|model) apa\b|\b(llm|ollama|llama)\b/u'],
@@ -146,14 +199,25 @@ class AppFaq
                 . "Kalau kodenya sama, berarti orangnya sama. Jadi data di beberapa modul tidak tertukar walaupun ada dua orang dengan nama yang mirip. Kode dipakai supaya data pribadi seperti NIP tidak perlu ditulis.\n\n"
                 . 'Saat mengisi formulir, kosongkan saja. Sistem akan membuatnya otomatis.',
         ],
+        'hak_user' => [
+            // Uji 7 Des 2026 (AI mati): "Saya user biasa, boleh menambah data?" dijawab potongan dokumen.
+            'match' => ['/\b(user|pengguna)( biasa)?\b.*\b(boleh|bisa|dapat|berhak)\b.*\b(menambah|tambah|mengubah|ubah|mengisi|isi|input|menginput|mengedit|edit|hapus|menghapus|mengarsipkan|arsip|impor|mengimpor)\w*\b/u'],
+            'answer' => "Boleh. Semua pengguna boleh menambah, mengubah, mengimpor, dan mengarsipkan data.\n\n"
+                . 'Bedanya, data dari pengguna biasa berstatus Menunggu Verifikasi sampai disetujui admin modulnya. Data yang disimpan admin modul itu sendiri langsung Tervalidasi.',
+        ],
         'verifikasi' => [
             'match' => [
                 '/\b(siapa|kenapa|mengapa)\b.*\b(verifikasi|memverifikasi|diverifikasi|memeriksa|menyetujui|mengesahkan)\b/u',
                 '/\bmenunggu verifikasi\b.*\b(artinya|maksudnya|apa)\b|\b(kenapa|mengapa|arti|maksud)\b.*\bmenunggu verifikasi\b/u',
+                // Uji 7 Des 2026: dua pertanyaan ini dijawab isi SOP.
+                '/\b(cara|bagaimana|gimana|langkah)\b.*\b(verifikasi|memverifikasi|menyetujui|setujui)\b/u',
+                // "peran admin dan user" tetap dijawab panduan peran (AppHelp), jadi hanya "tugas".
+                '/\btugas\w*\b.*\badmin\b|\badmin( modul)?\b.*\b(tugas\w*|ngapain)\b/u',
             ],
             'answer' => "Setiap modul punya admin sendiri, misalnya Admin Risiko untuk Manajemen Risiko.\n\n"
                 . "Data yang disimpan pengguna biasa, admin modul lain, atau dibuat otomatis oleh sistem berstatus Menunggu Verifikasi. Admin modul itu membukanya di bagian atas halaman modulnya, lalu memilih Setujui atau Tolak / Minta Koreksi.\n\n"
-                . 'Data yang disimpan admin modul itu sendiri langsung Tervalidasi.',
+                . "Data yang disimpan admin modul itu sendiri langsung Tervalidasi.\n\n"
+                . 'Admin modul juga satu-satunya yang boleh memutuskan bukti dukung modulnya: Diterima, Perlu perbaikan, atau Ditolak.',
         ],
         'level_bukti' => [
             'match' => [
@@ -233,7 +297,11 @@ class AppFaq
             'actions' => [['Buka Manajemen Aset', 'assets.index', [], false]],
         ],
         'dasar' => [
-            'match' => ['/\b(dasar hukum|dasar aturan|dasar resmi|landasan hukum|payung hukum)\b.*\b(aplikasi|isms|ini|sistem)\b|\b(aplikasi|isms)\b.*\b(dasar hukum|dasar aturan|landasan hukum)\b/u'],
+            'match' => [
+                '/\b(dasar hukum|dasar aturan|dasar resmi|landasan hukum|payung hukum)\w*\b.*\b(aplikasi|isms|ini|sistem)\b|\b(aplikasi|isms)\b.*\b(dasar hukum|dasar aturan|landasan hukum)\b/u',
+                // Uji 7 Des 2026: "dasar hukumnya apa" ditolak.
+                '/^(apa |apakah ada )?(dasar hukum|dasar aturan|dasar resmi|landasan hukum|payung hukum|dasar regulasi|regulasi|peraturan|aturan)\w*( nya)?( apa| apa saja| yang dipakai| yang digunakan| yang berlaku)?$/u',
+            ],
             'answer' => "Dasar utamanya Perpres 95/2018 tentang SPBE, Pasal 46 sampai 54. Aturan itu meminta delapan hal dikelola, dan kedelapannya menjadi modul di aplikasi ini.\n\n"
                 . "Tiap modul juga memakai aturan turunannya, misalnya:\n"
                 . "• Risiko: PermenPANRB 5/2020\n"
