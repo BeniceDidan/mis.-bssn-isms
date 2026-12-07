@@ -9,6 +9,7 @@ use App\Services\Ai\AppAssistant;
 use App\Support\ModulePurpose;
 use App\Support\Personnel;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /**
@@ -153,5 +154,22 @@ class AssistantPlainAnswersTest extends TestCase
         $this->assertSame(['PSN-AAA111' => 'Budi Santoso', 'PSN-BBB222' => 'Siti Rahma'], Personnel::options());
         $this->assertSame('Siti Rahma', Personnel::name('PSN-BBB222'));
         $this->assertNull(Personnel::name('PSN-TIDAKADA'));
+    }
+
+    public function test_purpose_questions_do_not_open_a_form_when_ai_is_on(): void
+    {
+        // Rekaman video 8 Des 2026: di halaman Risiko, "Manajemen Risiko buat apa?" membuka
+        // formulir berjudul "Manajemen Risiko" karena kata "buat" dan judul dari LLM.
+        config(['ai.provider' => 'ollama']);
+        Http::fake([
+            '*/api/tags' => Http::response(['models' => [['name' => 'llama3.2:latest']]]),
+            '*/api/generate' => Http::response(['response' => json_encode(['judul' => 'Manajemen Risiko', 'aset' => '', 'layanan' => ''])]),
+        ]);
+
+        $this->assertStringStartsWith('Manajemen Risiko:', (new AppAssistant())->answer('Manajemen Risiko buat apa?', '/risks')['answer']);
+        $this->assertStringStartsWith('Manajemen Aset:', (new AppAssistant())->answer('Manajemen Aset itu buat apa?', '/assets')['answer']);
+        $this->assertStringStartsWith('Karena setiap data dikerjakan dua orang', (new AppAssistant())->answer('Kenapa admin hanya menyetujui?', '/risks')['answer']);
+        // Perintah mencatat tetap menyiapkan formulir.
+        $this->assertStringStartsWith('Saya siapkan formulir', (new AppAssistant())->answer('Tolong catat risiko server kepanasan karena AC mati', '/risks')['answer']);
     }
 }

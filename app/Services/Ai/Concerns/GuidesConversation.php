@@ -481,6 +481,13 @@ trait GuidesConversation
             if (! preg_match('/\b(' . self::ACT_VERBS . ')\b/u', $flat) || preg_match('/\b(cara|caranya|bagaimana|langkah|di mana|apakah|bisakah|bisa tidak)\b/u', $flat)) {
                 return null;
             }
+            // "Manajemen Risiko buat apa?" bertanya fungsi, bukan menyuruh membuat. Dengan AI
+            // menyala, LLM memberi judul "Manajemen Risiko" sehingga formulir sempat terbuka
+            // (temuan rekaman video 8 Des 2026); pertanyaan fungsi, arti, dan dasar hukum
+            // dijawab penjelasan baku di bawah.
+            if (preg_match('/\b(buat apa|untuk apa|guna apa|gunanya|fungsi|fungsinya|apa itu|arti|artinya|maksud|maksudnya|dasar hukum|dasar aturan|dasarnya|landasan|kenapa|mengapa)\b/u', $flat)) {
+                return null;
+            }
         }
         $isTrouble = (bool) preg_match('/\b(lapor|laporkan|melapor|melaporkan|gangguan|error|rusak|mati|tidak bisa|lambat|keluhan|down)\b/u', $flat);
         $key = $forcedKey ?? $this->pageKey($flat);

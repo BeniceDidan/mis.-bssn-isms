@@ -526,6 +526,15 @@ sebagai risiko". Pertanyaan yang tidak tertangkap aturan ditebak maksudnya
 oleh LLM (JSON dengan contoh), lalu dijawab jalur kode yang sudah ada. Tidak
 ada yang tersimpan sebelum pengguna klik Simpan.
 
+`actionAnswer` berjalan **sebelum** jawaban FAQ/dasar hukum. Dengan AI menyala,
+LLM bisa memberi judul untuk pertanyaan biasa ("Manajemen Risiko buat apa?"
+sempat membuka formulir Risiko, temuan rekaman video Des 2026). Karena itu
+pertanyaan fungsi/arti/dasar hukum/kenapa (`buat apa`, `fungsi`, `arti`,
+`dasar hukum`, `kenapa`, …) dikembalikan `null` di sana dan dijawab penjelasan
+baku. Uji: `AssistantPlainAnswersTest::test_purpose_questions_do_not_open_a_form_when_ai_is_on`
+(memalsukan Ollama dengan `Http::fake`). Setiap aturan baru di `actionAnswer`
+perlu diuji juga dengan AI menyala, bukan hanya `AI_PROVIDER=none`.
+
 ## Gaya tampilan (diubah 10 November 2026 atas permintaan pengguna)
 
 Pengguna meminta gaya **situs pemerintahan profesional berwarna biru tua**:
