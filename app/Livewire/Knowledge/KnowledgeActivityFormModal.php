@@ -4,7 +4,6 @@ namespace App\Livewire\Knowledge;
 
 use App\Livewire\Concerns\GeneratesPersonnelRef;
 use App\Livewire\Concerns\GuardsWriteAccess;
-use App\Models\HrRisk;
 use App\Models\KnowledgeActivity;
 use App\Models\KnowledgeExpert;
 use Livewire\Attributes\On;
@@ -98,7 +97,6 @@ class KnowledgeActivityFormModal extends Component
     {
         return view('livewire.knowledge.knowledge-activity-form-modal', [
             'experts' => KnowledgeExpert::orderBy('nama_pegawai')->get(['id', 'nama_pegawai']),
-            'hrRisks' => HrRisk::whereNotNull('personnel_ref')->where('personnel_ref', '!=', '')->orderBy('subject')->get(['id', 'subject', 'record_code', 'personnel_ref']),
         ]);
     }
 }

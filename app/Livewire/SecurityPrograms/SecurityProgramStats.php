@@ -3,7 +3,6 @@
 namespace App\Livewire\SecurityPrograms;
 
 use App\Enums\Level;
-use App\Livewire\Concerns\DedupesActivityFeed;
 use App\Models\Asset;
 use App\Models\KnowledgeActivity;
 use App\Models\Risk;
@@ -13,8 +12,6 @@ use Livewire\Component;
 
 class SecurityProgramStats extends Component
 {
-    use DedupesActivityFeed;
-
     #[On('security-program-saved')]
     #[On('asset-saved')]
     #[On('risk-saved')]
@@ -41,7 +38,6 @@ class SecurityProgramStats extends Component
             'riskCount' => Risk::count(),
             'severeRiskCount' => Risk::whereIn('risk_level', [Level::Tinggi->value, Level::Kritis->value])->count(),
             'sharingActivityCount' => KnowledgeActivity::count(),
-            'recentActivity' => $this->dedupedRecentActivity('security_program'),
         ]);
     }
 }

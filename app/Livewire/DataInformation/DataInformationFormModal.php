@@ -9,9 +9,9 @@ use App\Livewire\Concerns\GuardsWriteAccess;
 use App\Livewire\Concerns\NormalizesEnumInputs;
 use App\Models\Asset;
 use App\Models\DataInformation;
-use App\Models\HrRisk;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use App\Support\SaveNotice;
 
 class DataInformationFormModal extends Component
 {
@@ -113,6 +113,7 @@ class DataInformationFormModal extends Component
     public function save(): void
     {
         $this->ensureCanWrite();
+        $since = SaveNotice::since();
 
         $validated = $this->validate();
 
@@ -128,14 +129,15 @@ class DataInformationFormModal extends Component
         $payload['verification_status'] = auth()->user()?->canAutoVerify('data_informasi') ? 'tervalidasi' : 'menunggu_verifikasi';
 
         if ($this->recordId) {
-            DataInformation::findOrFail($this->recordId)->update($payload);
+            $saved = DataInformation::findOrFail($this->recordId);
+            $saved->update($payload);
         } else {
-            DataInformation::create($payload);
+            $saved = DataInformation::create($payload);
         }
 
         $this->show = false;
         $this->dispatch('data-information-saved');
-        $this->dispatch('toast', message: $this->recordId ? 'Catatan diperbarui.' : 'Catatan baru ditambahkan.');
+        $this->dispatch('toast', message: SaveNotice::make($this->recordId ? 'Catatan diperbarui.' : 'Catatan baru ditambahkan.', 'data_informasi', $saved->refresh(), $since));
     }
 
     public function close(): void
@@ -147,7 +149,6 @@ class DataInformationFormModal extends Component
     {
         return view('livewire.data-information.data-information-form-modal', [
             'assets' => Asset::orderBy('name')->get(['id', 'name', 'asset_code']),
-            'hrRisks' => HrRisk::whereNotNull('personnel_ref')->where('personnel_ref', '!=', '')->orderBy('subject')->get(['id', 'subject', 'record_code', 'personnel_ref']),
             'types' => ChangeType::cases(),
             'levels' => Level::cases(),
         ]);

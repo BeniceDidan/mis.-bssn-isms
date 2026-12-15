@@ -4,14 +4,13 @@
 
 @section('content')
     <div>
-        <h1 class="text-xl font-semibold text-gray-900">Profil Saya</h1>
-        <p class="text-sm text-gray-500">Kelola informasi akun dan kata sandi Anda</p>
+        <h1 class="text-xl font-medium text-gray-900">Profil Saya</h1>
     </div>
 
     <div
         class="max-w-2xl space-y-6"
         x-data="{ toast: null }"
-        x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, 3000)"
+        x-on:toast.window="toast = $event.detail.message; setTimeout(() => toast = null, Math.min(9000, Math.max(3000, $event.detail.message.length * 55)))"
     >
         <livewire:profile.update-profile-information />
         <livewire:profile.update-password />

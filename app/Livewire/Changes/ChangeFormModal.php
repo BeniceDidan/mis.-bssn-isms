@@ -9,9 +9,9 @@ use App\Livewire\Concerns\GuardsWriteAccess;
 use App\Livewire\Concerns\NormalizesEnumInputs;
 use App\Models\Asset;
 use App\Models\Change;
-use App\Models\HrRisk;
 use Livewire\Attributes\On;
 use Livewire\Component;
+use App\Support\SaveNotice;
 
 class ChangeFormModal extends Component
 {
@@ -113,6 +113,7 @@ class ChangeFormModal extends Component
     public function save(): void
     {
         $this->ensureCanWrite();
+        $since = SaveNotice::since();
 
         $validated = $this->validate();
 
@@ -128,14 +129,15 @@ class ChangeFormModal extends Component
         $payload['verification_status'] = auth()->user()?->canAutoVerify('perubahan') ? 'tervalidasi' : 'menunggu_verifikasi';
 
         if ($this->changeId) {
-            Change::findOrFail($this->changeId)->update($payload);
+            $saved = Change::findOrFail($this->changeId);
+            $saved->update($payload);
         } else {
-            Change::create($payload);
+            $saved = Change::create($payload);
         }
 
         $this->show = false;
         $this->dispatch('change-saved');
-        $this->dispatch('toast', message: $this->changeId ? 'Perubahan diperbarui.' : 'Perubahan baru ditambahkan.');
+        $this->dispatch('toast', message: SaveNotice::make($this->changeId ? 'Perubahan diperbarui.' : 'Perubahan baru ditambahkan.', 'perubahan', $saved->refresh(), $since));
     }
 
     public function close(): void
@@ -147,7 +149,6 @@ class ChangeFormModal extends Component
     {
         return view('livewire.changes.change-form-modal', [
             'assets' => Asset::orderBy('name')->get(['id', 'name', 'asset_code']),
-            'hrRisks' => HrRisk::whereNotNull('personnel_ref')->where('personnel_ref', '!=', '')->orderBy('subject')->get(['id', 'subject', 'record_code', 'personnel_ref']),
             'types' => ChangeType::cases(),
             'levels' => Level::cases(),
         ]);

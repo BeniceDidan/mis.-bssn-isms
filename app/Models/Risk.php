@@ -91,4 +91,53 @@ class Risk extends Model
     {
         return $this->belongsTo(Asset::class);
     }
+
+    /**
+     * Tindak lanjut yang dibuat RiskEscalationResponseService untuk risiko ini
+     * (ditandai dynamic_data.auto_generated_from_risk), untuk panel detail
+     * risiko supaya alurnya terlihat: risiko ini sudah membuat apa, di mana,
+     * dan statusnya.
+     *
+     * @return \Illuminate\Support\Collection<int, array{module: string, code: string, status: string, url: string}>
+     */
+    public function followUps(): \Illuminate\Support\Collection
+    {
+        if (! $this->risk_code) {
+            return collect();
+        }
+
+        $tag = fn ($query) => $query->where('dynamic_data->auto_generated_from_risk', $this->risk_code);
+        $verification = fn (?string $status) => match ($status) {
+            'tervalidasi' => 'Disetujui',
+            'ditolak' => 'Ditolak',
+            default => 'Menunggu verifikasi',
+        };
+
+        $rows = collect();
+        foreach ([
+            [SecurityProgram::class, 'Keamanan Informasi', 'record_code', 'security-programs.index'],
+            [Change::class, 'Perubahan', 'change_code', 'changes.index'],
+            [DataInformation::class, 'Data & Informasi', 'record_code', 'data-information.index'],
+        ] as [$model, $module, $codeColumn, $route]) {
+            foreach ($tag($model::query())->orderBy('id')->get() as $record) {
+                $rows->push([
+                    'module' => $module,
+                    'code' => (string) $record->{$codeColumn},
+                    'status' => $verification($record->verification_status),
+                    'url' => route($route, ['search' => $record->{$codeColumn}]),
+                ]);
+            }
+        }
+
+        foreach ($tag(ServiceTicket::query())->with('service:id,name')->orderBy('id')->get() as $ticket) {
+            $rows->push([
+                'module' => 'Tiket ' . ($ticket->service?->name ?? 'Layanan'),
+                'code' => $ticket->label(),
+                'status' => \Illuminate\Support\Str::ucfirst(str_replace('_', ' ', (string) ($ticket->status ?: 'baru'))),
+                'url' => route('services.index', ['tab' => 'helpdesk', 'statusFilter' => '', 'search' => $ticket->label()]),
+            ]);
+        }
+
+        return $rows;
+    }
 }

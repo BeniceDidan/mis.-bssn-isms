@@ -10,8 +10,8 @@ enum KnowledgeType: string
     public function label(): string
     {
         return match ($this) {
-            self::Tacit => 'Tacit (Pengalaman/Keahlian)',
-            self::Explicit => 'Explicit (Terdokumentasi)',
+            self::Tacit => 'Pengalaman (belum tertulis)',
+            self::Explicit => 'Dokumen tertulis',
         };
     }
 }
